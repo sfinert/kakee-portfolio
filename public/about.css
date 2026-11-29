@@ -92,6 +92,7 @@
 }
 
 .about-studio .about-body { max-width: 600px; }
+.about-studio :is(.about-kicker, .about-tagline, .about-statement, .about-body) { text-shadow: 0 1px 2px #05080d99, 0 0 22px #05080d8c; }
 
 .about-studio .about-copy,
 .about-studio .about-process {
@@ -147,7 +148,10 @@
 .about-studio :is(.about-work, .about-collab):focus-visible { outline-color: var(--about-ink); }
 
 @media (max-width: 860px) {
-  .about-section.about-studio { padding: 22svh 18px 96px; }
+  .about-section.about-studio {
+    padding: 22svh 18px 96px;
+    background: linear-gradient(180deg, #05080d00 0, #05080d00 12svh, #05080db8 34svh, #05080de6 100%);
+  }
   .about-studio .about-kicker { flex-direction: column; gap: 2px; }
   .about-studio .about-grid { grid-template-columns: 1fr; gap: 18px; }
 }

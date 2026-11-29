@@ -5,15 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Kakee · 3D &amp; Moving Image Artist. I create worlds, characters, and cinematic experiences where space, motion, and sound come together.">
   <meta name="theme-color" content="#050505">
+  <link rel="canonical" href="https://sfinert.github.io/kakee-portfolio/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kakee">
+  <meta property="og:url" content="https://sfinert.github.io/kakee-portfolio/">
   <meta property="og:title" content="Kakee — 3D · Motion · Interactive">
   <meta property="og:description" content="이미지와 3D 장면을 인터랙티브한 움직임으로 확장합니다.">
-  <meta property="og:image" content="media/works/revenant-poster.jpg">
+  <meta property="og:image" content="https://sfinert.github.io/kakee-portfolio/media/loathe-poster-desktop.jpg">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="810">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Kakee","jobTitle":"3D & Moving Image Artist","url":"https://sfinert.github.io/kakee-portfolio/","sameAs":["https://www.instagram.com/kakeekukeko/"],"knowsAbout":["3D environment art","Prop modeling","Audiovisual","TouchDesigner","Unreal Engine 5","Blender","Maya"]}</script>
   <title>Kakee — 3D · Motion · Interactive</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="media/works/revenant-poster.jpg" fetchpriority="high">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="hero.css">
   <link rel="stylesheet" href="about.css">
+  <link rel="stylesheet" href="home.css">
   <script src="assets/revenant-hero-data.js" defer></script>
 </head>
 <body class="home-page">
@@ -40,7 +49,7 @@
           <canvas id="heroField" class="hero__field" aria-hidden="true" hidden></canvas>
         </div>
         <div class="hero__footer">
-          <h1 class="hero__credit" id="hero-title">Loathe <span>—</span> Revenant</h1>
+          <p class="hero__credit" id="hero-title">Loathe <span>—</span> Revenant</p>
           <span class="hero__scroll" aria-hidden="true">Scroll to enter <span>↓</span></span>
           <div class="hero__controls">
             <button class="hero__play" type="button" aria-label="재생" title="재생">
@@ -55,7 +64,7 @@
       <section class="about-section about-studio" id="about" aria-labelledby="about-title">
         <div class="about-content">
           <p class="about-kicker" data-reveal><span class="mask"><span>Kakee</span></span><span class="mask"><span>3D &amp; Moving Image Artist</span></span></p>
-          <h2 class="about-mark" id="about-title" data-reveal aria-label="Kakee"><span aria-hidden="true" style="--i:0">K</span><span aria-hidden="true" style="--i:1">a</span><span aria-hidden="true" style="--i:2">k</span><span aria-hidden="true" style="--i:3">e</span><span aria-hidden="true" style="--i:4">e</span></h2>
+          <h1 class="about-mark" id="about-title" data-reveal aria-label="Kakee"><span aria-hidden="true" style="--i:0">K</span><span aria-hidden="true" style="--i:1">a</span><span aria-hidden="true" style="--i:2">k</span><span aria-hidden="true" style="--i:3">e</span><span aria-hidden="true" style="--i:4">e</span></h1>
           <div class="about-grid">
             <div class="about-lead">
               <p class="about-tagline" data-reveal><span class="mask"><span>Worlds with</span></span><span class="mask"><span>a pulse.</span></span></p>
@@ -77,8 +86,74 @@
       </section>
     </section>
 
+    <section class="selected" id="selected" aria-labelledby="selected-title">
+      <header class="selected__head">
+        <p class="selected__kicker">SELECTED WORK</p>
+        <h2 id="selected-title">움직이는 장면과,<br>그 장면이 놓일 세계.</h2>
+        <a class="selected__all" href="OPEN-WORKS.html"><span>전체 작업 보기</span><span aria-hidden="true">→</span></a>
+      </header>
+
+      <div class="track" aria-labelledby="track-film">
+        <div class="track__label">
+          <span class="track__index">01</span>
+          <h3 id="track-film">Moving Image</h3>
+          <p>음악에서 떠오른 심상을 장면으로 짓고, 소리에 반응하게 엮은 오디오비주얼 작업.</p>
+          <span class="track__tools">BLENDER · UNREAL ENGINE · TOUCHDESIGNER</span>
+        </div>
+        <div class="track__films">
+          <a class="feature feature--film feature--banner" href="OPEN-WORKS.html?work=ritual" data-reveal>
+            <span class="feature__media"><img src="media/works/ritual-poster.jpg" alt="Ritual of Data 영상 속 빛으로 이루어진 건축 장면" loading="lazy"><video muted loop playsinline preload="none" data-preview src="media/previews/ritual.mp4" aria-hidden="true"></video></span>
+            <span class="feature__caption"><span class="feature__eyebrow">AUDIOVISUAL / UNREAL ENGINE</span><strong>Ritual of Data</strong><span class="feature__meta">2025 · 01:50</span></span>
+          </a>
+          <a class="feature feature--film" href="OPEN-WORKS.html?work=revenant" data-reveal>
+            <span class="feature__media"><img src="media/works/revenant-poster.jpg" alt="Revenant 오디오비주얼 영상 스틸" loading="lazy"><video muted loop playsinline preload="none" data-preview src="media/previews/revenant.mp4" aria-hidden="true"></video></span>
+            <span class="feature__caption"><span class="feature__eyebrow">AUDIOVISUAL / BLENDER × TD</span><strong>Revenant</strong><span class="feature__meta">01:35</span></span>
+          </a>
+          <a class="feature feature--film" href="OPEN-WORKS.html?work=heavener" data-reveal>
+            <span class="feature__media"><img src="media/works/heavener-poster.jpg" alt="Heavener 오디오비주얼 영상 스틸" loading="lazy"><video muted loop playsinline preload="none" data-preview src="media/previews/heavener.mp4" aria-hidden="true"></video></span>
+            <span class="feature__caption"><span class="feature__eyebrow">AUDIOVISUAL / FIREFLY × TD</span><strong>Heavener</strong><span class="feature__meta">00:28 + 00:33</span></span>
+          </a>
+        </div>
+      </div>
+
+      <div class="track" aria-labelledby="track-world">
+        <div class="track__label">
+          <span class="track__index">02</span>
+          <h3 id="track-world">Worlds &amp; Objects</h3>
+          <p>레퍼런스에서 출발해 구조와 재질까지 설득력 있게 쌓아 올린 환경과 프롭.</p>
+          <span class="track__tools">MAYA · ZBRUSH · SUBSTANCE PAINTER · UE5</span>
+        </div>
+        <div class="track__objects">
+          <a class="feature feature--object" href="OPEN-WORKS.html?work=foodtruck" data-reveal>
+            <span class="feature__media"><img src="media/works/food-truck-final.jpg" alt="수족관과 문어 요리사, 붉은 등불이 있는 푸드트럭 최종 렌더" loading="lazy"></span>
+            <span class="feature__caption"><span class="feature__eyebrow">PROP / MAYA → UE5</span><strong>Neo Tokyo: Food Truck</strong><span class="feature__specs"><span><i>ROLE</i>Prop Artist</span><span><i>TIME</i>76.5h</span><span><i>TRIS</i>~220k</span></span></span>
+          </a>
+          <a class="feature feature--object" href="OPEN-WORKS.html?work=station" data-reveal>
+            <span class="feature__media"><img src="media/station-study.jpg" alt="초록빛 조명이 드리운 신주쿠 역 플랫폼 환경 이미지" loading="lazy"></span>
+            <span class="feature__caption"><span class="feature__eyebrow">ENVIRONMENT STUDY</span><strong>Shinjuku, After Hours</strong><span class="feature__specs"><span><i>ROLE</i>Environment Artist</span><span><i>TIME</i>33h</span><span><i>TRIS</i>~245k</span></span></span>
+          </a>
+          <a class="feature feature--object" href="OPEN-WORKS.html?work=lantern" data-reveal>
+            <span class="feature__media"><img src="media/works/lantern-desert.jpg" alt="붉은 바위와 풀 사이에 놓인 랜턴 렌더" loading="lazy"></span>
+            <span class="feature__caption"><span class="feature__eyebrow">HARD SURFACE PROP · 3D VIEWER</span><strong>Field Lamp</strong><span class="feature__specs"><span><i>ROLE</i>Prop Artist</span><span><i>TIME</i>37h</span><span><i>TRIS</i>~186k</span></span></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <p class="closing__kicker">OPEN FOR SELECT PROJECTS</p>
+      <h2 id="closing-title">함께 만들어<br>볼까요?</h2>
+      <div class="closing__actions">
+        <a class="closing__email" href="mailto:sfinert@gmail.com"><span>sfinert@gmail.com</span><span aria-hidden="true">↗</span></a>
+        <div class="closing__links">
+          <a href="https://www.instagram.com/kakeekukeko/" target="_blank" rel="noreferrer">Instagram ↗</a>
+          <a href="OPEN-WORKS.html">All work →</a>
+        </div>
+      </div>
+    </section>
+
     <footer class="site-footer">
-      <a class="footer-brand" href="#top">Kakee<span> / VISUAL RESEARCHER</span></a>
+      <a class="footer-brand" href="#top">Kakee<span> / 3D &amp; MOVING IMAGE ARTIST</span></a>
       <p>장면을 만들고, 그 빛을 움직여 봅니다.</p>
       <div class="footer-links"><a href="https://www.instagram.com/kakeekukeko/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a><button type="button" data-open-contact>CONTACT ↗</button><span>© 2026</span></div>
     </footer>

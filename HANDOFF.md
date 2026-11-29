@@ -9,6 +9,7 @@ ZIP을 통째로 풀고 `Kakee-Portfolio/OPEN-PORTFOLIO.html`을 Edge 또는 Chr
 | 바꿀 부분 | 수정할 파일 |
 |---|---|
 | 첫 화면, 소개 카드와 복도 인터랙션 | `public/index.html`, `public/hero.css`, `public/about.css`, `public/hero-field.js` |
+| 홈 하단 Selected Work 두 트랙과 연락 밴드 | `public/index.html`, `public/home.css` |
 | 작품 카드, 카테고리와 상세 내용 | `public/works.html`, `public/main.js`, `public/works-ribbon.css` |
 | Work 상단 영상 리본 | `public/works-ribbon.js`와 `public/media/previews/` |
 | 회전·확대, Clay·Wire 모드 | `public/project-viewer.js`와 `public/assets/*.glb` |
@@ -32,6 +33,9 @@ npm run build
 개발 중에는 루트에서 `npm start`를 실행하고 `http://127.0.0.1:8080/`에서 편집한 원본 파일을 확인할 수 있습니다. 직접 열기 버전을 전달하기 전에는 `npm run build`를 실행합니다. 서버가 열릴 포트는 `PORT` 환경 변수로 바꿀 수 있습니다.
 
 ## 현재 구현
+
+- 작품마다 주소가 있습니다(`works.html?work=revenant`). 홈의 Selected Work가 이 주소로 연결되고, 상세창에서 링크 복사와 이전·다음 이동을 할 수 있습니다. 키는 `main.js`의 `projectData`와 같습니다.
+- 공유 미리보기용 `og:` 주소와 `404.html`은 `https://sfinert.github.io/kakee-portfolio/` 기준입니다. 도메인을 옮기면 `index.html`, `works.html`, `404.html`의 주소를 함께 바꿉니다.
 
 - 홈은 60fps Revenant 영상에서 원본 Blender 카메라와 정렬한 실시간 복도로 전환됩니다. 복도 중앙의 Revenant 형상에서 샘플링한 24,000개 포인트가 커서와 사운드에 반응합니다. 소리 있는 자동재생이 차단되면 영상이 무음으로 시작하고 스피커 버튼으로 소리를 켤 수 있습니다.
 - Work는 총 14개이며 3D 12개, TouchDesigner 3개가 있습니다. 일부 작품은 두 분류에 포함됩니다. Nowhere2Run 내용은 Revenant 항목에 통합했습니다.

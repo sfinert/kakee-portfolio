@@ -17,7 +17,8 @@ for (const [source, output] of [['index.html', 'OPEN-PORTFOLIO.html'], ['works.h
 }
 fs.writeFileSync(path.join(root, 'OPEN-PORTFOLIO.html'), '<!doctype html><html lang="ko"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=public/OPEN-PORTFOLIO.html"><title>Kakee 포트폴리오 열기</title><a href="public/OPEN-PORTFOLIO.html">포트폴리오 열기</a></html>');
 const modelRoot = path.join(root, 'models');
-const models = fs.readdirSync(modelRoot).filter(name => name.endsWith('.glb')).sort();
+// Without models/ (a fresh clone), the published scrambled copies are left as they are.
+const models = fs.existsSync(modelRoot) ? fs.readdirSync(modelRoot).filter(name => name.endsWith('.glb')).sort() : [];
 // Raw GLBs stay in the git-ignored models/ folder; only scrambled copies are published.
 function scramble(bytes, name) {
   let seed = 0x811c9dc5;
