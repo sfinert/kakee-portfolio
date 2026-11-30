@@ -8,8 +8,10 @@ ZIP을 통째로 풀고 `Kakee-Portfolio/OPEN-PORTFOLIO.html`을 Edge 또는 Chr
 
 | 바꿀 부분 | 수정할 파일 |
 |---|---|
-| 첫 화면, 소개 카드와 복도 인터랙션 | `public/index.html`, `public/hero.css`, `public/about.css`, `public/hero-field.js` |
-| 홈 하단 Selected Work 두 트랙과 연락 밴드 | `public/index.html`, `public/home.css` |
+| 홈 스테이지(다섯 컷)의 내용과 배치 | `public/index.html`, `public/stage.css` |
+| 컷 전환 안무, 휠·스와이프·키 입력, 작품 자동 순환 | `public/stage.js` |
+| 복도 3D와 포인트, 영상 재생 | `public/hero-field.js`, `public/hero.css` |
+| 홈 배경용 루프 영상 | `public/media/stage/` |
 | 작품 카드, 카테고리와 상세 내용 | `public/works.html`, `public/main.js`, `public/works-ribbon.css` |
 | Work 상단 영상 리본 | `public/works-ribbon.js`와 `public/media/previews/` |
 | 회전·확대, Clay·Wire 모드 | `public/project-viewer.js`와 `public/assets/*.glb` |
@@ -33,6 +35,11 @@ npm run build
 개발 중에는 루트에서 `npm start`를 실행하고 `http://127.0.0.1:8080/`에서 편집한 원본 파일을 확인할 수 있습니다. 직접 열기 버전을 전달하기 전에는 `npm run build`를 실행합니다. 서버가 열릴 포트는 `PORT` 환경 변수로 바꿀 수 있습니다.
 
 ## 현재 구현
+
+- 홈은 문서 스크롤이 없는 고정 스테이지입니다. 휠 한 번, 스와이프, 방향키로 한 컷씩 넘어가며 순서는 Film → Kakee(소개) → Moving Image → Worlds & Objects → Contact입니다. 왼쪽 레일과 `#about`, `#moving-image`, `#worlds`, `#contact` 주소로 바로 이동할 수 있습니다.
+- Film과 Kakee, Contact는 같은 복도 안에서 카메라 위치만 다릅니다(`stage.js`의 `POSE`). 큰 "Kakee" 글자는 복도 캔버스와 포인트 캔버스 사이에 놓여 형상 뒤에 서 있는 것처럼 보입니다.
+- Moving Image와 Worlds & Objects는 작품 세 점씩을 담은 릴입니다. 활성 작품의 영상이나 렌더가 화면 전체를 채우고 6.5초마다 다음 작품으로 넘어가며, 카드에 마우스를 올리면 그 작품으로 바뀝니다. 작품을 바꾸려면 `index.html`의 카드(`data-work`, `data-desc` 등)와 `.backdrops` 안의 같은 `data-work` 레이어를 함께 고칩니다.
+- 배경 루프는 원본 영상에서 잘라 만듭니다. 예: `ffmpeg -ss 37 -t 8 -i public/media/works/ritual.mp4 -an -vf scale=1600:-2 -c:v libx264 -crf 28 -movflags +faststart public/media/stage/ritual.mp4`
 
 - 작품마다 주소가 있습니다(`works.html?work=revenant`). 홈의 Selected Work가 이 주소로 연결되고, 상세창에서 링크 복사와 이전·다음 이동을 할 수 있습니다. 키는 `main.js`의 `projectData`와 같습니다.
 - 공유 미리보기용 `og:` 주소와 `404.html`은 `https://sfinert.github.io/kakee-portfolio/` 기준입니다. 도메인을 옮기면 `index.html`, `works.html`, `404.html`의 주소를 함께 바꿉니다.
