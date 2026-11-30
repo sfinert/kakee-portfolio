@@ -13,6 +13,8 @@ ZIP을 통째로 풀고 `Kakee-Portfolio/OPEN-PORTFOLIO.html`을 Edge 또는 Chr
 | 복도 3D와 포인트, 영상 재생 | `public/hero-field.js`, `public/hero.css` |
 | 홈 배경용 루프 영상 | `public/media/stage/` |
 | 작품 카드, 카테고리와 상세 내용 | `public/works.html`, `public/main.js`, `public/works-ribbon.css` |
+| 작품별 페이지(시안: Food Truck) | `public/work/foodtruck.html`, `public/work/work.css`, `public/work/work.js` |
+| 작품별 페이지의 과정 자료 | `public/media/process/<작품 키>/`, 목록은 `PROCESS-ASSETS.md` |
 | Work 상단 영상 리본 | `public/works-ribbon.js`와 `public/media/previews/` |
 | 회전·확대, Clay·Wire 모드 | `public/project-viewer.js`와 `public/assets/*.glb` |
 | 영상과 이미지 | `public/media/` |
@@ -41,6 +43,7 @@ npm run build
 - Moving Image와 Worlds & Objects는 작품 세 점씩을 담은 릴입니다. 활성 작품의 영상이나 렌더가 화면 전체를 채우고 6.5초마다 다음 작품으로 넘어가며, 카드에 마우스를 올리면 그 작품으로 바뀝니다. 작품을 바꾸려면 `index.html`의 카드(`data-work`, `data-desc` 등)와 `.backdrops` 안의 같은 `data-work` 레이어를 함께 고칩니다.
 - 배경 루프는 원본 영상에서 잘라 만듭니다. 예: `ffmpeg -ss 37 -t 8 -i public/media/works/ritual.mp4 -an -vf scale=1600:-2 -c:v libx264 -crf 28 -movflags +faststart public/media/stage/ritual.mp4`
 
+- 작품별 페이지 시안이 Food Truck 하나로 있습니다(`work/foodtruck.html`). 스크롤하면 한 카메라에서 와이어 → 클레이 → 최종 렌더로 넘어가고, 끝에서 렌더 위에 주석이 올라옵니다. 구간 위치는 `work.js`의 `CLAY`, `FINAL`, `NOTES`, 주석 점의 위치는 HTML의 `--x`, `--y`(프레임 기준 %)입니다. 아직 홈과 Work에서 이 페이지로 가는 링크는 없고, 직접 열 수 있는 빌드(`npm run build`)에도 들어 있지 않습니다. 3D 뷰어는 Food Truck의 GLB가 없어 빠져 있습니다.
 - 작품마다 주소가 있습니다(`works.html?work=revenant`). 홈의 Selected Work가 이 주소로 연결되고, 상세창에서 링크 복사와 이전·다음 이동을 할 수 있습니다. 키는 `main.js`의 `projectData`와 같습니다.
 - 공유 미리보기용 `og:` 주소와 `404.html`은 `https://sfinert.github.io/kakee-portfolio/` 기준입니다. 도메인을 옮기면 `index.html`, `works.html`, `404.html`의 주소를 함께 바꿉니다.
 
