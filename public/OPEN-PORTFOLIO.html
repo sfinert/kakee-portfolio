@@ -73,13 +73,15 @@
     <div class="shade shade--media" aria-hidden="true"></div>
     <div class="shade shade--contact" aria-hidden="true"></div>
 
+    <div class="hero-switch" role="group" aria-label="첫 화면 작품">
+      <button type="button" data-hero="revenant">Revenant</button><span aria-hidden="true">/</span><button type="button" data-hero="shinjuku">Shinjuku</button>
+    </div>
     <nav class="rail" aria-label="장면 이동">
-      <p class="rail__count" aria-hidden="true"><b>01</b><span>/ 06</span></p>
+      <p class="rail__count" aria-hidden="true"><b>01</b><span>/ 05</span></p>
       <button type="button" data-go="film" aria-current="true"><i></i><span>Film</span></button>
       <button type="button" data-go="about"><i></i><span>Kakee</span></button>
-      <button type="button" data-go="shinjuku"><i></i><span>Shinjuku</span></button>
-      <button type="button" data-go="moving-image"><i></i><span>Moving Image</span></button>
       <button type="button" data-go="worlds"><i></i><span>Worlds &amp; Objects</span></button>
+      <button type="button" data-go="moving-image"><i></i><span>Moving Image</span></button>
       <button type="button" data-go="contact"><i></i><span>Contact</span></button>
       <div class="rail__sound hero__controls">
         <button class="hero__play" type="button" aria-label="재생" title="재생">
@@ -106,10 +108,30 @@
       <p class="film__cue" data-in="fade" aria-hidden="true"><i></i><span>Scroll</span><span>Swipe</span></p>
       <div class="film__index">
         <button class="cap m" type="button" data-go="about" data-in="up"><span class="mi"><b>01</b><span class="cap__t"><strong>Kakee</strong>소개 · About</span></span></button>
-        <button class="cap m" type="button" data-go="moving-image" data-in="up"><span class="mi"><b>02</b><span class="cap__t"><strong>Moving Image</strong>오디오비주얼 3편</span></span></button>
-        <button class="cap m" type="button" data-go="worlds" data-in="up"><span class="mi"><b>03</b><span class="cap__t"><strong>Worlds &amp; Objects</strong>환경 · 프롭 3점</span></span></button>
+        <button class="cap m" type="button" data-go="worlds" data-in="up"><span class="mi"><b>02</b><span class="cap__t"><strong>Worlds &amp; Objects</strong>환경 · 프롭 3점</span></span></button>
+        <button class="cap m" type="button" data-go="moving-image" data-in="up"><span class="mi"><b>03</b><span class="cap__t"><strong>Moving Image</strong>오디오비주얼 3편</span></span></button>
         <button class="cap m" type="button" data-go="contact" data-in="up"><span class="mi"><b>04</b><span class="cap__t"><strong>Contact</strong>함께 작업하기</span></span></button>
       </div>
+    </section>
+
+    <!-- 00 · Hero, Shinjuku variant (the still, and one scroll into the space) -->
+    <section class="cut cut--reel cut--solo" id="shinjuku" data-cut="shinjuku" aria-labelledby="reel-shinjuku" inert>
+      <p class="reel__label" id="reel-shinjuku" data-g="0"><strong>Shinjuku, After Hours</strong><span>공간 · Environment</span></p>
+      <a class="reel__all text-link" href="OPEN-WORKS.html#work-3d" data-g="0"><span>전체 작업</span><span aria-hidden="true">→</span></a>
+      <div class="reel__info" data-g="60">
+        <p class="reel__eyebrow" data-f="eyebrow">ENVIRONMENT STUDY / MAYA · V-RAY</p>
+        <h2 class="reel__title m"><span class="mi" data-f="title">Shinjuku, After Hours</span></h2>
+        <p class="reel__desc" data-f="desc">지하철역 사진을 레퍼런스로 실사풍 텍스처를 목표로 한 환경. 모듈 배치로 씬 크기를 줄이고 필요한 곳에만 변주를 주었습니다.</p>
+        <p class="reel__meta" data-f="meta">Environment Artist · 33h · ~245k tris</p>
+        <a class="reel__open text-link" href="OPEN-WORKS.html?work=station"><span>프로젝트 보기</span><span aria-hidden="true">↗</span></a>
+      </div>
+      <ol class="reel__cards">
+        <li data-g="0"><a class="card is-on" href="OPEN-WORKS.html?work=station" data-work="station"
+          data-eyebrow="ENVIRONMENT STUDY / MAYA · V-RAY" data-meta="Environment Artist · 33h · ~245k tris"
+          data-desc="지하철역 사진을 레퍼런스로 실사풍 텍스처를 목표로 한 환경. 모듈 배치로 씬 크기를 줄이고 필요한 곳에만 변주를 주었습니다.">
+          <span class="card__img"><span class="card__bar"></span></span>
+          <span class="card__cap"><strong>Shinjuku, After Hours</strong></span></a></li>
+      </ol>
     </section>
 
     <!-- 02 · Kakee, inside the corridor -->
@@ -134,59 +156,9 @@
       </div>
     </section>
 
-    <!-- Shinjuku, After Hours: the still, and one scroll into the space -->
-    <section class="cut cut--reel cut--solo" id="shinjuku" data-cut="shinjuku" aria-labelledby="reel-shinjuku" inert>
-      <p class="reel__label" id="reel-shinjuku" data-g="0"><strong>Shinjuku, After Hours</strong><span>공간 · Environment</span></p>
-      <a class="reel__all text-link" href="OPEN-WORKS.html#work-3d" data-g="0"><span>전체 작업</span><span aria-hidden="true">→</span></a>
-      <div class="reel__info" data-g="60">
-        <p class="reel__eyebrow" data-f="eyebrow">ENVIRONMENT STUDY / MAYA · V-RAY</p>
-        <h2 class="reel__title m"><span class="mi" data-f="title">Shinjuku, After Hours</span></h2>
-        <p class="reel__desc" data-f="desc">지하철역 사진을 레퍼런스로 실사풍 텍스처를 목표로 한 환경. 모듈 배치로 씬 크기를 줄이고 필요한 곳에만 변주를 주었습니다.</p>
-        <p class="reel__meta" data-f="meta">Environment Artist · 33h · ~245k tris</p>
-        <a class="reel__open text-link" href="OPEN-WORKS.html?work=station"><span>프로젝트 보기</span><span aria-hidden="true">↗</span></a>
-      </div>
-      <ol class="reel__cards">
-        <li data-g="0"><a class="card is-on" href="OPEN-WORKS.html?work=station" data-work="station"
-          data-eyebrow="ENVIRONMENT STUDY / MAYA · V-RAY" data-meta="Environment Artist · 33h · ~245k tris"
-          data-desc="지하철역 사진을 레퍼런스로 실사풍 텍스처를 목표로 한 환경. 모듈 배치로 씬 크기를 줄이고 필요한 곳에만 변주를 주었습니다.">
-          <span class="card__img"><span class="card__bar"></span></span>
-          <span class="card__cap"><strong>Shinjuku, After Hours</strong></span></a></li>
-      </ol>
-    </section>
-
-    <!-- 03 · Moving Image -->
-    <section class="cut cut--reel" id="moving-image" data-cut="moving-image" aria-labelledby="reel-film" inert>
-      <p class="reel__label" id="reel-film" data-g="0"><b>01</b><strong>Moving Image</strong><span>오디오비주얼 · 실시간 영상</span></p>
-      <a class="reel__all text-link" href="OPEN-WORKS.html#work-touchdesigner" data-g="0"><span>전체 작업</span><span aria-hidden="true">→</span></a>
-      <div class="reel__info" data-g="60">
-        <p class="reel__eyebrow" data-f="eyebrow">AUDIOVISUAL / UNREAL ENGINE</p>
-        <h2 class="reel__title m"><span class="mi" data-f="title">Ritual of Data</span></h2>
-        <p class="reel__desc" data-f="desc">종묘의 구조 위에서 오방색이 빛의 순환으로 생겨나고 사라집니다. 수많은 파티클이 전자음악에 반응하며 제례의 호흡처럼 이어지는 영상.</p>
-        <p class="reel__meta" data-f="meta">2025 · 01:50</p>
-        <a class="reel__open text-link" href="OPEN-WORKS.html?work=ritual"><span>프로젝트 보기</span><span aria-hidden="true">↗</span></a>
-      </div>
-      <ol class="reel__cards">
-        <li data-g="0"><a class="card is-on" href="OPEN-WORKS.html?work=ritual" data-work="ritual"
-          data-eyebrow="AUDIOVISUAL / UNREAL ENGINE" data-meta="2025 · 01:50"
-          data-desc="종묘의 구조 위에서 오방색이 빛의 순환으로 생겨나고 사라집니다. 수많은 파티클이 전자음악에 반응하며 제례의 호흡처럼 이어지는 영상.">
-          <span class="card__img"><img src="media/stage/ritual.jpg" alt="" loading="lazy"><span class="card__bar"></span></span>
-          <span class="card__cap"><span class="card__no">01</span><strong>Ritual of Data</strong></span></a></li>
-        <li data-g="90"><a class="card" href="OPEN-WORKS.html?work=revenant" data-work="revenant"
-          data-eyebrow="AUDIOVISUAL / BLENDER × TOUCHDESIGNER" data-meta="01:35"
-          data-desc="Loathe의 곡을 처음 들었을 때 떠오른 이미지. Blender에서 패스별로 렌더한 빛을 TouchDesigner에서 음악에 반응하도록 엮었습니다.">
-          <span class="card__img"><img src="media/stage/revenant.jpg" alt="" loading="lazy"><span class="card__bar"></span></span>
-          <span class="card__cap"><span class="card__no">02</span><strong>Revenant</strong></span></a></li>
-        <li data-g="180"><a class="card" href="OPEN-WORKS.html?work=heavener" data-work="heavener"
-          data-eyebrow="AUDIOVISUAL / FIREFLY × TOUCHDESIGNER" data-meta="00:28 + 00:33"
-          data-desc="좋아하는 밴드의 음악에서 떠오른 심상을 생성형 도구로 재현하고, TouchDesigner로 음악에 맞춘 이펙트를 실험했습니다.">
-          <span class="card__img"><img src="media/stage/heavener.jpg" alt="" loading="lazy"><span class="card__bar"></span></span>
-          <span class="card__cap"><span class="card__no">03</span><strong>Heavener</strong></span></a></li>
-      </ol>
-    </section>
-
-    <!-- 04 · Worlds & Objects -->
+    <!-- 03 · Worlds & Objects -->
     <section class="cut cut--reel" id="worlds" data-cut="worlds" aria-labelledby="reel-world" inert>
-      <p class="reel__label" id="reel-world" data-g="0"><b>02</b><strong>Worlds &amp; Objects</strong><span>환경 · 프롭</span></p>
+      <p class="reel__label" id="reel-world" data-g="0"><b>01</b><strong>Worlds &amp; Objects</strong><span>환경 · 프롭</span></p>
       <a class="reel__all text-link" href="OPEN-WORKS.html#work-3d" data-g="0"><span>전체 작업</span><span aria-hidden="true">→</span></a>
       <div class="reel__info" data-g="60">
         <p class="reel__eyebrow" data-f="eyebrow">PROP / MAYA → UNREAL ENGINE 5</p>
@@ -211,6 +183,36 @@
           data-desc="UDIM 워크플로우로 근접 샷에서도 해상도를 유지한 랜턴 프롭. 상세 페이지에서 Texture · Clay · Wire로 돌려볼 수 있습니다.">
           <span class="card__img"><img src="media/lantern-study.jpg" alt="" loading="lazy"><span class="card__bar"></span></span>
           <span class="card__cap"><span class="card__no">03</span><strong>Field Lamp</strong></span></a></li>
+      </ol>
+    </section>
+
+    <!-- 04 · Moving Image -->
+    <section class="cut cut--reel" id="moving-image" data-cut="moving-image" aria-labelledby="reel-film" inert>
+      <p class="reel__label" id="reel-film" data-g="0"><b>02</b><strong>Moving Image</strong><span>오디오비주얼 · 실시간 영상</span></p>
+      <a class="reel__all text-link" href="OPEN-WORKS.html#work-touchdesigner" data-g="0"><span>전체 작업</span><span aria-hidden="true">→</span></a>
+      <div class="reel__info" data-g="60">
+        <p class="reel__eyebrow" data-f="eyebrow">AUDIOVISUAL / UNREAL ENGINE</p>
+        <h2 class="reel__title m"><span class="mi" data-f="title">Ritual of Data</span></h2>
+        <p class="reel__desc" data-f="desc">종묘의 구조 위에서 오방색이 빛의 순환으로 생겨나고 사라집니다. 수많은 파티클이 전자음악에 반응하며 제례의 호흡처럼 이어지는 영상.</p>
+        <p class="reel__meta" data-f="meta">2025 · 01:50</p>
+        <a class="reel__open text-link" href="OPEN-WORKS.html?work=ritual"><span>프로젝트 보기</span><span aria-hidden="true">↗</span></a>
+      </div>
+      <ol class="reel__cards">
+        <li data-g="0"><a class="card is-on" href="OPEN-WORKS.html?work=ritual" data-work="ritual"
+          data-eyebrow="AUDIOVISUAL / UNREAL ENGINE" data-meta="2025 · 01:50"
+          data-desc="종묘의 구조 위에서 오방색이 빛의 순환으로 생겨나고 사라집니다. 수많은 파티클이 전자음악에 반응하며 제례의 호흡처럼 이어지는 영상.">
+          <span class="card__img"><img src="media/stage/ritual.jpg" alt="" loading="lazy"><span class="card__bar"></span></span>
+          <span class="card__cap"><span class="card__no">01</span><strong>Ritual of Data</strong></span></a></li>
+        <li data-g="90"><a class="card" href="OPEN-WORKS.html?work=revenant" data-work="revenant"
+          data-eyebrow="AUDIOVISUAL / BLENDER × TOUCHDESIGNER" data-meta="01:35"
+          data-desc="Loathe의 곡을 처음 들었을 때 떠오른 이미지. Blender에서 패스별로 렌더한 빛을 TouchDesigner에서 음악에 반응하도록 엮었습니다.">
+          <span class="card__img"><img src="media/stage/revenant.jpg" alt="" loading="lazy"><span class="card__bar"></span></span>
+          <span class="card__cap"><span class="card__no">02</span><strong>Revenant</strong></span></a></li>
+        <li data-g="180"><a class="card" href="OPEN-WORKS.html?work=heavener" data-work="heavener"
+          data-eyebrow="AUDIOVISUAL / FIREFLY × TOUCHDESIGNER" data-meta="00:28 + 00:33"
+          data-desc="좋아하는 밴드의 음악에서 떠오른 심상을 생성형 도구로 재현하고, TouchDesigner로 음악에 맞춘 이펙트를 실험했습니다.">
+          <span class="card__img"><img src="media/stage/heavener.jpg" alt="" loading="lazy"><span class="card__bar"></span></span>
+          <span class="card__cap"><span class="card__no">03</span><strong>Heavener</strong></span></a></li>
       </ol>
     </section>
 

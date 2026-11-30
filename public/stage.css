@@ -73,6 +73,28 @@ html:has(.stage-page), .stage-page { height: 100%; overflow: hidden; overscroll-
 .backdrop--space { transform: none; transition: opacity .45s ease; }
 /* A cut with a single work: no card strip; inside the space the copy steps back to a caption. */
 .cut--solo .reel__cards { display: none; }
+.cut--solo .reel__all { display: none; }
+/* The first screen's two variants. */
+.hero-switch {
+  position: absolute;
+  top: calc(var(--u) * 134);
+  right: var(--gx);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--soft);
+  font: max(10px, calc(var(--u) * 10.5))/1 var(--mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-shadow: 0 0 12px #05080d;
+  transition: opacity .5s ease;
+}
+.hero-switch button { padding: 4px 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; opacity: .55; transition: opacity .3s ease; }
+.hero-switch button:hover, .hero-switch button:focus-visible { opacity: .9; }
+.hero-switch button[aria-pressed="true"] { opacity: 1; color: #fff; text-decoration: underline; text-underline-offset: 5px; }
+.stage:not([data-cut="film"]):not([data-cut="shinjuku"]) .hero-switch, .stage.space-inside .hero-switch, .stage.pre .hero-switch { opacity: 0; pointer-events: none; }
+
 .cut--solo .reel__info > *, .cut--solo .reel__label, .cut--solo .reel__all { transition: opacity .6s ease; }
 .stage.space-inside .cut--solo .reel__info > :not(.reel__eyebrow):not(.reel__title),
 .stage.space-inside .cut--solo .reel__all { opacity: 0; pointer-events: none; }

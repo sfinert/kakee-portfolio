@@ -71,7 +71,18 @@ function setupStationSpace(still, stage) {
     const probe = document.createElement('canvas').getContext('webgl');
     const fits = probe && probe.getParameter(probe.MAX_TEXTURE_SIZE) >= 4320;
     probe?.getExtension('WEBGL_lose_context')?.loseContext();
-    plate.src = (fits && PLATE) || still.currentSrc || still.src || still.dataset.src;
+    plate.src = still.currentSrc || still.src || still.dataset.src;
+    // The 4K plate is not needed for the first paint: it loads when the page is idle and takes over unseen.
+    if (fits && PLATE) {
+      const upgrade = () => {
+        const sharp = new Image();
+        sharp.decoding = 'async';
+        sharp.addEventListener('load', () => space?.upgrade(sharp), { once: true });
+        sharp.src = PLATE;
+      };
+      if ('requestIdleCallback' in window) requestIdleCallback(upgrade, { timeout: 6000 });
+      else setTimeout(upgrade, 3000);
+    }
   }
 
   const active = () => still.classList.contains('is-on') && stage.dataset.cut === CUT;
@@ -395,6 +406,13 @@ function createSpace(data, canvas, plate) {
 
   return {
     ready: () => true,
+    upgrade(image) {
+      const sharp = new THREE.Texture(image);
+      sharp.minFilter = THREE.LinearFilter;
+      sharp.generateMipmaps = false;
+      sharp.needsUpdate = true;
+      uniforms.uPlate.value = sharp;
+    },
     to(target, duration, done) {
       tween = { from: depth, to: target, start: performance.now(), duration, done };
     },

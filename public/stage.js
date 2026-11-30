@@ -1,4 +1,4 @@
-// The home page is one fixed stage with five cuts. A wheel tick, swipe or key moves exactly one
+// The home page is one fixed stage with five cuts (the first in two variants). A wheel tick, swipe or key moves exactly one
 // cut, and each move is a fixed piece of choreography rather than something tied to scroll position.
 const stage = document.querySelector('#stage');
 if (stage) startStage(stage);
@@ -15,6 +15,18 @@ function startStage(stage) {
   const IRIS = ['circle(0% at 50% 48%)', 'circle(76% at 50% 48%)'];
 
   const cuts = [...stage.querySelectorAll('.cut')];
+  // The first screen has two variants, chosen at random per page load (or by ?hero= / #shinjuku);
+  // the other one is parked outside the cut order until the switch brings it in.
+  const heroes = { revenant: stage.querySelector('[data-cut="film"]'), shinjuku: stage.querySelector('[data-cut="shinjuku"]') };
+  const asked = new URLSearchParams(location.search).get('hero');
+  let hero = asked in heroes ? asked : location.hash === '#shinjuku' ? 'shinjuku' : Math.random() < .5 ? 'revenant' : 'shinjuku';
+  const parkedHero = () => heroes[hero === 'revenant' ? 'shinjuku' : 'revenant'];
+  if (heroes.shinjuku) {
+    cuts.splice(cuts.indexOf(parkedHero()), 1);
+    cuts.splice(cuts.indexOf(heroes[hero]), 1);
+    cuts.unshift(heroes[hero]);
+    parkedHero().hidden = true;
+  }
   const ids = cuts.map(cut => cut.dataset.cut);
   // Cuts set in the corridor, and how far the camera has dollied in for each.
   const POSE = { film: 0, about: 1, contact: .72 };
@@ -146,8 +158,7 @@ function startStage(stage) {
 
   // ---- Reels: three works per cut. The active one fills the stage behind the text. ----
   const reels = new Map();
-  cuts.forEach(cut => {
-    if (!cut.classList.contains('cut--reel')) return;
+  stage.querySelectorAll('.cut--reel').forEach(cut => {
     const cards = [...cut.querySelectorAll('.card')];
     const field = name => cut.querySelector(`[data-f="${name}"]`);
     const fields = { eyebrow: field('eyebrow'), title: field('title'), desc: field('desc'), meta: field('meta') };
@@ -268,6 +279,53 @@ function startStage(stage) {
   });
 
   stage.holdReel = on => reels.get(ids[current])?.hold(on);
+
+  // ---- First screen switch ----
+  const switchButtons = [...stage.querySelectorAll('.hero-switch [data-hero]')];
+  function markHero() {
+    stage.dataset.hero = hero;
+    switchButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.hero === hero)));
+    railButtons[0].dataset.go = ids[0];
+  }
+  function switchHero(next) {
+    if (next === hero || !(next in heroes) || locked || current !== 0 || stage.classList.contains('space-inside')) return;
+    const old = cuts[0];
+    const incoming = heroes[next];
+    locked = true;
+    settle();
+    hero = next;
+    // The outgoing variant rides along as a temporary extra index so the usual world move applies.
+    cuts.push(old);
+    ids.push(ids[0]);
+    cuts[0] = incoming;
+    ids[0] = incoming.dataset.cut;
+    incoming.hidden = false;
+    old.classList.replace('is-active', 'is-leaving');
+    old.inert = true;
+    incoming.classList.add('is-active');
+    incoming.inert = false;
+    chrome(0);
+    markHero();
+    if (reduce.matches) {
+      snapWorld(0);
+    } else {
+      exitCut(old, 1);
+      moveWorld(cuts.length - 1, 0, 1);
+      enterCut(incoming, 1, isMedia(0) ? 620 : 520);
+    }
+    later(() => {
+      cuts.pop();
+      ids.pop();
+      old.classList.remove('is-leaving');
+      old.hidden = true;
+      unlock();
+    }, reduce.matches ? 0 : LOCK);
+  }
+  switchButtons.forEach(button => {
+    button.addEventListener('click', () => switchHero(button.dataset.hero));
+    // The other variant's media loads when the switch is approached.
+    for (const event of ['pointerenter', 'focus']) button.addEventListener(event, () => reels.forEach(reel => reel.preload()), { once: true });
+  });
 
   // ---- The world behind the text: corridor camera, the iris onto a work, the wipe between reels. ----
   function corridor(on) {
@@ -492,7 +550,8 @@ function startStage(stage) {
   }
 
   const first = Math.max(0, indexOfHash());
-  if (first || reduce.matches) {
+  markHero();
+  if (first || reduce.matches || hero !== 'revenant') {
     cuts.forEach((cut, index) => {
       cut.classList.toggle('is-active', index === first);
       cut.inert = index !== first;
