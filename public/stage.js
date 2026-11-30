@@ -404,7 +404,10 @@ function startStage(stage) {
 
   stage.addEventListener('click', event => {
     const target = event.target.closest('[data-go]');
-    if (target) go(ids.indexOf(target.dataset.go));
+    if (!target) return;
+    // After a mouse click the button would keep focus, and the next key press would pin its label open.
+    if (event.detail) target.blur();
+    go(ids.indexOf(target.dataset.go));
   });
   const indexOfHash = () => cuts.findIndex(cut => cut.id === location.hash.slice(1));
   addEventListener('hashchange', () => {
