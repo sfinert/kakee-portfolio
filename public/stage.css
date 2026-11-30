@@ -543,3 +543,24 @@ html:has(.stage-page), .stage-page { height: 100%; overflow: hidden; overscroll-
   .backdrop, .shade, .rail > button i, .card__img img { transition: none; }
   .film__dot, .film__cue i::after { animation: none; }
 }
+
+/* Shinjuku as the first screen: the Revenant hero's type in place of the reel copy. */
+.cut--hero .reel__label, .cut--hero .reel__info { display: none; }
+.stage[data-cut="shinjuku"] .shade--film { opacity: 1; }
+.stage[data-cut="shinjuku"].is-media .shade--media { opacity: 0; }
+.stage[data-cut="shinjuku"] .space-cue { bottom: calc(var(--u) * 96); }
+.cut--hero .film__col, .cut--hero .film__body, .cut--hero .film__now, .cut--hero .film__index { transition: opacity .6s ease; }
+.stage.space-inside .cut--hero .film__body, .stage.space-inside .cut--hero .film__now, .stage.space-inside .cut--hero .film__index { opacity: 0; pointer-events: none; }
+.stage.space-inside .cut--hero .film__title { opacity: .4; }
+/* The variant switch: a touch larger, the active one marked with a dot. */
+.hero-switch { font-size: max(11px, calc(var(--u) * 12)); gap: 12px; }
+.hero-switch button { position: relative; opacity: .5; text-decoration: none; }
+.hero-switch button:hover { opacity: .95; }
+.hero-switch button[aria-pressed="true"] { text-decoration: none; padding-left: 14px; }
+.hero-switch button[aria-pressed="true"]::before { position: absolute; left: 0; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: #dccefc; content: ''; }
+.hero-switch button::after { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s ease; content: ''; }
+.hero-switch button:hover::after, .hero-switch button:focus-visible::after { transform: scaleX(1); }
+
+/* Clear of the hero body copy at the top right: sit above the scroll cue. */
+.hero-switch { top: auto; bottom: calc(var(--u) * 150); }
+@media (max-width: 760px) { .cut--hero .film__now { display: none; } }
