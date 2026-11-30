@@ -308,9 +308,12 @@ function startStage(stage) {
       if (button.dataset.go === ids[index]) button.setAttribute('aria-current', 'true');
       else button.removeAttribute('aria-current');
     });
-    const url = new URL(location.href);
-    url.hash = index ? cuts[index].id : '';
-    history.replaceState(history.state, '', url);
+    // Embedded viewers may refuse history writes; the cut still changes without the address.
+    try {
+      const url = new URL(location.href);
+      url.hash = index ? cuts[index].id : '';
+      history.replaceState(history.state, '', url);
+    } catch {}
   }
 
   function go(to) {
