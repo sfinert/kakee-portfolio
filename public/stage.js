@@ -343,7 +343,10 @@ function startStage(stage) {
       // Push on towards the light at the end of the corridor; the work opens out of it.
       tween('progress', 1, { duration: 700 });
       tween('push', 2.6, { delay: 80, duration: 1150, ease: x => x * x * x });
-      run(light, [{ opacity: 0 }, { opacity: .92, offset: .5 }, { opacity: 0 }], { delay: 260, duration: 1250, easing: 'linear' });
+      // The dark station opens out of a dim, tinted glow rather than the corridor's white light.
+      const dim = ids[to] === 'shinjuku';
+      light.classList.toggle('light--dim', dim);
+      run(light, [{ opacity: 0 }, { opacity: dim ? .5 : .92, offset: .5 }, { opacity: 0 }], { delay: 260, duration: dim ? 1500 : 1250, easing: 'linear' });
       run(backdrops, [{ clipPath: IRIS[0] }, { clipPath: IRIS[1] }], { delay: 560, duration: 900, easing: QOUT });
       later(() => reels.get(ids[to]).start({ cut: true }), 520);
       later(() => corridor(false), 1500);
@@ -352,7 +355,9 @@ function startStage(stage) {
       driver.progress = POSE[ids[to]];
       driver.push = 2.2;
       tween('push', 0, { delay: 250, duration: 1350 });
-      run(light, [{ opacity: 0 }, { opacity: .8, offset: .55 }, { opacity: 0 }], { delay: 60, duration: 1100, easing: 'linear' });
+      const dim = ids[from] === 'shinjuku';
+      light.classList.toggle('light--dim', dim);
+      run(light, [{ opacity: 0 }, { opacity: dim ? .45 : .8, offset: .55 }, { opacity: 0 }], { delay: 60, duration: dim ? 1500 : 1100, easing: 'linear' });
       run(backdrops, [{ clipPath: IRIS[1] }, { clipPath: IRIS[0] }], { delay: 120, duration: 760, easing: INOUT });
       later(() => reels.get(ids[from]).stop(), 900);
     } else {

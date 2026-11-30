@@ -130,6 +130,8 @@ html:has(.stage-page), .stage-page { height: 100%; overflow: hidden; overscroll-
   opacity: 0;
   pointer-events: none;
 }
+/* Leaving or entering the dark Shinjuku still: a dim, cool glow instead of white. */
+.light.light--dim { background: radial-gradient(circle at 50% 48%, #4c5d63 0, #2c393fd9 26%, #1a222800 72%); }
 .shade { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity .8s ease; }
 .shade--film { background: linear-gradient(180deg, #05080dcc 0%, #05080d59 26%, #05080d00 46%, #05080d00 66%, #05080dbf 100%); }
 .shade--about {
