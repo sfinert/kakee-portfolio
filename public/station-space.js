@@ -4,9 +4,11 @@ import * as THREE from 'three';
 // onto the rebuilt station geometry. Surfaces the render camera cannot see fall back to a darkened vertex color.
 // The plate projected onto the geometry. null = the backdrop still itself (whatever the page shows);
 // a path = a separate plate that crossfades in over the still.
-const PLATE = null;
+const PLATE = 'media/stage/station-space-plate-4k.jpg';
 // How far the first scroll carries the camera into the platform, in metres.
-const DEPTH = 3;
+const DEPTH = 4;
+// The cut that owns the space; elsewhere (the Worlds reel) the same still stays a plain still.
+const CUT = 'shinjuku';
 
 const still = document.querySelector('.backdrops [data-work="station"]');
 const stage = document.querySelector('#stage');
@@ -65,22 +67,28 @@ function setupStationSpace(still, stage) {
       }
       sync();
     }, { once: true });
-    plate.src = PLATE || still.currentSrc || still.src || still.dataset.src;
+    // The 4K plate only where the GPU can hold it; otherwise the still itself.
+    const probe = document.createElement('canvas').getContext('webgl');
+    const fits = probe && probe.getParameter(probe.MAX_TEXTURE_SIZE) >= 4320;
+    probe?.getExtension('WEBGL_lose_context')?.loseContext();
+    plate.src = (fits && PLATE) || still.currentSrc || still.src || still.dataset.src;
   }
 
-  const active = () => still.classList.contains('is-on');
+  const active = () => still.classList.contains('is-on') && stage.dataset.cut === CUT;
 
   function enter() {
     inside = true;
+    stage.classList.add('space-inside');
     stage.holdReel?.(true);
     space.setRunning(true);
-    space.to(1, 2000);
+    space.to(1, 2300);
     canvas.classList.add('is-on');
     sync();
   }
   function leave(walk) {
     if (!inside) return;
     inside = false;
+    stage.classList.remove('space-inside');
     stage.holdReel?.(false);
     if (walk) {
       space.to(0, 1600, () => {
@@ -116,6 +124,7 @@ function setupStationSpace(still, stage) {
   }
 
   new MutationObserver(sync).observe(still, { attributes: true, attributeFilter: ['class', 'src'] });
+  new MutationObserver(sync).observe(stage, { attributes: true, attributeFilter: ['data-cut'] });
   document.addEventListener('visibilitychange', sync);
   reduce.addEventListener('change', () => {
     if (!reduce.matches) return;
@@ -139,7 +148,7 @@ function rowMajor(values) {
 }
 
 function createSpace(data, canvas, plate) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
   renderer.setClearColor(0x0b1214, 1);
 
@@ -169,7 +178,11 @@ function createSpace(data, canvas, plate) {
   texture.minFilter = THREE.LinearFilter;
   texture.generateMipmaps = false;
   // A mipmapped copy feeds the soft fill for surfaces the render camera never saw.
-  const smearTexture = new THREE.Texture(plate);
+  // A small copy is enough for a blur, and keeps the 4K plate from being stored twice.
+  const small = document.createElement('canvas');
+  small.width = 512; small.height = Math.round(512 * plate.naturalHeight / plate.naturalWidth);
+  small.getContext('2d').drawImage(plate, 0, 0, small.width, small.height);
+  const smearTexture = new THREE.CanvasTexture(small);
   smearTexture.minFilter = THREE.LinearMipmapLinearFilter;
   smearTexture.generateMipmaps = true;
   smearTexture.needsUpdate = true;
@@ -218,7 +231,7 @@ function createSpace(data, canvas, plate) {
         float weight = step(0., clip.w) * edge.x * edge.y * visible;
         float fog = smoothstep(6., 45., fragDepth);
         // Gaps the still cannot cover: a blurred smear of the same image (same texture feel), toned by the vertex colour.
-        vec3 smear = texture2D(uSmear, clamp(uv, 0., 1.), 4.5).rgb;
+        vec3 smear = texture2D(uSmear, clamp(uv, 0., 1.), 1.5).rgb;
         vec3 fallback = mix(mix(vColor * .82, smear * .85, .7), uFog, fog * .4);
         gl_FragColor = vec4(mix(fallback, texture2D(uPlate, uv).rgb, weight), 1.);
       }`

@@ -71,6 +71,12 @@ html:has(.stage-page), .stage-page { height: 100%; overflow: hidden; overscroll-
 .backdrop.is-cut { transition: none; }
 /* The station space sits pixel-aligned on its still, so it only fades. */
 .backdrop--space { transform: none; transition: opacity .45s ease; }
+/* A cut with a single work: no card strip; inside the space the copy steps back to a caption. */
+.cut--solo .reel__cards { display: none; }
+.cut--solo .reel__info > *, .cut--solo .reel__label, .cut--solo .reel__all { transition: opacity .6s ease; }
+.stage.space-inside .cut--solo .reel__info > :not(.reel__eyebrow):not(.reel__title),
+.stage.space-inside .cut--solo .reel__all { opacity: 0; pointer-events: none; }
+.stage.space-inside .cut--solo .reel__title { opacity: .55; }
 .space-cue {
   position: absolute;
   right: var(--gx);

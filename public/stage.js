@@ -367,7 +367,9 @@ function startStage(stage) {
     stage.classList.toggle('is-media', media);
     driver.progress = media ? 1 : POSE[ids[index]];
     driver.push = 0;
-    reels.forEach((reel, id) => (id === ids[index] ? reel.start({ cut: true }) : reel.stop()));
+    // Stop the others first: two reels may share a backdrop layer.
+    reels.forEach((reel, id) => id !== ids[index] && reel.stop());
+    reels.get(ids[index])?.start({ cut: true });
     corridor(!media);
     if (media) reels.forEach(reel => reel.preload());
   }
