@@ -6,6 +6,14 @@
   <meta name="theme-color" content="#050505">
   <meta name="description" content="Kakee의 3D, 모션, 인터랙티브 작품을 모아 보는 작업 아카이브.">
   <title>Work — Kakee</title>
+  <link rel="canonical" href="https://sfinert.github.io/kakee-portfolio/works.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kakee">
+  <meta property="og:url" content="https://sfinert.github.io/kakee-portfolio/works.html">
+  <meta property="og:title" content="Work — Kakee">
+  <meta property="og:description" content="Kakee의 3D, 모션, 인터랙티브 작품을 모아 보는 작업 아카이브.">
+  <meta property="og:image" content="https://sfinert.github.io/kakee-portfolio/media/loathe-poster-desktop.jpg">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="hero.css">
@@ -144,7 +152,7 @@
     </section>
 
     <footer class="site-footer">
-      <a class="footer-brand" href="OPEN-PORTFOLIO.html">Kakee<span> / VISUAL RESEARCHER</span></a>
+      <a class="footer-brand" href="OPEN-PORTFOLIO.html">Kakee<span> / 3D &amp; MOVING IMAGE ARTIST</span></a>
       <p>장면을 만들고, 그 빛을 움직여 봅니다.</p>
       <div class="footer-links"><a href="https://www.instagram.com/kakeekukeko/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a><button type="button" data-open-contact>CONTACT ↗</button><span>© 2026</span></div>
     </footer>
@@ -176,7 +184,14 @@
       <ul class="project-highlights" id="projectHighlights"></ul>
       <div class="dialog-tools" id="projectTools"></div>
       <div class="project-files" id="projectFiles"></div>
-      <a class="dialog-source" id="projectSource" href="#" target="_blank" rel="noreferrer">원본 게시물 보기 <span>↗</span></a>
+      <div class="dialog-links">
+        <a class="dialog-source" id="projectSource" href="#" target="_blank" rel="noreferrer">원본 게시물 보기 <span>↗</span></a>
+        <button class="dialog-share" id="projectShare" type="button">이 작품 링크 복사</button>
+      </div>
+      <nav class="project-nav" id="projectNav" aria-label="다른 작품">
+        <button type="button" data-project-step="-1"><span aria-hidden="true">←</span><span><small>PREV</small><b></b></span></button>
+        <button type="button" data-project-step="1"><span><small>NEXT</small><b></b></span><span aria-hidden="true">→</span></button>
+      </nav>
     </div>
   </dialog>
 

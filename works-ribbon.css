@@ -249,5 +249,5 @@
   .works-reel + .work-section .work-card__caption h3 { overflow-wrap: anywhere; }
   .works-reel + .work-section .work-card__category { display: none; }
   .works-reel + .work-section .work-card__overlay { padding: 10px; }
-  .works-reel + .work-section .work-card__open { font-size: 8px; }
+  .works-reel + .work-section .work-card__open { font-size: 9.5px; }
 }

@@ -5,18 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="description" content="Kakee · 3D &amp; Moving Image Artist. I create worlds, characters, and cinematic experiences where space, motion, and sound come together.">
   <meta name="theme-color" content="#050505">
+  <link rel="canonical" href="https://sfinert.github.io/kakee-portfolio/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Kakee">
+  <meta property="og:url" content="https://sfinert.github.io/kakee-portfolio/">
   <meta property="og:title" content="Kakee — 3D · Motion · Interactive">
   <meta property="og:description" content="이미지와 3D 장면을 인터랙티브한 움직임으로 확장합니다.">
-  <meta property="og:image" content="media/works/revenant-poster.jpg">
+  <meta property="og:image" content="https://sfinert.github.io/kakee-portfolio/media/loathe-poster-desktop.jpg">
+  <meta property="og:image:width" content="1440">
+  <meta property="og:image:height" content="810">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Kakee","jobTitle":"3D & Moving Image Artist","url":"https://sfinert.github.io/kakee-portfolio/","sameAs":["https://www.instagram.com/kakeekukeko/"],"knowsAbout":["3D environment art","Prop modeling","Audiovisual","TouchDesigner","Unreal Engine 5","Blender","Maya"]}</script>
   <title>Kakee — 3D · Motion · Interactive</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="media/works/revenant-poster.jpg" fetchpriority="high">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="hero.css">
-  <link rel="stylesheet" href="about.css">
+  <link rel="stylesheet" href="stage.css">
+  <noscript><style>
+    html, body.stage-page { height: auto; overflow: auto; }
+    .stage { position: static; }
+    .stage.pre :is(.cut, .rail) { opacity: 1; }
+    .stage .cut { position: relative; inset: auto; min-height: 100svh; visibility: visible; }
+    .stage .hero__stage, .stage .backdrops, .stage .shade { display: none; }
+  </style></noscript>
   <script src="assets/revenant-hero-data.js" defer></script>
 </head>
-<body class="home-page">
+<body class="home-page stage-page">
   <header class="site-header">
     <a class="brand" href="#top" aria-label="Kakee 홈">
       <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
@@ -32,56 +47,165 @@
     </nav>
   </header>
 
-  <main class="site-shell" id="top">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero__stage">
-        <div class="hero__frame">
-          <video id="heroVideo" class="hero__video" src="media/works/revenant.mp4" poster="media/works/revenant-poster.jpg" loop playsinline preload="auto" aria-label="Loathe — Revenant 영상"></video>
-          <canvas id="heroField" class="hero__field" aria-hidden="true" hidden></canvas>
-        </div>
-        <div class="hero__footer">
-          <h1 class="hero__credit" id="hero-title">Loathe <span>—</span> Revenant</h1>
-          <span class="hero__scroll" aria-hidden="true">Scroll to enter <span>↓</span></span>
-          <div class="hero__controls">
-            <button class="hero__play" type="button" aria-label="재생" title="재생">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="icon-play" d="m9 5 10 7-10 7Z"/><path class="icon-pause" d="M9 6v12m6-12v12"/></svg>
-            </button>
-            <button class="hero__sound" type="button" aria-label="소리 켜기" title="소리 켜기">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h4l5-4v12l-5-4H4z"/><path class="icon-wave" d="M16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/><path class="icon-muted" d="m16.5 10 4 4m0-4-4 4"/></svg>
-            </button>
-          </div>
-        </div>
+  <!-- One fixed stage, five cuts. A wheel tick, swipe or arrow key moves one cut at a time. -->
+  <main class="stage hero pre" id="stage" data-cut="film">
+    <div class="hero__stage">
+      <div class="hero__frame">
+        <video id="heroVideo" class="hero__video" src="media/works/revenant.mp4" poster="media/works/revenant-poster.jpg" loop playsinline preload="auto" aria-label="Loathe — Revenant 영상"></video>
+        <canvas id="heroField" class="hero__field" aria-hidden="true" hidden></canvas>
+        <div class="word" aria-hidden="true"><span><i>K</i><i>a</i><i>k</i><i>e</i><i>e</i></span></div>
+        <canvas id="heroCloud" class="hero__cloud" aria-hidden="true" hidden></canvas>
       </div>
-      <section class="about-section about-studio" id="about" aria-labelledby="about-title">
-        <div class="about-content">
-          <p class="about-kicker" data-reveal><span class="mask"><span>Kakee</span></span><span class="mask"><span>3D &amp; Moving Image Artist</span></span></p>
-          <h2 class="about-mark" id="about-title" data-reveal aria-label="Kakee"><span aria-hidden="true" style="--i:0">K</span><span aria-hidden="true" style="--i:1">a</span><span aria-hidden="true" style="--i:2">k</span><span aria-hidden="true" style="--i:3">e</span><span aria-hidden="true" style="--i:4">e</span></h2>
-          <div class="about-grid">
-            <div class="about-lead">
-              <p class="about-tagline" data-reveal><span class="mask"><span>Worlds with</span></span><span class="mask"><span>a pulse.</span></span></p>
-              <p class="about-statement" data-reveal><span class="mask"><span>I create worlds, characters, and cinematic experiences where space, motion, and sound come together.</span></span></p>
-            </div>
-            <div class="about-body">
-              <p class="about-headline" data-reveal><span class="mask"><span>상상한 세계가 감각되는 순간을 만듭니다.</span></span></p>
-              <p class="about-copy" data-reveal><span class="mask"><span>회화에서 출발한 시각적 감각과 심리학에 대한 관심을 바탕으로, 이미지와 공간이 사람에게 남기는 경험을 탐구합니다.</span></span></p>
-              <p class="about-process" data-reveal><span class="mask"><span>3D로 공간과 캐릭터를 구축하고, 빛과 움직임, 사운드를 통해 하나의 세계에 고유한 분위기와 리듬을 부여합니다.</span></span></p>
-              <p class="about-process" data-reveal><span class="mask"><span>게임 시네마틱부터 실시간 비주얼, 인터랙티브 미디어와 AI 기반 영상까지. 매체와 기술의 경계를 넘나들며, 상상 속 장면이 감각적인 경험으로 이어지는 방식을 실험합니다.</span></span></p>
-              <p class="about-tools" data-reveal><span class="mask"><span>Blender · Maya · ZBrush · Substance Painter · Unreal Engine 5 · TouchDesigner</span></span></p>
-              <div class="about-actions" data-reveal>
-                <a class="about-work" href="OPEN-WORKS.html"><span>작업 보기</span><span aria-hidden="true">→</span></a>
-                <button class="about-collab" type="button" data-open-contact><span>함께 작업하기</span><span aria-hidden="true">↗</span></button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+    </div>
+
+    <div class="backdrops" aria-hidden="true">
+      <video class="backdrop backdrop--band" data-work="ritual" data-src="media/stage/ritual.mp4" poster="media/stage/ritual.jpg" muted loop playsinline preload="none"></video>
+      <video class="backdrop" data-work="revenant" data-src="media/stage/revenant.mp4" poster="media/stage/revenant.jpg" muted loop playsinline preload="none"></video>
+      <video class="backdrop" data-work="heavener" data-src="media/stage/heavener.mp4" poster="media/stage/heavener.jpg" muted loop playsinline preload="none"></video>
+      <video class="backdrop" data-work="foodtruck" data-src="media/stage/foodtruck.mp4" poster="media/stage/foodtruck.jpg" muted loop playsinline preload="none"></video>
+      <img class="backdrop" data-work="station" data-src="media/works/shinjuku-final.jpg" alt="">
+      <img class="backdrop" data-work="lantern" data-src="media/works/lantern-desert.jpg" alt="">
+    </div>
+    <div class="light" aria-hidden="true"></div>
+    <div class="shade shade--film" aria-hidden="true"></div>
+    <div class="shade shade--about" aria-hidden="true"></div>
+    <div class="shade shade--media" aria-hidden="true"></div>
+    <div class="shade shade--contact" aria-hidden="true"></div>
+
+    <nav class="rail" aria-label="장면 이동">
+      <p class="rail__count" aria-hidden="true"><b>01</b><span>/ 05</span></p>
+      <button type="button" data-go="film" aria-current="true"><i></i><span>Film</span></button>
+      <button type="button" data-go="about"><i></i><span>Kakee</span></button>
+      <button type="button" data-go="moving-image"><i></i><span>Moving Image</span></button>
+      <button type="button" data-go="worlds"><i></i><span>Worlds &amp; Objects</span></button>
+      <button type="button" data-go="contact"><i></i><span>Contact</span></button>
+      <div class="rail__sound hero__controls">
+        <button class="hero__play" type="button" aria-label="재생" title="재생">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="icon-play" d="m9 5 10 7-10 7Z"/><path class="icon-pause" d="M9 6v12m6-12v12"/></svg>
+        </button>
+        <button class="hero__sound" type="button" aria-label="소리 켜기" title="소리 켜기">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h4l5-4v12l-5-4H4z"/><path class="icon-wave" d="M16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/><path class="icon-muted" d="m16.5 10 4 4m0-4-4 4"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- 01 · Film -->
+    <section class="cut cut--film is-active" id="top" data-cut="film" aria-labelledby="film-title">
+      <div class="film__col">
+        <h1 class="kicker m" id="film-title" data-in="down"><span class="mi">Kakee — 3D &amp; Moving Image Artist</span></h1>
+        <p class="film__title m" data-in="down"><span class="mi">Worlds with<br>a pulse.</span></p>
+      </div>
+      <p class="film__body m" data-in="up"><span class="mi">I create worlds, characters, and cinematic experiences where space, motion, and sound come together.</span></p>
+      <p class="film__now" data-in="fade">
+        <span class="film__dot" aria-hidden="true"></span>
+        <span><small>NOW PLAYING</small>Loathe — Revenant · 01:35</span>
+        <a href="OPEN-WORKS.html?work=revenant">작업 보기 <span aria-hidden="true">↗</span></a>
+      </p>
+      <p class="film__cue" data-in="fade" aria-hidden="true"><i></i><span>Scroll</span><span>Swipe</span></p>
+      <div class="film__index">
+        <button class="cap m" type="button" data-go="about" data-in="up"><span class="mi"><b>01</b><span class="cap__t"><strong>Kakee</strong>소개 · About</span></span></button>
+        <button class="cap m" type="button" data-go="moving-image" data-in="up"><span class="mi"><b>02</b><span class="cap__t"><strong>Moving Image</strong>오디오비주얼 3편</span></span></button>
+        <button class="cap m" type="button" data-go="worlds" data-in="up"><span class="mi"><b>03</b><span class="cap__t"><strong>Worlds &amp; Objects</strong>환경 · 프롭 3점</span></span></button>
+        <button class="cap m" type="button" data-go="contact" data-in="up"><span class="mi"><b>04</b><span class="cap__t"><strong>Contact</strong>함께 작업하기</span></span></button>
+      </div>
     </section>
 
-    <footer class="site-footer">
-      <a class="footer-brand" href="#top">Kakee<span> / VISUAL RESEARCHER</span></a>
-      <p>장면을 만들고, 그 빛을 움직여 봅니다.</p>
-      <div class="footer-links"><a href="https://www.instagram.com/kakeekukeko/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a><button type="button" data-open-contact>CONTACT ↗</button><span>© 2026</span></div>
-    </footer>
+    <!-- 02 · Kakee, inside the corridor -->
+    <section class="cut cut--about" id="about" data-cut="about" aria-labelledby="about-title" inert>
+      <div class="about__col">
+        <p class="kicker m" data-in="down"><span class="mi">About</span></p>
+        <h2 class="about__headline m" id="about-title" data-in="down"><span class="mi">상상한 세계가<br>감각되는 순간을 만듭니다.</span></h2>
+        <div class="about__copy">
+          <p class="m" data-in="up"><span class="mi">회화에서 출발한 시각적 감각과 심리학에 대한 관심을 바탕으로, 이미지와 공간이 사람에게 남기는 경험을 탐구합니다.</span></p>
+          <p class="m" data-in="up"><span class="mi">3D로 공간과 캐릭터를 구축하고, 빛과 움직임, 사운드를 통해 하나의 세계에 고유한 분위기와 리듬을 부여합니다.</span></p>
+          <p class="m" data-in="up"><span class="mi">게임 시네마틱부터 실시간 비주얼, 인터랙티브 미디어와 AI 기반 영상까지. 매체와 기술의 경계를 넘나들며, 상상 속 장면이 감각적인 경험으로 이어지는 방식을 실험합니다.</span></p>
+        </div>
+        <div class="about__actions" data-in="fade">
+          <button class="text-link" type="button" data-go="moving-image"><span>작업 보기</span><span aria-hidden="true">→</span></button>
+          <button class="text-link" type="button" data-open-contact><span>함께 작업하기</span><span aria-hidden="true">↗</span></button>
+        </div>
+      </div>
+      <div class="about__tools m" data-in="up">
+        <div class="mi">
+          <p>Tools</p>
+          <ul><li>Blender</li><li>Maya</li><li>ZBrush</li><li>Substance Painter</li><li>Unreal Engine 5</li><li>TouchDesigner</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · Moving Image -->
+    <section class="cut cut--reel" id="moving-image" data-cut="moving-image" aria-labelledby="reel-film" inert>
+      <p class="reel__label" id="reel-film" data-g="0"><b>01</b><strong>Moving Image</strong><span>오디오비주얼 · 실시간 영상</span></p>
+      <a class="reel__all text-link" href="OPEN-WORKS.html#work-touchdesigner" data-g="0"><span>전체 작업</span><span aria-hidden="true">→</span></a>
+      <div class="reel__info" data-g="60">
+        <p class="reel__eyebrow" data-f="eyebrow">AUDIOVISUAL / UNREAL ENGINE</p>
+        <h2 class="reel__title m"><span class="mi" data-f="title">Ritual of Data</span></h2>
+        <p class="reel__desc" data-f="desc">종묘의 구조 위에서 오방색이 빛의 순환으로 생겨나고 사라집니다. 수많은 파티클이 전자음악에 반응하며 제례의 호흡처럼 이어지는 영상.</p>
+        <p class="reel__meta" data-f="meta">2025 · 01:50</p>
+        <a class="reel__open text-link" href="OPEN-WORKS.html?work=ritual"><span>프로젝트 보기</span><span aria-hidden="true">↗</span></a>
+      </div>
+      <ol class="reel__cards">
+        <li data-g="0"><a class="card is-on" href="OPEN-WORKS.html?work=ritual" data-work="ritual"
+          data-eyebrow="AUDIOVISUAL / UNREAL ENGINE" data-meta="2025 · 01:50"
+          data-desc="종묘의 구조 위에서 오방색이 빛의 순환으로 생겨나고 사라집니다. 수많은 파티클이 전자음악에 반응하며 제례의 호흡처럼 이어지는 영상.">
+          <span class="card__img"><img src="media/stage/ritual.jpg" alt="" loading="lazy"><span class="card__bar"></span></span>
+          <span class="card__cap"><span class="card__no">01</span><strong>Ritual of Data</strong></span></a></li>
+        <li data-g="90"><a class="card" href="OPEN-WORKS.html?work=revenant" data-work="revenant"
+          data-eyebrow="AUDIOVISUAL / BLENDER × TOUCHDESIGNER" data-meta="01:35"
+          data-desc="Loathe의 곡을 처음 들었을 때 떠오른 이미지. Blender에서 패스별로 렌더한 빛을 TouchDesigner에서 음악에 반응하도록 엮었습니다.">
+          <span class="card__img"><img src="media/stage/revenant.jpg" alt="" loading="lazy"><span class="card__bar"></span></span>
+          <span class="card__cap"><span class="card__no">02</span><strong>Revenant</strong></span></a></li>
+        <li data-g="180"><a class="card" href="OPEN-WORKS.html?work=heavener" data-work="heavener"
+          data-eyebrow="AUDIOVISUAL / FIREFLY × TOUCHDESIGNER" data-meta="00:28 + 00:33"
+          data-desc="좋아하는 밴드의 음악에서 떠오른 심상을 생성형 도구로 재현하고, TouchDesigner로 음악에 맞춘 이펙트를 실험했습니다.">
+          <span class="card__img"><img src="media/stage/heavener.jpg" alt="" loading="lazy"><span class="card__bar"></span></span>
+          <span class="card__cap"><span class="card__no">03</span><strong>Heavener</strong></span></a></li>
+      </ol>
+    </section>
+
+    <!-- 04 · Worlds & Objects -->
+    <section class="cut cut--reel" id="worlds" data-cut="worlds" aria-labelledby="reel-world" inert>
+      <p class="reel__label" id="reel-world" data-g="0"><b>02</b><strong>Worlds &amp; Objects</strong><span>환경 · 프롭</span></p>
+      <a class="reel__all text-link" href="OPEN-WORKS.html#work-3d" data-g="0"><span>전체 작업</span><span aria-hidden="true">→</span></a>
+      <div class="reel__info" data-g="60">
+        <p class="reel__eyebrow" data-f="eyebrow">PROP / MAYA → UNREAL ENGINE 5</p>
+        <h2 class="reel__title m"><span class="mi" data-f="title">Neo Tokyo: Food Truck</span></h2>
+        <p class="reel__desc" data-f="desc">핸드 드로잉 컨셉을 기계적으로 개연성 있는 구조로 발전시킨 사이버펑크 푸드트럭. 완성한 에셋을 UE5로 옮겨 시네마틱으로 만들었습니다.</p>
+        <p class="reel__meta" data-f="meta">Prop Artist · 76.5h · ~220k tris</p>
+        <a class="reel__open text-link" href="OPEN-WORKS.html?work=foodtruck"><span>프로젝트 보기</span><span aria-hidden="true">↗</span></a>
+      </div>
+      <ol class="reel__cards">
+        <li data-g="0"><a class="card is-on" href="OPEN-WORKS.html?work=foodtruck" data-work="foodtruck"
+          data-eyebrow="PROP / MAYA → UNREAL ENGINE 5" data-meta="Prop Artist · 76.5h · ~220k tris"
+          data-desc="핸드 드로잉 컨셉을 기계적으로 개연성 있는 구조로 발전시킨 사이버펑크 푸드트럭. 완성한 에셋을 UE5로 옮겨 시네마틱으로 만들었습니다.">
+          <span class="card__img"><img src="media/works/food-truck-ue5-poster.jpg" alt="" loading="lazy"><span class="card__bar"></span></span>
+          <span class="card__cap"><span class="card__no">01</span><strong>Neo Tokyo: Food Truck</strong></span></a></li>
+        <li data-g="90"><a class="card" href="OPEN-WORKS.html?work=station" data-work="station"
+          data-eyebrow="ENVIRONMENT STUDY / MAYA · V-RAY" data-meta="Environment Artist · 33h · ~245k tris"
+          data-desc="지하철역 사진을 레퍼런스로 실사풍 텍스처를 목표로 한 환경. 모듈 배치로 씬 크기를 줄이고 필요한 곳에만 변주를 주었습니다.">
+          <span class="card__img"><img src="media/station-study.jpg" alt="" loading="lazy"><span class="card__bar"></span></span>
+          <span class="card__cap"><span class="card__no">02</span><strong>Shinjuku, After Hours</strong></span></a></li>
+        <li data-g="180"><a class="card" href="OPEN-WORKS.html?work=lantern" data-work="lantern"
+          data-eyebrow="HARD SURFACE PROP / 3D VIEWER" data-meta="Prop Artist · 37h · ~186k tris"
+          data-desc="UDIM 워크플로우로 근접 샷에서도 해상도를 유지한 랜턴 프롭. 상세 페이지에서 Texture · Clay · Wire로 돌려볼 수 있습니다.">
+          <span class="card__img"><img src="media/lantern-study.jpg" alt="" loading="lazy"><span class="card__bar"></span></span>
+          <span class="card__cap"><span class="card__no">03</span><strong>Field Lamp</strong></span></a></li>
+      </ol>
+    </section>
+
+    <!-- 05 · Contact, back in the corridor -->
+    <section class="cut cut--contact" id="contact" data-cut="contact" aria-labelledby="contact-title" inert>
+      <div class="contact__col">
+        <p class="kicker m" data-in="down"><span class="mi">Open for select projects</span></p>
+        <h2 class="contact__title" id="contact-title"><span class="m" data-in="up"><span class="mi">함께 만들어</span></span><span class="m" data-in="up"><span class="mi">볼까요?</span></span></h2>
+        <p class="contact__mail m" data-in="up"><a class="mi" href="mailto:sfinert@gmail.com">sfinert@gmail.com <span aria-hidden="true">↗</span></a></p>
+        <div class="contact__links" data-in="fade">
+          <a class="text-link" href="https://www.instagram.com/kakeekukeko/" target="_blank" rel="noreferrer"><span>Instagram</span><span aria-hidden="true">↗</span></a>
+          <a class="text-link" href="OPEN-WORKS.html"><span>All work</span><span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+      <p class="contact__foot" data-in="fade"><span>Kakee / 3D &amp; Moving Image Artist</span><span>장면을 만들고, 그 빛을 움직여 봅니다.</span><span>© 2026</span></p>
+    </section>
   </main>
 
   <dialog class="contact-dialog" id="contactDialog" aria-labelledby="contactTitle">

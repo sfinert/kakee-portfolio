@@ -165,7 +165,10 @@ const projectMedia = document.querySelector('#projectMedia');
 const projectFiles = document.querySelector('#projectFiles');
 const projectViewport = document.querySelector('#projectViewport');
 
-projectDialog?.addEventListener('close', () => {
+const projectNav = document.querySelector('#projectNav');
+const projectShare = document.querySelector('#projectShare');
+
+function clearProject() {
   closeProjectViewport();
   projectViewport.hidden = true;
   projectMedia.querySelectorAll('video').forEach(video => {
@@ -174,6 +177,56 @@ projectDialog?.addEventListener('close', () => {
     video.load();
   });
   projectMedia.replaceChildren();
+}
+
+// Each work has its own address (works.html?work=revenant) so it can be linked from the home
+// page or shared. Opening from a card adds a history entry, so Back closes the sheet.
+let currentProject = null;
+let pushedEntry = false;
+function projectUrl(key) {
+  const url = new URL(location.href);
+  if (key) url.searchParams.set('work', key);
+  else url.searchParams.delete('work');
+  return url;
+}
+function visibleProjects() {
+  return [...document.querySelectorAll('.work-card[data-project]:not([hidden])')].map(card => card.dataset.project);
+}
+
+projectDialog?.addEventListener('close', () => {
+  clearProject();
+  currentProject = null;
+  if (pushedEntry && new URLSearchParams(location.search).has('work')) {
+    pushedEntry = false;
+    history.back();
+  } else {
+    pushedEntry = false;
+    history.replaceState(null, '', projectUrl(null));
+  }
+});
+window.addEventListener('popstate', () => {
+  const key = new URLSearchParams(location.search).get('work');
+  if (key && projectData[key]) showProject(key, null, { history: 'none' });
+  else if (projectDialog?.open) {
+    pushedEntry = false;
+    projectDialog.close();
+  }
+});
+projectNav?.querySelectorAll('[data-project-step]').forEach(button => {
+  button.addEventListener('click', () => {
+    if (button.dataset.target) showProject(button.dataset.target, null, { history: 'replace' });
+  });
+});
+projectShare?.addEventListener('click', async () => {
+  const link = projectUrl(currentProject);
+  link.hash = '';
+  try {
+    await navigator.clipboard.writeText(link.href);
+    projectShare.textContent = '복사됨 ✓';
+  } catch {
+    projectShare.textContent = link.href;
+  }
+  setTimeout(() => { projectShare.textContent = '이 작품 링크 복사'; }, 1800);
 });
 
 function openDialog(dialog) {
@@ -365,9 +418,29 @@ function revealFrom(dialog, origin) {
   });
 }
 
-export function showProject(key, origin) {
+export function showProject(key, origin, { history: mode = 'push' } = {}) {
   const item = projectData[key];
   if (!item || !projectDialog) return;
+  const switching = projectDialog.open;
+  if (switching) clearProject();
+  currentProject = key;
+  if (mode === 'push' && !switching) {
+    history.pushState({ work: key }, '', projectUrl(key));
+    pushedEntry = true;
+  } else if (mode !== 'none') {
+    history.replaceState(history.state, '', projectUrl(key));
+  }
+  if (projectNav) {
+    const keys = visibleProjects();
+    const order = keys.includes(key) ? keys : Object.keys(projectData);
+    const at = order.indexOf(key);
+    projectNav.hidden = order.length < 2;
+    projectNav.querySelectorAll('[data-project-step]').forEach(button => {
+      const target = order[(at + Number(button.dataset.projectStep) + order.length) % order.length];
+      button.dataset.target = target;
+      button.querySelector('b').textContent = projectData[target].title;
+    });
+  }
   projectEyebrow.textContent = item.eyebrow;
   projectTitle.textContent = item.title;
   projectCopy.textContent = item.copy;
@@ -438,12 +511,22 @@ export function showProject(key, origin) {
   if (item.source) projectSource.href = item.source;
   projectViewport.hidden = !item.viewport;
   openDialog(projectDialog);
+  if (switching) projectDialog.scrollTop = 0;
   revealFrom(projectDialog, origin);
   if (item.viewport) openProjectViewport({ ...item.viewport, title: item.title });
 }
 
 document.querySelectorAll('.work-card__button[data-project], .work-card[data-project] .work-card__button').forEach(button => {
   button.addEventListener('click', () => showProject(button.closest('.work-card').dataset.project, button));
+});
+
+// Number every card in order, so the sequence has no gaps.
+document.querySelectorAll('.work-card[data-project]').forEach((card, index) => {
+  const overlay = card.querySelector('.work-card__overlay');
+  if (!overlay) return;
+  let number = overlay.querySelector('.work-card__number');
+  if (!number) overlay.append(number = Object.assign(document.createElement('span'), { className: 'work-card__number' }));
+  number.textContent = String(index + 1).padStart(2, '0');
 });
 
 const categoryLinks = [...document.querySelectorAll('.work-category-link[data-filter]')];
@@ -474,6 +557,37 @@ if (categoryLinks.length) {
 
   window.addEventListener('hashchange', showCategoryFromLocation);
   showCategoryFromLocation();
+}
+
+// A direct link to a work skips the reel, lands on its card and opens it.
+const linkedProject = new URLSearchParams(location.search).get('work');
+if (linkedProject && projectData[linkedProject] && projectDialog) {
+  const card = document.querySelector(`.work-card[data-project="${CSS.escape(linkedProject)}"]`);
+  const open = () => {
+    card?.scrollIntoView({ block: 'center', behavior: 'instant' });
+    showProject(linkedProject, null, { history: 'none' });
+  };
+  if (document.readyState === 'complete') open();
+  else window.addEventListener('load', open, { once: true });
+}
+
+// Home: the film previews play only while they are on screen.
+const previews = [...document.querySelectorAll('video[data-preview]')];
+if (previews.length && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const previewObserver = new IntersectionObserver(entries => {
+    entries.forEach(({ target, isIntersecting }) => {
+      if (isIntersecting) target.play().then(() => target.classList.add('is-playing')).catch(() => {});
+      else target.pause();
+    });
+  }, { threshold: .35 });
+  previews.forEach(video => previewObserver.observe(video));
+}
+
+const selected = document.querySelector('.selected');
+if (selected) {
+  new IntersectionObserver(([entry]) => {
+    document.body.classList.toggle('is-past-hero', entry.isIntersecting || entry.boundingClientRect.top < 0);
+  }, { rootMargin: '0px 0px -100% 0px' }).observe(selected);
 }
 
 const copyButton = document.querySelector('#copyEmail');

@@ -8,6 +8,9 @@ function setupHero(hero) {
   const frame = hero.querySelector('.hero__frame');
   const canvas = hero.querySelector('#heroField');
   const video = hero.querySelector('#heroVideo');
+  // On the stage home the points are drawn on a canvas of their own, so the name can sit
+  // between the room and the figure.
+  const cloudCanvas = hero.querySelector('#heroCloud');
   const play = hero.querySelector('.hero__play');
   const sound = hero.querySelector('.hero__sound');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -33,7 +36,7 @@ function setupHero(hero) {
 
   function syncPlayback(allowSilentFallback = true) {
     const revision = ++playbackRevision;
-    if (!visible || !pageActive || document.hidden || !(manualPlay ?? !motion.matches)) {
+    if (!visible || !pageActive || document.hidden || hero.stageDriver?.active === false || !(manualPlay ?? !motion.matches)) {
       if (!video.paused) video.pause();
       syncControls();
       return;
@@ -88,19 +91,22 @@ function setupHero(hero) {
   function showField() {
     if (motion.matches) {
       canvas.hidden = true;
+      if (cloudCanvas) cloudCanvas.hidden = true;
       hero.removeAttribute('data-scene');
       return;
     }
     if (field) {
       canvas.hidden = false;
+      if (cloudCanvas) cloudCanvas.hidden = false;
       field.requestDraw();
     } else if (window.REVENANT_CORRIDOR) {
       try {
         field = startField(window.REVENANT_CORRIDOR, {
-          hero, stage, frame, canvas, video,
-          isVisible: () => visible && pageActive && !motion.matches
+          hero, stage, frame, canvas, cloudCanvas, video,
+          isVisible: () => visible && pageActive && !motion.matches && hero.stageDriver?.active !== false
         });
         canvas.hidden = false;
+        if (cloudCanvas) cloudCanvas.hidden = false;
         field.requestDraw();
       } catch (error) {
         console.warn('Revenant 3D scene unavailable:', error);
@@ -115,15 +121,23 @@ function setupHero(hero) {
     }
   }
 
-  frame.addEventListener('pointermove', event => field?.move(event), { passive: true });
-  frame.addEventListener('pointerdown', event => field?.move(event), { passive: true });
+  // The stage home covers the frame with its own layers, so the pointer is read from the whole stage.
+  const surface = cloudCanvas ? hero : frame;
+  surface.addEventListener('pointermove', event => field?.move(event), { passive: true });
+  surface.addEventListener('pointerdown', event => field?.move(event), { passive: true });
   for (const event of ['pointerleave', 'pointercancel', 'pointerup']) {
-    frame.addEventListener(event, () => field?.release(), { passive: true });
+    surface.addEventListener(event, () => field?.release(), { passive: true });
   }
   motion.addEventListener('change', () => {
     syncPlayback();
     showField();
   });
+  hero.heroApi = {
+    sync() {
+      syncPlayback();
+      field?.requestDraw();
+    }
+  };
   syncControls();
   syncPlayback();
   showField();
@@ -472,12 +486,15 @@ function createVideoProjection(video, original, origin, orientation, subject, fl
   return { materials, attach, update };
 }
 
-function startField(data, { hero, stage, frame, canvas, video, isVisible }) {
+function startField(data, { hero, stage, frame, canvas, cloudCanvas, video, isVisible }) {
   THREE.ColorManagement.enabled = true;
   const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true, powerPreference: 'high-performance' });
   renderer.outputEncoding = THREE.sRGBEncoding;
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.4));
   renderer.autoClear = false;
+  const cloudRenderer = cloudCanvas && new THREE.WebGLRenderer({ canvas: cloudCanvas, alpha: false, antialias: false, powerPreference: 'high-performance' });
+  cloudRenderer?.setPixelRatio(renderer.getPixelRatio());
+  cloudRenderer?.setClearColor(0, 1);
 
   const { camera: original, subject } = data;
   const camera = new THREE.PerspectiveCamera(original.verticalFov, original.aspect, .075, 80);
@@ -663,7 +680,10 @@ function startField(data, { hero, stage, frame, canvas, video, isVisible }) {
     const dt = lastFrame ? Math.min(.05, (now - lastFrame) / 1000) : 1 / 60;
     lastFrame = now;
     const ease = 1 - Math.exp(-dt * 8);
-    const scroll = THREE.MathUtils.clamp(-hero.getBoundingClientRect().top / travelHeight, 0, 1);
+    // The stage home drives the dolly itself; the scrolling home reads it from the page position.
+    const driver = hero.stageDriver;
+    const scroll = driver ? THREE.MathUtils.clamp(driver.progress, 0, 1)
+      : THREE.MathUtils.clamp(-hero.getBoundingClientRect().top / travelHeight, 0, 1);
     cameraProgress ??= scroll;
     cameraProgress += (scroll - cameraProgress) * ease;
     const blend = THREE.MathUtils.smoothstep(cameraProgress, .075, .32);
@@ -681,7 +701,7 @@ function startField(data, { hero, stage, frame, canvas, video, isVisible }) {
     if (bands) uniforms.uAudio.value.lerp(targetAudio.set(bands[0], bands[1], bands[2]).multiplyScalar(1 / 255), ease);
     else uniforms.uAudio.value.multiplyScalar(1 - ease);
 
-    camera.position.copy(origin).addScaledVector(direction, step * (camera.aspect < .84 ? 3.5 : 5.2));
+    camera.position.copy(origin).addScaledVector(direction, step * (camera.aspect < .84 ? 3.5 : 5.2) + (driver?.push || 0));
     camera.position.x += pointer.x * pointerStrength * blend * .17;
     camera.position.y += pointer.y * pointerStrength * blend * .085;
     camera.quaternion.copy(orientation);
@@ -700,7 +720,7 @@ function startField(data, { hero, stage, frame, canvas, video, isVisible }) {
       fadeMaterial.opacity = blend;
       renderer.render(composite, flatCamera);
     }
-    renderer.render(cloud, camera);
+    (cloudRenderer || renderer).render(cloud, camera);
     requestDraw();
   }
 
@@ -713,6 +733,7 @@ function startField(data, { hero, stage, frame, canvas, video, isVisible }) {
     stageHeight = Math.max(1, stage.clientHeight);
     travelHeight = Math.max(1, hero.offsetHeight - stageHeight);
     renderer.setSize(width, stageHeight, false);
+    cloudRenderer?.setSize(width, stageHeight, false);
     const size = renderer.getDrawingBufferSize(new THREE.Vector2());
     buffer.setSize(size.x, size.y);
     camera.aspect = width / stageHeight;
@@ -736,6 +757,7 @@ function startField(data, { hero, stage, frame, canvas, video, isVisible }) {
 
   canvas.addEventListener('webglcontextlost', () => {
     canvas.hidden = true;
+    if (cloudCanvas) cloudCanvas.hidden = true;
     hero.removeAttribute('data-scene');
   }, { once: true });
   const observer = new ResizeObserver(resize);
