@@ -62,6 +62,12 @@ blender -b --factory-startup --disable-autoexec --python scripts/asset-prep/expo
 
 `exports/jonglu-scene.glb`는 `public/assets/jonglu.glb`에 대응합니다. Field Lamp를 다시 내보낼 때는 `export-work-models.py`에 입력 FBX와 출력 GLB 경로를 전달합니다. 변환 결과를 확인한 뒤 웹용 파일을 교체하고 다시 빌드합니다.
 
+Revenant 영상의 새 마스터가 나오면 아래 한 줄로 사이트의 Revenant 파일을 모두 다시 만듭니다. 본편(1080p), 포스터, Work 리본 미리보기, 홈 배경 루프, loathe-hero 루프와 포스터, 사운드 분석 데이터가 대상입니다. 사이트가 쓰는 94.86초 구간은 사운드트랙을 맞춰 자동으로 찾고, `exports/revenant-check-*.jpg`에 이전·새 프레임을 나란히 남깁니다. 구간을 직접 정하려면 `--start <초>`를 붙입니다.
+
+```shell
+node scripts/asset-prep/replace-revenant.cjs "/path/to/Revenant_4K_final.mp4"
+```
+
 복도 메시를 갱신할 때는 아래처럼 Blender 5.2 프로젝트를 사용합니다. `exports/`가 없다면 먼저 만듭니다. 홈 영상을 바꾼 뒤 사운드 반응도 바꿀 때는 FFmpeg가 PATH에 있는 상태에서 `node scripts/asset-prep/build-audio-bands.cjs`를 실행합니다.
 
 ```shell
