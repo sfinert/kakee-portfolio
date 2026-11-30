@@ -6,7 +6,9 @@ import * as THREE from 'three';
 const still = document.querySelector('.backdrops [data-work="station"]');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const coarse = matchMedia('(pointer: coarse)');
-if (still && !reduce.matches && !coarse.matches && innerWidth >= 760) setupStationSpace(still);
+// A file:// page cannot upload its own images to WebGL, so it keeps the still without fetching the data.
+const local = location.protocol === 'file:';
+if (still && !local && !reduce.matches && !coarse.matches && innerWidth >= 760) setupStationSpace(still);
 
 function setupStationSpace(still) {
   const canvas = document.createElement('canvas');
