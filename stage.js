@@ -30,6 +30,11 @@ function startStage(stage) {
 
   let current = 0;
   let locked = true;
+  let unlockedAt = 0;
+  function unlock() {
+    locked = false;
+    unlockedAt = performance.now();
+  }
   const live = new Set();
   const pending = new Set();
 
@@ -334,14 +339,14 @@ function startStage(stage) {
     if (reduce.matches) {
       snapWorld(to);
       leaving.classList.remove('is-leaving');
-      locked = false;
+      unlock();
       return;
     }
     exitCut(leaving, direction);
     moveWorld(from, to, direction);
     enterCut(arriving, direction, isMedia(to) && !isMedia(from) ? 620 : isMedia(from) && !isMedia(to) ? 520 : 300);
     later(() => leaving.classList.remove('is-leaving'), 1300);
-    later(() => { locked = false; }, LOCK);
+    later(unlock, LOCK);
     if (ids[to] === 'about' || isMedia(to)) reels.forEach(reel => reel.preload());
   }
 
@@ -357,21 +362,53 @@ function startStage(stage) {
   }
 
   // ---- Input ----
-  let lastWheel = 0;
-  let lastDelta = 0;
-  let wheelGate = 0;
+  // A wheel gesture moves one cut. Steps are added up, so a slow trackpad swipe counts as much
+  // as a mouse click of the wheel; after the move the rest of that gesture is ignored. A gesture
+  // ends with a pause, or when its fading tail turns into a fresh push: three growing steps, but
+  // only once the steps have fallen well below their peak, so the gesture's own build-up never counts.
+  const WHEEL_TRAVEL = 50;
+  let wheelSum = 0;
+  let wheelAt = 0;
+  let wheelSize = 0;
+  let wheelRise = 0;
+  let wheelPeak = 0;
+  let wheelFading = false;
+  let wheelSpent = false;
   addEventListener('wheel', event => {
     if (document.querySelector('dialog[open]')) return;
     event.preventDefault();
-    const now = performance.now();
-    const size = Math.abs(event.deltaY);
-    // A trackpad keeps sending its fading tail after the move; only a new push counts as a new tick.
-    const fresh = now - lastWheel > 160 || size > lastDelta + 14;
-    lastWheel = now;
-    lastDelta = size;
-    if (size < 4 || locked || now < wheelGate || !fresh) return;
-    wheelGate = now + LOCK + 120;
-    go(current + (event.deltaY > 0 ? 1 : -1));
+    // The event's own time is used, so steps that queued up behind a busy frame keep their real spacing.
+    const now = event.timeStamp || performance.now();
+    const sideways = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+    const unit = event.deltaMode === 1 ? 32 : event.deltaMode === 2 ? innerHeight : 1;
+    const delta = (sideways ? event.deltaX : event.deltaY) * unit;
+    const size = Math.abs(delta);
+    if (now - wheelAt > 200) {
+      wheelSum = 0;
+      wheelRise = 0;
+      wheelSpent = false;
+    } else if (wheelSpent) {
+      wheelPeak = Math.max(wheelPeak, size);
+      if (size < wheelPeak * .6) wheelFading = true;
+      wheelRise = wheelFading && size > wheelSize + .5 ? wheelRise + 1 : 0;
+      if (wheelRise >= 3) {
+        wheelSum = 0;
+        wheelRise = 0;
+        wheelSpent = false;
+      }
+    }
+    wheelAt = now;
+    wheelSize = size;
+    if (locked || now < unlockedAt || wheelSpent) return;
+    if (delta * wheelSum < 0) wheelSum = 0;
+    wheelSum += delta;
+    if (Math.abs(wheelSum) < WHEEL_TRAVEL) return;
+    const step = wheelSum > 0 ? 1 : -1;
+    wheelSum = 0;
+    wheelPeak = size;
+    wheelFading = false;
+    wheelSpent = true;
+    go(current + step);
   }, { passive: false });
 
   let touchY = null;
@@ -392,7 +429,7 @@ function startStage(stage) {
     if (document.querySelector('dialog[open]') || event.altKey || event.ctrlKey || event.metaKey) return;
     const interactive = event.target.closest?.('a, button, input, textarea, video');
     const step = {
-      ArrowDown: 1, PageDown: 1, ArrowUp: -1, PageUp: -1,
+      ArrowDown: 1, PageDown: 1, ArrowRight: 1, ArrowUp: -1, PageUp: -1, ArrowLeft: -1,
       ' ': interactive ? 0 : event.shiftKey ? -1 : 1
     }[event.key];
     if (event.key === 'Home') go(0);
@@ -404,7 +441,10 @@ function startStage(stage) {
 
   stage.addEventListener('click', event => {
     const target = event.target.closest('[data-go]');
-    if (target) go(ids.indexOf(target.dataset.go));
+    if (!target) return;
+    // After a mouse click the button would keep focus, and the next key press would pin its label open.
+    if (event.detail) target.blur();
+    go(ids.indexOf(target.dataset.go));
   });
   const indexOfHash = () => cuts.findIndex(cut => cut.id === location.hash.slice(1));
   addEventListener('hashchange', () => {
@@ -434,7 +474,7 @@ function startStage(stage) {
     film.querySelectorAll('.cap .mi').forEach((row, index) => {
       run(row, [{ transform: 'translateY(104%)' }, { transform: 'none' }], { duration: 220, delay: [730, 870, 970, 1000][index], easing: COUT });
     });
-    later(() => { locked = false; }, 1450);
+    later(unlock, 1450);
     later(() => reels.forEach(reel => reel.preload()), 4000);
   }
 
@@ -448,7 +488,7 @@ function startStage(stage) {
     chrome(first);
     snapWorld(first);
     stage.classList.remove('pre');
-    locked = false;
+    unlock();
   } else {
     let started = false;
     const begin = () => {
