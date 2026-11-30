@@ -1,24 +1,42 @@
 import * as THREE from 'three';
 
 // The Shinjuku reel backdrop as a space: the final still is projected from the original render camera
-// onto the rebuilt station geometry, so at rest it is the still, and a small pointer parallax plus a slow
-// dolly reveal depth. Surfaces the render camera cannot see fall back to a darkened vertex color.
+// onto the rebuilt station geometry. Surfaces the render camera cannot see fall back to a darkened vertex color.
+// The plate projected onto the geometry. null = the backdrop still itself (whatever the page shows);
+// a path = a separate plate that crossfades in over the still.
+const PLATE = null;
+// How far the first scroll carries the camera into the platform, in metres.
+const DEPTH = 1.6;
+
 const still = document.querySelector('.backdrops [data-work="station"]');
+const stage = document.querySelector('#stage');
 const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const coarse = matchMedia('(pointer: coarse)');
 // A file:// page cannot upload its own images to WebGL, so it keeps the still without fetching the data.
 const local = location.protocol === 'file:';
-if (still && !local && !reduce.matches && !coarse.matches && innerWidth >= 760) setupStationSpace(still);
+// stage.js runs after this module and installs the step hooks, so wait for the document to finish.
+const init = () => { if (still && stage?.stepHooks && !local && !reduce.matches && !coarse.matches && innerWidth >= 760) setupStationSpace(still, stage); };
+if (document.readyState === 'loading') addEventListener('DOMContentLoaded', init, { once: true });
+else setTimeout(init);
 
-function setupStationSpace(still) {
+// At rest the Shinjuku backdrop is the still. While it is the active work, the first step down (wheel,
+// arrow, page down, space) enters the space instead of leaving the cut; the next step down leaves as usual,
+// a step up walks back out to the still.
+function setupStationSpace(still, stage) {
   const canvas = document.createElement('canvas');
   canvas.className = 'backdrop backdrop--space';
   canvas.setAttribute('aria-hidden', 'true');
   still.after(canvas);
+  const cue = document.createElement('p');
+  cue.className = 'space-cue';
+  cue.setAttribute('aria-hidden', 'true');
+  cue.innerHTML = '<i></i><span>Scroll · 공간으로 들어가기</span>';
+  stage.append(cue);
 
   let space;
   let loading = false;
   let failed = false;
+  let inside = false;
 
   function load() {
     if (space || loading || failed) return;
@@ -38,11 +56,7 @@ function setupStationSpace(still) {
     const plate = new Image();
     plate.decoding = 'async';
     plate.addEventListener('load', () => {
-      // A file:// page cannot upload its own images to WebGL; the still stays there.
       try {
-        const probe = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
-        probe.drawImage(plate, 0, 0, 1, 1);
-        probe.getImageData(0, 0, 1, 1);
         space = createSpace(window.STATION_SPACE, canvas, plate);
       } catch (error) {
         failed = true;
@@ -51,26 +65,64 @@ function setupStationSpace(still) {
       }
       sync();
     }, { once: true });
-    plate.src = still.currentSrc || still.src || still.dataset.src;
+    plate.src = PLATE || still.currentSrc || still.src || still.dataset.src;
   }
 
+  const active = () => still.classList.contains('is-on');
+
+  function enter() {
+    inside = true;
+    stage.holdReel?.(true);
+    space.setRunning(true);
+    space.to(1, 1500);
+    canvas.classList.add('is-on');
+    sync();
+  }
+  function leave(walk) {
+    if (!inside) return;
+    inside = false;
+    stage.holdReel?.(false);
+    if (walk) {
+      space.to(0, 1100, () => {
+        if (!inside) {
+          canvas.classList.remove('is-on');
+          space.setRunning(false);
+        }
+      });
+    } else {
+      canvas.classList.add('is-cut');
+      canvas.classList.remove('is-on');
+      void canvas.offsetWidth;
+      canvas.classList.remove('is-cut');
+      space.reset();
+      space.setRunning(false);
+    }
+    sync();
+  }
+
+  stage.stepHooks.push(step => {
+    if (!space?.ready() || !active() || document.hidden) return false;
+    if (step > 0 && !inside) { enter(); return true; }
+    if (step < 0 && inside) { leave(true); return true; }
+    return false;
+  });
+
   function sync() {
-    const on = still.classList.contains('is-on');
     if (still.getAttribute('src')) load();
-    if (!space) return;
-    const wasOn = canvas.classList.contains('is-on');
-    if (on && !wasOn) space.activate();
-    canvas.classList.toggle('is-cut', still.classList.contains('is-cut'));
-    canvas.classList.toggle('is-on', on && space.ready());
-    space.setRunning(on && !document.hidden);
+    // Any other way off Shinjuku (next cut, another card, a rail button, a hash link) resets the space.
+    if (inside && !active()) leave(false);
+    cue.classList.toggle('is-on', !!space?.ready() && active() && !inside);
+    if (space && inside) space.setRunning(!document.hidden);
   }
 
   new MutationObserver(sync).observe(still, { attributes: true, attributeFilter: ['class', 'src'] });
   document.addEventListener('visibilitychange', sync);
   reduce.addEventListener('change', () => {
     if (!reduce.matches) return;
-    space?.setRunning(false);
+    leave(false);
     canvas.remove();
+    cue.remove();
+    failed = true;
   });
   sync();
 }
@@ -228,20 +280,20 @@ function createSpace(data, canvas, plate) {
     renderer.clearDepth();
     renderer.render(scene, camera);
   }
-  // Motion, in the render camera's own frame (metres / radians).
-  const DOLLY = 0.9;
-  const DOLLY_TIME = 6.5;
+  // Motion in the render camera's own frame (metres / radians): an eased dolly into the platform,
+  // and pointer parallax that only opens up once inside.
   const SHIFT = new THREE.Vector2(0.14, 0.07);
   const TURN = new THREE.Vector2(0.011, 0.007);
   const pointer = new THREE.Vector2();
   const pointerTarget = new THREE.Vector2();
-  let activeAt = performance.now();
+  let depth = 0;
+  let tween = null;
   let running = false;
   let frame = 0;
   let last = 0;
-  let drawn = false;
   let width = 0;
   let height = 0;
+  const ease = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
 
   addEventListener('pointermove', event => {
     pointerTarget.set(event.clientX / innerWidth * 2 - 1, event.clientY / innerHeight * 2 - 1);
@@ -269,14 +321,25 @@ function createSpace(data, canvas, plate) {
     camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
   }
 
-  function pose(now) {
-    const t = Math.min(1, (now - activeAt) / 1000 / DOLLY_TIME);
-    const dolly = DOLLY * (1 - Math.pow(1 - t, 2.2));
-    offset.set(pointer.x * SHIFT.x, -pointer.y * SHIFT.y, -dolly);
-    rotation.set(pointer.y * TURN.y, -pointer.x * TURN.x, 0);
+  function pose() {
+    // Parallax grows with depth, so the first frame inside is exactly the still.
+    offset.set(pointer.x * SHIFT.x * depth, -pointer.y * SHIFT.y * depth, -DEPTH * depth);
+    rotation.set(pointer.y * TURN.y * depth, -pointer.x * TURN.x * depth, 0);
     local.makeRotationFromEuler(rotation).setPosition(offset);
     camera.matrix.multiplyMatrices(baseWorld, local);
     camera.matrixWorldNeedsUpdate = true;
+  }
+
+  function step(now) {
+    if (tween) {
+      const t = Math.min(1, (now - tween.start) / tween.duration);
+      depth = tween.from + (tween.to - tween.from) * ease(t);
+      if (t >= 1) {
+        const done = tween.done;
+        tween = null;
+        done?.();
+      }
+    }
   }
 
   function draw(now) {
@@ -285,31 +348,36 @@ function createSpace(data, canvas, plate) {
     const dt = last ? Math.min(.05, (now - last) / 1000) : 1 / 60;
     last = now;
     pointer.lerp(pointerTarget, 1 - Math.exp(-dt * 3));
+    step(now);
     resize();
-    pose(now);
+    pose();
     renderFrame();
-    drawn = true;
-    frame = requestAnimationFrame(draw);
+    if (running) frame = requestAnimationFrame(draw);
   }
 
-  // Renders one frame at a given pose (pointer -1..1, dolly progress 0..1); used by the checks.
-  function renderPose(px = 0, py = 0, dollyT = 0) {
+  // Renders one frame at a given pose (pointer -1..1, depth 0..1); used by the checks.
+  function renderPose(px = 0, py = 0, d = 0) {
     pointer.set(px, py);
     pointerTarget.set(px, py);
+    tween = null;
+    depth = d;
     resize();
-    activeAt = performance.now() - dollyT * DOLLY_TIME * 1000;
-    pose(performance.now());
+    pose();
     renderFrame();
-    drawn = true;
   }
-  window.__stationSpace = { renderPose };
+  window.__stationSpace = { renderPose, depth: () => depth };
+  resize();
+  pose();
+  renderFrame();
 
   return {
-    ready: () => drawn,
-    activate() {
-      activeAt = performance.now();
-      pointer.copy(pointerTarget);
-      renderPose(pointer.x, pointer.y, 0);
+    ready: () => true,
+    to(target, duration, done) {
+      tween = { from: depth, to: target, start: performance.now(), duration, done };
+    },
+    reset() {
+      tween = null;
+      depth = 0;
     },
     setRunning(on) {
       if (on === running) return;

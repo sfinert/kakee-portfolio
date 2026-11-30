@@ -20,6 +20,9 @@ function startStage(stage) {
   const POSE = { film: 0, about: 1, contact: .72 };
   const isMedia = index => !(ids[index] in POSE);
   const driver = stage.stageDriver = { progress: 0, push: 0, active: true };
+  // A module can take a wheel/key step for itself (the station space enters on the first step down).
+  const stepHooks = stage.stepHooks = [];
+  const intercept = step => stepHooks.some(hook => hook(step));
   const backdrops = stage.querySelector('.backdrops');
   const light = stage.querySelector('.light');
   const word = stage.querySelector('.word');
@@ -153,6 +156,7 @@ function startStage(stage) {
     let index = 0;
     let running = false;
     let hovering = false;
+    let held = false;
     let timer = 0;
     let swapTimer = 0;
     let bar;
@@ -171,7 +175,7 @@ function startStage(stage) {
     function schedule() {
       clearTimeout(timer);
       bar?.cancel();
-      if (!running || hovering || reduce.matches || document.hidden) return;
+      if (!running || hovering || held || reduce.matches || document.hidden) return;
       bar = cards[index].querySelector('.card__bar').animate([{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: CYCLE, easing: 'linear' });
       timer = setTimeout(() => show((index + 1) % cards.length), CYCLE);
     }
@@ -240,9 +244,14 @@ function startStage(stage) {
     reels.set(cut.dataset.cut, {
       preload() { cards.forEach(card => { const layer = layerOf(card); if (layer.tagName === 'IMG') load(layer); }); },
       layer: () => layerOf(cards[index]),
+      hold(on) {
+        held = on;
+        schedule();
+      },
       start(options) {
         running = true;
         hovering = false;
+        held = false;
         show(0, { swap: false, ...options });
       },
       stop() {
@@ -257,6 +266,8 @@ function startStage(stage) {
       }
     });
   });
+
+  stage.holdReel = on => reels.get(ids[current])?.hold(on);
 
   // ---- The world behind the text: corridor camera, the iris onto a work, the wipe between reels. ----
   function corridor(on) {
@@ -408,7 +419,7 @@ function startStage(stage) {
     wheelPeak = size;
     wheelFading = false;
     wheelSpent = true;
-    go(current + step);
+    if (!intercept(step)) go(current + step);
   }, { passive: false });
 
   let touchY = null;
@@ -434,7 +445,7 @@ function startStage(stage) {
     }[event.key];
     if (event.key === 'Home') go(0);
     else if (event.key === 'End') go(cuts.length - 1);
-    else if (step) go(current + step);
+    else if (step) { if (locked || !intercept(step)) go(current + step); }
     else return;
     event.preventDefault();
   });

@@ -69,6 +69,29 @@ html:has(.stage-page), .stage-page { height: 100%; overflow: hidden; overscroll-
 }
 .backdrop.is-on { opacity: 1; transform: none; }
 .backdrop.is-cut { transition: none; }
+/* The station space sits pixel-aligned on its still, so it only fades. */
+.backdrop--space { transform: none; transition: opacity .45s ease; }
+.space-cue {
+  position: absolute;
+  right: var(--gx);
+  bottom: calc(var(--u) * 300);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: var(--soft);
+  font: max(10px, calc(var(--u) * 10.5))/1 var(--mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-shadow: 0 0 12px #05080d;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity .6s ease;
+}
+.space-cue.is-on { opacity: 1; }
+.space-cue i { position: relative; width: 1px; height: 26px; overflow: hidden; background: #ffffff33; }
+.space-cue i::after { position: absolute; inset: 0; background: #fff; content: ''; animation: cue 1.8s cubic-bezier(.65, 0, .35, 1) infinite; }
 /* A 4:1 film keeps its whole width as a band instead of being cropped to the screen. */
 .backdrop--band { object-fit: contain; object-position: 50% 36%; background: #040506; }
 
