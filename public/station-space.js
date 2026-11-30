@@ -6,7 +6,7 @@ import * as THREE from 'three';
 // a path = a separate plate that crossfades in over the still.
 const PLATE = null;
 // How far the first scroll carries the camera into the platform, in metres.
-const DEPTH = 1.6;
+const DEPTH = 3;
 
 const still = document.querySelector('.backdrops [data-work="station"]');
 const stage = document.querySelector('#stage');
@@ -74,7 +74,7 @@ function setupStationSpace(still, stage) {
     inside = true;
     stage.holdReel?.(true);
     space.setRunning(true);
-    space.to(1, 1500);
+    space.to(1, 2000);
     canvas.classList.add('is-on');
     sync();
   }
@@ -83,7 +83,7 @@ function setupStationSpace(still, stage) {
     inside = false;
     stage.holdReel?.(false);
     if (walk) {
-      space.to(0, 1100, () => {
+      space.to(0, 1600, () => {
         if (!inside) {
           canvas.classList.remove('is-on');
           space.setRunning(false);
@@ -168,6 +168,11 @@ function createSpace(data, canvas, plate) {
   const texture = new THREE.Texture(plate);
   texture.minFilter = THREE.LinearFilter;
   texture.generateMipmaps = false;
+  // A mipmapped copy feeds the soft fill for surfaces the render camera never saw.
+  const smearTexture = new THREE.Texture(plate);
+  smearTexture.minFilter = THREE.LinearMipmapLinearFilter;
+  smearTexture.generateMipmaps = true;
+  smearTexture.needsUpdate = true;
   texture.needsUpdate = true;
 
   const depthTarget = new THREE.WebGLRenderTarget(1440, 956, {
@@ -175,6 +180,7 @@ function createSpace(data, canvas, plate) {
   });
   const uniforms = {
     uPlate: { value: texture },
+    uSmear: { value: smearTexture },
     uDepth: { value: depthTarget.texture },
     uProj: { value: new THREE.Matrix4().multiplyMatrices(baseProjection, baseView) },
     uProjPos: { value: projectorPosition },
@@ -195,7 +201,7 @@ function createSpace(data, canvas, plate) {
         gl_Position = projectionMatrix * viewMatrix * world;
       }`,
     fragmentShader: `
-      uniform sampler2D uPlate, uDepth;
+      uniform sampler2D uPlate, uDepth, uSmear;
       uniform mat4 uProj;
       uniform vec3 uProjPos, uFog;
       uniform float uFar;
@@ -211,7 +217,9 @@ function createSpace(data, canvas, plate) {
         float visible = 1. - smoothstep(.02, .09, fragDepth - sceneDepth - fragDepth * .004);
         float weight = step(0., clip.w) * edge.x * edge.y * visible;
         float fog = smoothstep(6., 45., fragDepth);
-        vec3 fallback = mix(vColor * .82, uFog, fog * .55);
+        // Gaps the still cannot cover: a blurred smear of the same image (same texture feel), toned by the vertex colour.
+        vec3 smear = texture2D(uSmear, clamp(uv, 0., 1.), 4.5).rgb;
+        vec3 fallback = mix(mix(vColor * .82, smear * .85, .7), uFog, fog * .4);
         gl_FragColor = vec4(mix(fallback, texture2D(uPlate, uv).rgb, weight), 1.);
       }`
   });
@@ -323,8 +331,10 @@ function createSpace(data, canvas, plate) {
 
   function pose() {
     // Parallax grows with depth, so the first frame inside is exactly the still.
-    offset.set(pointer.x * SHIFT.x * depth, -pointer.y * SHIFT.y * depth, -DEPTH * depth);
-    rotation.set(pointer.y * TURN.y * depth, -pointer.x * TURN.x * depth, 0);
+    // Parallax opens up with the move but eases back near the deep end, where the still has less to spare.
+    const sway = depth * (1 - .35 * depth);
+    offset.set(pointer.x * SHIFT.x * sway, -pointer.y * SHIFT.y * sway, -DEPTH * depth);
+    rotation.set(pointer.y * TURN.y * sway, -pointer.x * TURN.x * sway, 0);
     local.makeRotationFromEuler(rotation).setPosition(offset);
     camera.matrix.multiplyMatrices(baseWorld, local);
     camera.matrixWorldNeedsUpdate = true;

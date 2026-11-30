@@ -27,6 +27,9 @@ OUTPUT = Path(arg('--output', 'public/assets/station-space-data.js'))
 WIDTH, HEIGHT = 2160, 1434
 MARGIN = arg('--margin', 1.35)        # keep triangles that reach this far outside the frame (NDC)
 FAR = arg('--far', 150.0)
+# Dolly path: the render camera moved forward along its own -Z by these depths (metres); geometry is kept
+# if any camera on the path can see it, so the deep end of the move has surfaces to land on.
+PATH = [float(x) for x in arg('--path', '0').split(',')]
 SCENE_TO_WEB = Matrix(((1, 0, 0, 0), (0, 0, 1, 0), (0, -1, 0, 0), (0, 0, 0, 1)))
 
 scene = bpy.context.scene
@@ -43,6 +46,11 @@ proj = cam.calc_matrix_camera(depsgraph, x=WIDTH, y=HEIGHT, scale_x=1, scale_y=1
 viewproj = proj @ cam.matrix_world.inverted()
 cam_pos = cam.matrix_world.translation.copy()
 cam_np = np.array(cam_pos)
+fwd_np = np.array((cam.matrix_world.to_3x3() @ Vector((0, 0, -1))).normalized())
+path_view = {}
+for d in PATH:
+    m = cam.matrix_world.copy(); m.translation = cam_pos + Vector(fwd_np) * d
+    path_view[d] = m.inverted()
 
 plate = bpy.data.images.load(PLATE)
 pw, ph = plate.size
@@ -73,8 +81,14 @@ for obj in objects:
     clip = np.c_[world, np.ones(len(world))] @ np.array(viewproj).T
     w = clip[:, 3]
     ndc = clip[:, :2] / np.where(np.abs(w) < 1e-6, 1e-6, w)[:, None]
-    dist = np.linalg.norm(world - cam_np, axis=1)
-    inside = (w > 0.05) & (np.abs(ndc[:, 0]) < MARGIN) & (np.abs(ndc[:, 1]) < MARGIN) & (dist < FAR)
+    inside = np.zeros(len(world), bool)
+    for d in PATH:
+        pc = cam_np + fwd_np * d
+        vp = np.array(proj @ path_view[d])
+        cl = np.c_[world, np.ones(len(world))] @ vp.T
+        ww = cl[:, 3]
+        nd = cl[:, :2] / np.where(np.abs(ww) < 1e-6, 1e-6, ww)[:, None]
+        inside |= (ww > 0.05) & (np.abs(nd[:, 0]) < MARGIN) & (np.abs(nd[:, 1]) < MARGIN) & (np.linalg.norm(world - pc, axis=1) < FAR)
     tris = np.empty(len(mesh.loop_triangles) * 3, np.int32)
     mesh.loop_triangles.foreach_get('vertices', tris)
     tris = tris.reshape(-1, 3)
@@ -82,9 +96,11 @@ for obj in objects:
     if keep.any():
         a, b, c = world[tris[:, 0]], world[tris[:, 1]], world[tris[:, 2]]
         n = np.cross(b - a, c - a)
-        to_cam = cam_np - (a + b + c) / 3
-        facing = (n * to_cam).sum(1) / (np.linalg.norm(n, axis=1) * np.linalg.norm(to_cam, axis=1) + 1e-9)
-        keep &= facing > -0.15   # faces turned away from the render camera stay hidden within the small motion range
+        best = np.full(len(tris), -2.0)
+        for d in PATH:
+            to_cam = cam_np + fwd_np * d - (a + b + c) / 3
+            best = np.maximum(best, (n * to_cam).sum(1) / (np.linalg.norm(n, axis=1) * np.linalg.norm(to_cam, axis=1) + 1e-9))
+        keep &= best > -0.15   # faces turned away from the render camera stay hidden within the small motion range
     tris = tris[keep]
     if not len(tris):
         ev.to_mesh_clear(); continue
