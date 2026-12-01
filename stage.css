@@ -118,6 +118,14 @@ html:has(.stage-page), .stage-page { height: 100%; overflow: hidden; overscroll-
   transition: opacity .6s ease;
 }
 .space-cue.is-on { opacity: 1; }
+/* A reel card with a space (Classroom): once inside, the card strip and the copy step back to a caption. */
+.cut--reel:not(.cut--solo) .reel__info > *, .cut--reel:not(.cut--solo) .reel__cards, .cut--reel:not(.cut--solo) .reel__all, .cut--reel:not(.cut--solo) .reel__label { transition: opacity .6s ease; }
+.stage.space-inside .cut--reel:not(.cut--solo) .reel__info > :not(.reel__eyebrow):not(.reel__title),
+.stage.space-inside .cut--reel:not(.cut--solo) .reel__cards,
+.stage.space-inside .cut--reel:not(.cut--solo) .reel__all { opacity: 0; pointer-events: none; }
+/* The hidden cards must not catch the pointer either, or hovering one would swap the work from inside the room. */
+.stage.space-inside .cut--reel:not(.cut--solo) .reel__cards a { pointer-events: none; }
+.stage.space-inside .cut--reel:not(.cut--solo) .reel__title { opacity: .55; }
 .space-cue i { position: relative; width: 1px; height: 26px; overflow: hidden; background: #ffffff33; }
 .space-cue i::after { position: absolute; inset: 0; background: #fff; content: ''; animation: cue 1.8s cubic-bezier(.65, 0, .35, 1) infinite; }
 /* A 4:1 film keeps its whole width as a band instead of being cropped to the screen. */
@@ -395,6 +403,8 @@ html:has(.stage-page), .stage-page { height: 100%; overflow: hidden; overscroll-
   list-style: none;
 }
 .card { display: block; width: calc(var(--u) * 190); color: var(--ink); }
+/* Four works in a reel: narrower cards, so the strip stays clear of the title. */
+.reel__cards:has(li:nth-child(4)) .card { width: calc(var(--u) * 152); }
 .card__img {
   position: relative;
   display: block;
