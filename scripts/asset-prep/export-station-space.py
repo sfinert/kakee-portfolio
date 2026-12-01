@@ -24,7 +24,13 @@ def arg(name, default):
 
 PLATE = arg('--plate', '')
 OUTPUT = Path(arg('--output', 'public/assets/station-space-data.js'))
-WIDTH, HEIGHT = 2160, 1434
+WIDTH, HEIGHT = arg('--width', 2160), arg('--height', 1434)   # the still's size; other spaces pass their own
+GLOBAL = arg('--global', 'STATION_SPACE')
+# Meshes left out (volume boxes, light blockers, alpha-card flames), and "name:ratio" decimation for heavy ones
+# ("*:ratio" = every other mesh above --decimate_min triangles).
+EXCLUDE = [n for n in arg('--exclude', '').split(',') if n]
+DECIMATE = dict(item.split(':') for item in arg('--decimate', '').split(',') if item)
+DECIMATE_MIN = arg('--decimate_min', 6000)
 MARGIN = arg('--margin', 1.35)        # keep triangles that reach this far outside the frame (NDC)
 FAR = arg('--far', 150.0)
 # Dolly path: the render camera moved forward along its own -Z by these depths (metres); geometry is kept
@@ -41,6 +47,15 @@ for obj in scene.objects:
             mod.show_viewport = False
         if mod.type == 'SUBSURF':
             mod.levels = 0
+for obj in scene.objects:
+    if obj.type != 'MESH':
+        continue
+    if obj.name in EXCLUDE:
+        obj.hide_render = True; obj.hide_viewport = True
+        continue
+    ratio = DECIMATE.get(obj.name) or (DECIMATE.get('*') if len(obj.data.polygons) * 2 > DECIMATE_MIN else None)
+    if ratio:
+        mod = obj.modifiers.new('web_decimate', 'DECIMATE'); mod.ratio = float(ratio)
 depsgraph = bpy.context.evaluated_depsgraph_get()
 proj = cam.calc_matrix_camera(depsgraph, x=WIDTH, y=HEIGHT, scale_x=1, scale_y=1)
 viewproj = proj @ cam.matrix_world.inverted()
@@ -157,5 +172,5 @@ data = {
     'stats': stats,
 }
 OUTPUT.parent.mkdir(parents=True, exist_ok=True)
-OUTPUT.write_text('window.STATION_SPACE = ' + json.dumps(data, separators=(',', ':')) + ';\n', encoding='utf-8')
-print('STATION_SPACE', json.dumps({**stats, 'chunks': len(out_chunks), 'bytes': OUTPUT.stat().st_size}))
+OUTPUT.write_text('window.%s = ' % GLOBAL + json.dumps(data, separators=(',', ':')) + ';\n', encoding='utf-8')
+print(GLOBAL, json.dumps({**stats, 'chunks': len(out_chunks), 'bytes': OUTPUT.stat().st_size}))

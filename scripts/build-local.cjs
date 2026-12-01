@@ -12,7 +12,7 @@ for (const [source, output] of [['index.html', 'OPEN-PORTFOLIO.html'], ['works.h
   const portable = html
     .replace(/\s*<script type="importmap">.*?<\/script>/, '')
     .replace(/\s*<script type="module" src="main.js"><\/script>/, '\n  <script defer src="app-local.js"></script>')
-    .replace(/\s*<script type="module" src="(?:hero-field|station-space|stage).js"><\/script>/g, '')
+    .replace(/\s*<script type="module" src="(?:hero-field|station-space|classroom-space|stage).js"><\/script>/g, '')
     .replaceAll('href="index.html', 'href="OPEN-PORTFOLIO.html')
     .replaceAll('href="works.html', 'href="OPEN-WORKS.html')
     .replace(/href="work\/([\w-]+\.html)/g, 'href="work/OPEN-$1');
@@ -58,7 +58,7 @@ for (const name of models) {
   fs.writeFileSync(path.join(publicRoot, 'assets', base + '-pack.js'), wrapper);
 }
 esbuild.buildSync({
-  stdin: { contents: "import './main.js'; import './hero-field.js'; import './station-space.js'; import './stage.js';", resolveDir: publicRoot },
+  stdin: { contents: "import './main.js'; import './hero-field.js'; import './station-space.js'; import './classroom-space.js'; import './stage.js';", resolveDir: publicRoot },
   bundle: true,
   format: 'iife',
   platform: 'browser',

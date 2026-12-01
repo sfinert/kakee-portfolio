@@ -165,10 +165,11 @@ function rowMajor(values) {
   return new THREE.Matrix4().set(...values);
 }
 
-function createSpace(data, canvas, plate) {
+// Options let another space (the classroom) reuse the same projection with its own travel, range and parallax.
+export function createSpace(data, canvas, plate, { depth: travel = DEPTH, far = 150, fog: fogColor = 0x0b1214, shift = [0.14, 0.07], turn = [0.011, 0.007], depthSize = [1440, 956], debug = '__stationSpace' } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
-  renderer.setClearColor(0x0b1214, 1);
+  renderer.setClearColor(fogColor, 1);
 
   const imageAspect = data.camera.width / data.camera.height;
   const baseWorld = rowMajor(data.camera.world);
@@ -189,7 +190,6 @@ function createSpace(data, canvas, plate) {
   const scene = new THREE.Scene();
   const { min, max } = data.bounds;
   const span = max.map((value, axis) => value - min[axis]);
-  const far = 150;
   const projectorPosition = new THREE.Vector3().setFromMatrixPosition(baseWorld);
 
   const texture = new THREE.Texture(plate);
@@ -206,7 +206,7 @@ function createSpace(data, canvas, plate) {
   smearTexture.needsUpdate = true;
   texture.needsUpdate = true;
 
-  const depthTarget = new THREE.WebGLRenderTarget(1440, 956, {
+  const depthTarget = new THREE.WebGLRenderTarget(depthSize[0], depthSize[1], {
     stencilBuffer: false, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter
   });
   const uniforms = {
@@ -216,7 +216,7 @@ function createSpace(data, canvas, plate) {
     uProj: { value: new THREE.Matrix4().multiplyMatrices(baseProjection, baseView) },
     uProjPos: { value: projectorPosition },
     uFar: { value: far },
-    uFog: { value: new THREE.Color(0x0b1214) }
+    uFog: { value: new THREE.Color(fogColor) }
   };
   const material = new THREE.ShaderMaterial({
     uniforms,
@@ -297,7 +297,7 @@ function createSpace(data, canvas, plate) {
   renderer.clear();
   renderer.render(scene, projector);
   renderer.setRenderTarget(null);
-  renderer.setClearColor(0x0b1214, 1);
+  renderer.setClearColor(fogColor, 1);
   scene.overrideMaterial = null;
   occluder.dispose();
 
@@ -321,8 +321,8 @@ function createSpace(data, canvas, plate) {
   }
   // Motion in the render camera's own frame (metres / radians): an eased dolly into the platform,
   // and pointer parallax that only opens up once inside.
-  const SHIFT = new THREE.Vector2(0.14, 0.07);
-  const TURN = new THREE.Vector2(0.011, 0.007);
+  const SHIFT = new THREE.Vector2(shift[0], shift[1]);
+  const TURN = new THREE.Vector2(turn[0], turn[1]);
   const pointer = new THREE.Vector2();
   const pointerTarget = new THREE.Vector2();
   let depth = 0;
@@ -364,7 +364,7 @@ function createSpace(data, canvas, plate) {
     // Parallax grows with depth, so the first frame inside is exactly the still.
     // Parallax opens up with the move but eases back near the deep end, where the still has less to spare.
     const sway = depth * (1 - .35 * depth);
-    offset.set(pointer.x * SHIFT.x * sway, -pointer.y * SHIFT.y * sway, -DEPTH * depth);
+    offset.set(pointer.x * SHIFT.x * sway, -pointer.y * SHIFT.y * sway, -travel * depth);
     rotation.set(pointer.y * TURN.y * sway, -pointer.x * TURN.x * sway, 0);
     local.makeRotationFromEuler(rotation).setPosition(offset);
     camera.matrix.multiplyMatrices(baseWorld, local);
@@ -406,7 +406,7 @@ function createSpace(data, canvas, plate) {
     pose();
     renderFrame();
   }
-  window.__stationSpace = { renderPose, depth: () => depth };
+  window[debug] = { renderPose, depth: () => depth };
   resize();
   pose();
   renderFrame();
