@@ -13,8 +13,18 @@
   word-break: keep-all;
   overflow-wrap: anywhere;
 }
-.work-page .site-header { padding-inline: var(--gx); }
-.work-page .top-nav > a.contact-trigger { color: #fff; font-size: 11px; }
+.work-page .site-header { padding-inline: clamp(18px, 3.4vw, 56px); }
+/* Same menu look as the home and Work pages (hero.css). */
+.work-page .top-nav > a, .work-page .contact-trigger { white-space: nowrap; color: #aab7c1; font-size: .85rem; letter-spacing: .085em; text-transform: uppercase; }
+.work-page .top-nav > a:hover { color: #e9eff5; }
+.work-page .contact-trigger { display: inline-flex; align-items: center; min-height: 44px; padding-inline: 1.35rem; border: 1px solid #3c4852; background: #14191e; color: #d5e0e9; }
+.work-page .contact-trigger:hover { background: #222e37; border-color: #637786; color: #f0f5f9; }
+@media (max-width: 620px) {
+  .work-page .site-header { height: 72px; }
+  .work-page .top-nav { gap: clamp(8px, 2.4vw, 14px); }
+  .work-page .top-nav > a, .work-page .contact-trigger { font-size: .71rem; letter-spacing: .05em; }
+  .work-page .contact-trigger { min-height: 40px; padding-inline: 10px; }
+}
 .work-page :where(h1, h2, p, ol, ul, dl, dd, figure) { margin: 0; }
 .work-page :where(ol, ul) { padding: 0; list-style: none; }
 .work-page :where(img, video) { display: block; max-width: 100%; }
@@ -291,7 +301,7 @@
 .wk-next__go:hover strong { transform: translateX(.12em); }
 .wk-next__go:hover img { opacity: 1; transform: translateY(-50%); }
 
-.wk-foot { display: flex; justify-content: space-between; gap: 20px; padding: 30px var(--gx) 34px; color: var(--dim); font: 400 10.5px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+.work-page .site-footer { margin-top: clamp(88px, 15vh, 190px); padding-inline: var(--gx); border-top: 1px solid var(--rule); }
 
 /* ==== Generated work pages (scripts/build-work-pages.cjs) ==== */
 

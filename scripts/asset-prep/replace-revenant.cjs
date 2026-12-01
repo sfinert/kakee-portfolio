@@ -27,7 +27,6 @@ const live = outRoot === path.join(root, 'public');
 // Where each derived file sits inside the cut, in seconds from the cut's first frame.
 const CUT_SECONDS = 94.863991;
 const POSTER_AT = 20.833;
-const PREVIEW = { at: 35.833, seconds: 4 };
 const STAGE = { at: 19, seconds: 8 };
 const LOOP = { at: 18.1, seconds: 10, posterAt: 4 };
 
@@ -148,9 +147,7 @@ write('media/works/revenant.mp4', [...at(0), '-t', String(CUT_SECONDS), '-i', ma
   '-c:a', 'aac', '-b:a', '128k', '-ar', '44100', '-ac', '2', '-map_metadata', '-1']);
 write('media/works/revenant-poster.jpg', [...at(POSTER_AT), '-i', master, '-frames:v', '1', '-vf', 'scale=1600:900:flags=lanczos', '-q:v', '3']);
 
-console.log('Encoding the previews, backdrop and loops…');
-write('media/previews/revenant.mp4', [...at(PREVIEW.at), '-t', String(PREVIEW.seconds), '-i', master,
-  '-vf', 'fps=24,scale=640:360:flags=lanczos', ...x264(27), ...silent]);
+console.log('Encoding the backdrop and loops…');
 write('media/stage/revenant.mp4', [...at(STAGE.at), '-t', String(STAGE.seconds), '-i', master,
   '-vf', 'fps=30,scale=1600:900:flags=lanczos', ...x264(26, ['-g', '60']), ...silent]);
 write('media/stage/revenant.jpg', [...at(STAGE.at), '-i', master, '-frames:v', '1', '-vf', 'scale=1600:900:flags=lanczos', '-q:v', '4']);
