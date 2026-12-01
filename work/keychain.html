@@ -1,5 +1,4 @@
 <!doctype html>
-<!-- Written by scripts/build-work-pages.cjs from public/works-data.js. Edit those, not this file. -->
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
@@ -18,12 +17,14 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Frutiger Aero: Keychain — Kakee</title>
   <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="../media/works/keychain-alt.jpg" fetchpriority="high">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="work.css">
   <script>document.documentElement.classList.add('js');</script>
   <script type="importmap">{"imports":{"three":"../vendor/three.module.js"}}</script>
 </head>
 <body class="work-page">
+  <!-- Written by scripts/work-pages/build.cjs from public/works-data.js and scripts/work-pages/pages.cjs. Edit those, not this file. -->
   <header class="site-header">
     <a class="brand" href="../index.html" aria-label="Kakee 홈">
       <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
@@ -40,10 +41,11 @@
   </header>
 
   <main>
-    <section class="wk-hero wk-hero--split" aria-labelledby="wk-title">
-      <figure class="wk-hero__frame"><img class="wk-hero__media" src="../media/works/keychain-alt.jpg" width="1600" height="1600" alt="구름 하늘과 비눗방울 배경에 떠 있는 폴더폰과 키링" fetchpriority="high" decoding="async"></figure>
+    <section class="wk-hero wk-hero--cover" aria-labelledby="wk-title">
+      <img class="wk-hero__media" src="../media/works/keychain-alt.jpg" alt="" fetchpriority="high" decoding="async" style="object-position:50% 46%">
+      <div class="wk-hero__shade" aria-hidden="true"></div>
       <div class="wk-hero__text">
-        <p class="wk-eyebrow"><span>Worlds &amp; Objects</span> · Hard Surface Prop</p>
+        <p class="wk-eyebrow"><span>Worlds &amp; Objects</span> · 3D / HARD SURFACE PROP</p>
         <h1 class="wk-title wk-title--long" id="wk-title"><span class="wk-line"><span>Frutiger Aero:</span></span><span class="wk-line"><span>Keychain</span></span></h1>
       </div>
       <a class="wk-cue" href="#brief"><span>Scroll</span><i aria-hidden="true"></i></a>
@@ -51,63 +53,97 @@
 
     <section class="wk-brief" id="brief" aria-label="작업 소개">
       <p class="wk-eyebrow"><span>01</span> · Brief</p>
-      <p class="wk-lead" data-reveal>폴더폰과 작은 키링을 모델링하고, 어두운 스튜디오와 빛이 번지는 배경에서 각각 렌더했습니다.</p>
+      <p class="wk-lead" data-reveal>어두운 스튜디오와 빛이 번지는 배경에서 각각.</p>
       <div class="wk-brief__body" data-reveal>
-        <ul class="wk-tools" aria-label="사용 툴"><li>Maya</li><li>Prop Modeling</li><li>Lighting</li></ul>
+        <p>폴더폰과 작은 키링을 모델링하고, 어두운 스튜디오와 빛이 번지는 배경에서 각각 렌더했습니다.</p>
+        <ul class="wk-tools" aria-label="사용 툴">
+          <li>Maya</li><li>Prop modeling</li><li>Lighting</li>
+        </ul>
       </div>
     </section>
 
-    <section class="wk-viewer" aria-labelledby="viewer-title">
+    <!-- Build: one camera, render after render. Scrolling wipes each over the last, then the notes come in. -->
+    <section class="build build--scene" id="build" data-frames="3" data-step="0" style="--ar:1.0000" aria-labelledby="build-title">
+      <div class="build__pin">
+        <div class="build__side">
+          <p class="wk-eyebrow"><span>02</span> · Build</p>
+          <h2 class="build__title" id="build-title">Wire to render</h2>
+          <ol class="build__steps">
+            <li data-step="0">
+              <button type="button" data-goto="0.02"><b>01</b><span>Wireframe</span></button>
+              <p>폴더폰과 작은 키링의 와이어프레임.</p>
+            </li>
+            <li data-step="1">
+              <button type="button" data-goto="0.44"><b>02</b><span>Studio</span></button>
+              <p>어두운 스튜디오에서 렌더한 버전.</p>
+            </li>
+            <li data-step="2">
+              <button type="button" data-goto="0.9"><b>03</b><span>Frutiger Aero</span></button>
+              <p>빛이 번지는 배경에서 렌더한 버전.</p>
+            </li>
+          </ol>
+        </div>
+        <div class="build__stage">
+          <div class="build__frame">
+            <img class="build__layer build__layer--1" src="../media/works/keychain-wire.jpg" width="1600" height="1600" alt="폴더폰과 키링의 와이어프레임 렌더" decoding="async">
+            <img class="build__layer build__layer--2" src="../media/process/keychain/build-studio.jpg" width="1600" height="1600" alt="푸른빛을 받는 폴더폰과 키링" decoding="async">
+            <img class="build__layer build__layer--3" src="../media/works/keychain-alt.jpg" width="1600" height="1600" alt="구름 하늘과 비눗방울 배경에 떠 있는 폴더폰과 키링" decoding="async">
+            <span class="build__scan" aria-hidden="true"></span>
+          </div>
+          <div class="build__meter" aria-hidden="true">
+            <span data-step="0">Wire</span><span data-step="1">Studio</span><span data-step="2">Aero</span>
+            <i></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The shared 3D viewer (project-viewer.js); work-viewer.js loads the model when this comes near the screen. -->
+    <section class="wk-viewer" aria-labelledby="viewer-title" data-viewer='{"src":"../assets/keychain.glb","poster":"../media/works/keychain-alt.jpg","title":"FRUTIGER AERO: KEYCHAIN"}'>
       <header class="wk-head">
-        <p class="wk-eyebrow"><span>02</span> · Interactive 3D</p>
-        <h2 id="viewer-title">Turn it around</h2>
-        <p class="wk-head__note">드래그해서 돌려보고, 휠이나 두 손가락으로 확대해 보세요.</p>
+        <p class="wk-eyebrow"><span>03</span> · Model</p>
+        <h2 id="viewer-title">In the round</h2>
+        <p class="wk-head__note">폴더폰과 키링을 돌려 볼 수 있습니다.</p>
       </header>
-      <div class="project-viewport" id="projectViewport" data-viewer data-src="../assets/keychain.glb" data-poster="../media/works/keychain-alt.jpg" data-title="Frutiger Aero: Keychain">
-        <p class="viewport-heading">INTERACTIVE 3D <span>Texture · Clay · Wire</span></p>
+      <div class="project-viewport" data-reveal>
         <div class="viewport-stage" id="viewportStage"><img id="viewportPoster" alt="" hidden></div>
         <div class="viewport-controls">
           <span>드래그해서 회전 · 휠이나 두 손가락으로 확대</span>
-          <div class="viewport-modes" role="group" aria-label="3D 표시 방식">
-            <button type="button" data-viewport-mode="matcap" aria-pressed="false" disabled hidden>Matcap</button>
-            <button type="button" data-viewport-mode="texture" aria-pressed="false" disabled hidden>Texture</button>
-            <button type="button" data-viewport-mode="clay" aria-pressed="true" disabled>Clay</button>
-            <button type="button" data-viewport-mode="wire" aria-pressed="false" disabled>Wire</button>
+          <div class="viewport-buttons">
+            <div class="viewport-modes" role="group" aria-label="3D 표시 방식">
+              <button type="button" data-viewport-mode="matcap" aria-pressed="false" disabled hidden>Matcap</button>
+              <button type="button" data-viewport-mode="texture" aria-pressed="false" disabled hidden>Texture</button>
+              <button type="button" data-viewport-mode="clay" aria-pressed="true" disabled>Clay</button>
+              <button type="button" data-viewport-mode="wire" aria-pressed="false" disabled>Wire</button>
+            </div>
+            <button type="button" id="viewportReset" disabled>시점 초기화</button>
+            <button type="button" id="viewportFull">전체 화면</button>
           </div>
-          <button type="button" id="viewportReset" disabled>시점 초기화</button>
         </div>
         <p id="viewportStatus" role="status"></p>
       </div>
     </section>
 
-    <section class="wk-gallery" aria-labelledby="gallery-title">
+    <section class="wk-stills wk-stills--single" aria-labelledby="stills-4">
       <header class="wk-head">
-        <p class="wk-eyebrow"><span>03</span> · Renders</p>
-        <h2 id="gallery-title">Stills</h2>
+        <p class="wk-eyebrow"><span>04</span> · Still</p>
+        <h2 id="stills-4">In motion</h2>
       </header>
-      <div class="wk-gallery__grid">
-        <figure class="" data-reveal>
-          <a href="../media/works/keychain.jpg" target="_blank" rel="noopener"><img src="../media/works/keychain.jpg" width="1600" height="1600" alt="푸른빛을 받는 폴더폰과 키링" loading="lazy" decoding="async"></a>
-          <figcaption><span>Studio Render</span><span>↗</span></figcaption>
-        </figure>
-        <figure class="" data-reveal>
+      <div class="wk-stills__grid">
+        <figure style="--ar:1.0000" data-reveal>
           <a href="../media/works/keychain-motion.jpg" target="_blank" rel="noopener"><img src="../media/works/keychain-motion.jpg" width="2048" height="2048" alt="흐릿한 녹색 배경 앞에 떠 있는 폴더폰과 키링" loading="lazy" decoding="async"></a>
-          <figcaption><span>Motion Backdrop</span><span>↗</span></figcaption>
-        </figure>
-        <figure class="" data-reveal>
-          <a href="../media/works/keychain-wire.jpg" target="_blank" rel="noopener"><img src="../media/works/keychain-wire.jpg" width="1600" height="1600" alt="폴더폰과 키링의 와이어프레임 렌더" loading="lazy" decoding="async"></a>
-          <figcaption><span>Original Wireframe</span><span>↗</span></figcaption>
+          <figcaption><span>MOTION BACKDROP</span><span>↗</span></figcaption>
         </figure>
       </div>
     </section>
 
     <section class="wk-spec" aria-labelledby="spec-title">
       <header class="wk-head">
-        <p class="wk-eyebrow"><span>04</span> · Spec</p>
+        <p class="wk-eyebrow"><span>05</span> · Spec</p>
         <h2 id="spec-title">Sheet</h2>
       </header>
       <dl class="wk-sheet" data-reveal>
-        <div><dt>Tools</dt><dd>Maya · Prop Modeling · Lighting</dd></div>
+        <div><dt>Tools</dt><dd>Maya · Prop modeling · Lighting</dd></div>
       </dl>
     </section>
 
@@ -121,12 +157,13 @@
     </nav>
   </main>
 
-  <footer class="wk-foot">
-    <span>Kakee / 3D &amp; Moving Image Artist</span>
-    <span>© 2026</span>
+  <footer class="site-footer">
+    <a class="footer-brand" href="../index.html">Kakee<span> / 3D &amp; MOVING IMAGE ARTIST</span></a>
+    <p>장면을 만들고, 그 빛을 움직여 봅니다.</p>
+    <div class="footer-links"><a href="https://www.instagram.com/kakeekukeko/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a><a href="../index.html#contact">CONTACT ↗</a><span>© 2026</span></div>
   </footer>
 
   <script src="work.js" defer></script>
-  <script type="module" src="viewer.js"></script>
+  <script type="module" src="work-viewer.js"></script>
 </body>
 </html>

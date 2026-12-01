@@ -4,13 +4,16 @@
   const span = (value, from, to) => clamp((value - from) / (to - from));
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // ---- Build: scroll position inside the section drives two wipes, then the notes. ----
+  // ---- Build: scroll position inside the section drives the wipes, then the notes. ----
   const build = document.querySelector('.build');
   if (build) {
-    // Where each state sits along the section, 0 to 1: hold wire, wipe to clay, hold, wipe to final, hold, notes.
-    const CLAY = [0.1, 0.38];
-    const FINAL = [0.48, 0.76];
-    const NOTES = 0.8;
+    // Where each wipe sits along the section, 0 to 1, and where the notes come in.
+    // Two renders: hold, wipe, hold. Three: hold, wipe, hold, wipe, hold.
+    const PLAN = {
+      2: { wipes: [[0.16, 0.6]], notes: 0.72 },
+      3: { wipes: [[0.1, 0.38], [0.48, 0.76]], notes: 0.8 }
+    };
+    const plan = PLAN[build.querySelectorAll('.build__layer').length] || PLAN[3];
     let target = 0;
     let shown = null;
     let frame = 0;
@@ -22,16 +25,19 @@
     };
 
     const paint = p => {
-      const clay = span(p, ...CLAY);
-      const final = span(p, ...FINAL);
-      const wipe = clay > 0 && clay < 1 ? clay : final > 0 && final < 1 ? final : null;
-      build.style.setProperty('--clay', clay.toFixed(4));
-      build.style.setProperty('--final', final.toFixed(4));
+      let step = 0;
+      let wipe = null;
+      plan.wipes.forEach(([from, to], index) => {
+        const done = span(p, from, to);
+        build.style.setProperty(`--w${index + 1}`, done.toFixed(4));
+        if (done >= 0.5) step = index + 1;
+        if (done > 0 && done < 1) wipe = done;
+      });
       build.style.setProperty('--p', p.toFixed(4));
       build.style.setProperty('--scan-on', wipe === null ? 0 : 1);
       if (wipe !== null) build.style.setProperty('--scan', wipe.toFixed(4));
-      build.dataset.step = final >= 0.5 ? 'final' : clay >= 0.5 ? 'clay' : 'wire';
-      build.dataset.notes = p >= NOTES ? 'on' : 'off';
+      build.dataset.step = step;
+      build.dataset.notes = p >= plan.notes ? 'on' : 'off';
     };
 
     // The wipe trails the scroll slightly so a wheel tick reads as one move, not a jump.
@@ -76,10 +82,10 @@
     });
   }
 
-  // ---- Film plays only while it is on screen. ----
-  const films = [...document.querySelectorAll('video[data-inview]')];
+  // ---- Silent loops play only while they are on screen. Films with sound wait for the visitor. ----
+  const loops = [...document.querySelectorAll('video[data-inview]')];
   if (calm) {
-    films.forEach(video => { video.controls = true; });
+    loops.forEach(video => { video.controls = true; });
     document.querySelectorAll('video[autoplay]').forEach(video => { video.removeAttribute('autoplay'); video.pause(); });
   } else if ('IntersectionObserver' in window) {
     const watch = new IntersectionObserver(entries => {
@@ -88,8 +94,11 @@
         else video.pause();
       });
     }, { threshold: 0.35 });
-    films.forEach(video => watch.observe(video));
+    loops.forEach(video => watch.observe(video));
   }
+  // One film at a time.
+  const films = [...document.querySelectorAll('video[data-film]')];
+  films.forEach(film => film.addEventListener('play', () => films.forEach(other => { if (other !== film) other.pause(); })));
 
   // ---- Blocks rise in once. ----
   const blocks = [...document.querySelectorAll('[data-reveal]')];
