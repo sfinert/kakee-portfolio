@@ -10,7 +10,7 @@ const projectData = {
     videosFirst: true,
     videos: [
       { src: 'media/works/food-truck.mp4', poster: 'media/works/food-truck-poster.jpg', label: '360° RENDER · 00:11' },
-      { src: 'media/works/food-truck-ue5.mp4?v=20261130', poster: 'media/works/food-truck-ue5-poster.jpg?v=20261130', label: 'UNREAL ENGINE 5 · CINEMATIC · 00:11' }
+      { src: 'media/works/food-truck-ue5.mp4?v=20261201', poster: 'media/works/food-truck-ue5-poster.jpg?v=20261201', label: 'UNREAL ENGINE 5 · CINEMATIC · 00:11' }
     ],
     stills: [
       { src: 'media/works/food-truck-final.jpg', label: 'FINAL RENDER', alt: '수족관과 문어 요리사가 있는 푸드트럭의 최종 렌더' },
