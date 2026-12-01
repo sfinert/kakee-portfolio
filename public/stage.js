@@ -30,7 +30,12 @@ function startStage(stage) {
   const ids = cuts.map(cut => cut.dataset.cut);
   // Cuts set in the corridor, and how far the camera has dollied in for each.
   const POSE = { film: 0, about: 1, contact: .72 };
-  const isMedia = index => !(ids[index] in POSE);
+  // In the Shinjuku variant these cuts are set inside the station rather than the corridor: its still
+  // stays on and the station space (station-space.js) carries the camera between them.
+  const STATION = ['about'];
+  const inStation = index => hero === 'shinjuku' && (ids[index] === 'shinjuku' || STATION.includes(ids[index]));
+  const reelKey = index => inStation(index) ? 'shinjuku' : ids[index];
+  const isMedia = index => inStation(index) || !(ids[index] in POSE);
   const driver = stage.stageDriver = { progress: 0, push: 0, active: true };
   // A module can take a wheel/key step for itself (the station space enters on the first step down).
   const stepHooks = stage.stepHooks = [];
@@ -278,12 +283,17 @@ function startStage(stage) {
     });
   });
 
-  stage.holdReel = on => reels.get(ids[current])?.hold(on);
+  const reelOf = index => reels.get(reelKey(index));
+  stage.holdReel = on => reelOf(current)?.hold(on);
 
   // ---- First screen switch ----
   const switchButtons = [...stage.querySelectorAll('.hero-switch [data-hero]')];
+  // The name stands in the corridor under the figure's points; in the station it sits over the picture.
+  const [wordHome, wordNext] = [word.parentElement, word.nextElementSibling];
   function markHero() {
     stage.dataset.hero = hero;
+    if (hero === 'shinjuku') stage.querySelector('.shade--contact').after(word);
+    else wordHome.insertBefore(word, wordNext);
     switchButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.hero === hero)));
     railButtons[0].dataset.go = ids[0];
   }
@@ -336,7 +346,9 @@ function startStage(stage) {
     const fromMedia = isMedia(from);
     const toMedia = isMedia(to);
     stage.classList.toggle('is-media', toMedia);
-    if (!fromMedia && !toMedia) {
+    if (inStation(from) && inStation(to)) {
+      // Within the station: the backdrop stays, the station space moves its camera.
+    } else if (!fromMedia && !toMedia) {
       tween('progress', POSE[ids[to]], { delay: direction > 0 ? 150 : 60, duration: 1500 });
       tween('push', 0, { duration: 600 });
     } else if (!fromMedia && toMedia) {
@@ -344,36 +356,41 @@ function startStage(stage) {
       tween('progress', 1, { duration: 700 });
       tween('push', 2.6, { delay: 80, duration: 1150, ease: x => x * x * x });
       // The dark station opens out of a dim, tinted glow rather than the corridor's white light.
-      const dim = ids[to] === 'shinjuku';
+      const dim = inStation(to);
       light.classList.toggle('light--dim', dim);
       run(light, [{ opacity: 0 }, { opacity: dim ? .5 : .92, offset: .5 }, { opacity: 0 }], { delay: 260, duration: dim ? 1500 : 1250, easing: 'linear' });
       run(backdrops, [{ clipPath: IRIS[0] }, { clipPath: IRIS[1] }], { delay: 560, duration: 900, easing: QOUT });
-      later(() => reels.get(ids[to]).start({ cut: true }), 520);
+      later(() => reelOf(to).start({ cut: true }), 520);
       later(() => corridor(false), 1500);
     } else if (fromMedia && !toMedia) {
       corridor(true);
       driver.progress = POSE[ids[to]];
       driver.push = 2.2;
       tween('push', 0, { delay: 250, duration: 1350 });
-      const dim = ids[from] === 'shinjuku';
+      const dim = inStation(from);
       light.classList.toggle('light--dim', dim);
       run(light, [{ opacity: 0 }, { opacity: dim ? .45 : .8, offset: .55 }, { opacity: 0 }], { delay: 60, duration: dim ? 1500 : 1100, easing: 'linear' });
       run(backdrops, [{ clipPath: IRIS[1] }, { clipPath: IRIS[0] }], { delay: 120, duration: 760, easing: INOUT });
-      later(() => reels.get(ids[from]).stop(), 900);
+      later(() => reelOf(from).stop(), 900);
     } else {
       // Reel to reel: the next work is pulled up over the last like the next frame of a strip.
-      const incoming = reels.get(ids[to]);
-      const outgoing = reels.get(ids[from]);
+      const incoming = reelOf(to);
+      const outgoing = reelOf(from);
       const old = outgoing.layer();
       outgoing.stop();
       setLayer(old, true, true);
       incoming.start({ cut: true });
       const layer = incoming.layer();
-      layer.style.zIndex = 2;
-      run(layer, [{ clipPath: direction > 0 ? 'inset(100% 0 0 0)' : 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }], { delay: 140, duration: 1100, easing: INOUT });
+      // Coming back into the station, its space canvas rides in with the still it sits on.
+      const space = inStation(to) ? backdrops.querySelector('.backdrop--space') : null;
+      const wiped = space ? [layer, space] : [layer];
+      wiped.forEach((element, order) => {
+        element.style.zIndex = 2 + order;
+        run(element, [{ clipPath: direction > 0 ? 'inset(100% 0 0 0)' : 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }], { delay: 140, duration: 1100, easing: INOUT });
+      });
       later(() => {
         setLayer(old, false, true);
-        layer.style.zIndex = '';
+        wiped.forEach(element => { element.style.zIndex = ''; });
       }, 1300);
     }
     if (ids[to] === 'about') moveWord(true, fromMedia ? 700 : 620);
@@ -418,7 +435,9 @@ function startStage(stage) {
     }
     exitCut(leaving, direction);
     moveWorld(from, to, direction);
-    enterCut(arriving, direction, isMedia(to) && !isMedia(from) ? 620 : isMedia(from) && !isMedia(to) ? 520 : 300);
+    // Into the station's Kakee cut the copy waits for the camera to near the end of its walk in.
+    const walkIn = inStation(from) && inStation(to) && direction > 0;
+    enterCut(arriving, direction, walkIn ? 650 : isMedia(to) && !isMedia(from) ? 620 : isMedia(from) && !isMedia(to) ? 520 : 300);
     later(() => leaving.classList.remove('is-leaving'), 1300);
     later(unlock, LOCK);
     if (ids[to] === 'about' || isMedia(to)) reels.forEach(reel => reel.preload());
@@ -431,8 +450,8 @@ function startStage(stage) {
     driver.progress = media ? 1 : POSE[ids[index]];
     driver.push = 0;
     // Stop the others first: two reels may share a backdrop layer.
-    reels.forEach((reel, id) => id !== ids[index] && reel.stop());
-    reels.get(ids[index])?.start({ cut: true });
+    reels.forEach((reel, id) => id !== reelKey(index) && reel.stop());
+    reelOf(index)?.start({ cut: true });
     corridor(!media);
     if (media) reels.forEach(reel => reel.preload());
   }

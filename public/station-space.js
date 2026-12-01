@@ -7,7 +7,7 @@ import * as THREE from 'three';
 const PLATE = 'media/stage/station-space-plate-4k.jpg';
 // How far the first scroll carries the camera into the platform, in metres.
 const DEPTH = 4;
-// The cut that owns the space; elsewhere (the Worlds reel) the same still stays a plain still.
+// The hero cut that owns the space; elsewhere (the Worlds reel) the same still stays a plain still.
 const CUT = 'shinjuku';
 
 const still = document.querySelector('.backdrops [data-work="station"]');
@@ -16,14 +16,13 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const coarse = matchMedia('(pointer: coarse)');
 // A file:// page cannot upload its own images to WebGL, so it keeps the still without fetching the data.
 const local = location.protocol === 'file:';
-// stage.js runs after this module and installs the step hooks, so wait for the document to finish.
+// stage.js runs after this module and sets up the stage, so wait for the document to finish.
 const init = () => { if (still && stage?.stepHooks && !local && !reduce.matches && !coarse.matches && innerWidth >= 760) setupStationSpace(still, stage); };
 if (document.readyState === 'loading') addEventListener('DOMContentLoaded', init, { once: true });
 else setTimeout(init);
 
-// At rest the Shinjuku backdrop is the still. While it is the active work, the first step down (wheel,
-// arrow, page down, space) enters the space instead of leaving the cut; the next step down leaves as usual,
-// a step up walks back out to the still.
+// At rest the Shinjuku hero is the still. In the Shinjuku variant the step down to the Kakee cut walks the
+// camera into the station, and the step back up walks it out to the still again.
 function setupStationSpace(still, stage) {
   const canvas = document.createElement('canvas');
   canvas.className = 'backdrop backdrop--space';
@@ -65,7 +64,7 @@ function setupStationSpace(still, stage) {
         console.warn('Station space unavailable:', error);
         return;
       }
-      sync();
+      sync(true);
     }, { once: true });
     // The 4K plate only where the GPU can hold it; otherwise the still itself.
     const probe = document.createElement('canvas').getContext('webgl');
@@ -85,64 +84,72 @@ function setupStationSpace(still, stage) {
     }
   }
 
-  const active = () => still.classList.contains('is-on') && stage.dataset.cut === CUT;
+  // Where each cut puts the camera (0 = the still's own framing, 1 = DEPTH metres in). The hero owns the
+  // space; in the Shinjuku variant the Kakee cut is set inside it too.
+  const POSES = { [CUT]: 0, about: 1 };
+  const goal = cut => !still.classList.contains('is-on') ? null
+    : cut === CUT ? 0 : stage.dataset.hero === 'shinjuku' && cut in POSES ? POSES[cut] : null;
+  let aim = 0;
+  let lastCut = stage.dataset.cut;
 
-  function enter() {
-    inside = true;
-    stage.classList.add('space-inside');
-    stage.holdReel?.(true);
-    space.setRunning(true);
-    space.to(1, 2300);
+  function show() {
     canvas.classList.add('is-on');
-    sync();
   }
-  function leave(walk) {
-    if (!inside) return;
-    inside = false;
-    stage.classList.remove('space-inside');
-    stage.holdReel?.(false);
-    if (walk) {
-      space.to(0, 1600, () => {
-        if (!inside) {
-          canvas.classList.remove('is-on');
-          space.setRunning(false);
-        }
-      });
-    } else {
-      canvas.classList.add('is-cut');
-      canvas.classList.remove('is-on');
-      void canvas.offsetWidth;
-      canvas.classList.remove('is-cut');
-      space.reset();
-      space.setRunning(false);
-    }
-    sync();
+  function hide() {
+    canvas.classList.add('is-cut');
+    canvas.classList.remove('is-on');
+    void canvas.offsetWidth;
+    canvas.classList.remove('is-cut');
+    space.reset();
+    space.setRunning(false);
+    aim = 0;
   }
 
-  stage.stepHooks.push(step => {
-    if (!space?.ready() || !active() || document.hidden) return false;
-    if (step > 0 && !inside) { enter(); return true; }
-    if (step < 0 && inside) { leave(true); return true; }
-    return false;
-  });
-
-  function sync() {
+  // Moving between two cuts of the space walks the camera (the first scroll from the hero is the walk in);
+  // arriving any other way (a hash link, a wipe back from Worlds) lands on the pose directly.
+  function sync(late) {
     if (still.getAttribute('src')) load();
-    // Any other way off Shinjuku (next cut, another card, a rail button, a hash link) resets the space.
-    if (inside && !active()) leave(false);
-    cue.classList.toggle('is-on', !!space?.ready() && active() && !inside);
-    if (space && inside) space.setRunning(!document.hidden);
+    const cut = stage.dataset.cut;
+    const from = lastCut;
+    lastCut = cut;
+    const target = goal(cut);
+    cue.classList.toggle('is-on', !!space && target === 0);
+    if (!space) return;
+    if (target === null) {
+      // Another work is taking over: while a wipe passes over the still, the last frame stays put.
+      if (!still.classList.contains('is-on')) hide();
+      else space.setRunning(false);
+      return;
+    }
+    const walk = late === true || (from !== cut && goal(from) !== null);
+    if (target !== aim) {
+      aim = target;
+      if (target > 0) {
+        show();
+        space.setRunning(!document.hidden);
+        if (walk) space.to(target, 2300);
+        else space.set(target);
+      } else if (walk) {
+        space.to(0, 1600, () => { if (aim === 0) hide(); });
+      } else {
+        hide();
+      }
+    } else if (target > 0) {
+      show();
+      space.setRunning(!document.hidden);
+    }
   }
 
-  new MutationObserver(sync).observe(still, { attributes: true, attributeFilter: ['class', 'src'] });
-  new MutationObserver(sync).observe(stage, { attributes: true, attributeFilter: ['data-cut'] });
-  document.addEventListener('visibilitychange', sync);
+  new MutationObserver(() => sync()).observe(still, { attributes: true, attributeFilter: ['class', 'src'] });
+  new MutationObserver(() => sync()).observe(stage, { attributes: true, attributeFilter: ['data-cut', 'data-hero'] });
+  document.addEventListener('visibilitychange', () => sync());
   reduce.addEventListener('change', () => {
     if (!reduce.matches) return;
-    leave(false);
+    if (space) hide();
     canvas.remove();
     cue.remove();
     failed = true;
+    space = null;
   });
   sync();
 }
@@ -419,6 +426,10 @@ function createSpace(data, canvas, plate) {
     reset() {
       tween = null;
       depth = 0;
+    },
+    set(value) {
+      tween = null;
+      depth = value;
     },
     setRunning(on) {
       if (on === running) return;
