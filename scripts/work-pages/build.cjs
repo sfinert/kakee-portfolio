@@ -296,6 +296,7 @@ function render(key, page, data) {
       <span class="brand-copy"><strong>Kakee</strong><small>3D / MOTION / INTERACTIVE</small></span>
     </a>
     <nav class="top-nav" aria-label="주요 메뉴">
+      <a href="../index.html" class="nav-home">Home</a>
       <a href="../works.html" class="nav-work">Work</a>
       <a href="../index.html#about">About</a>
       <a class="contact-trigger" href="../index.html#contact">Let’s talk</a>

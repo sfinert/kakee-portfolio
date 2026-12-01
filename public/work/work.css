@@ -26,6 +26,8 @@
   .work-page .top-nav > a, .work-page .contact-trigger { font-size: .71rem; letter-spacing: .05em; }
   .work-page .contact-trigger { min-height: 40px; padding-inline: 10px; }
 }
+@media (max-width: 480px) { .work-page .brand-copy small { display: none; } }
+@media (max-width: 360px) { .work-page .brand-copy { display: none; } }
 .work-page :where(h1, h2, p, ol, ul, dl, dd, figure) { margin: 0; }
 .work-page :where(ol, ul) { padding: 0; list-style: none; }
 .work-page :where(img, video) { display: block; max-width: 100%; }

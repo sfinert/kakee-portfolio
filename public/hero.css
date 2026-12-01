@@ -11,7 +11,7 @@
   letter-spacing: .085em;
   text-transform: uppercase;
 }
-.top-nav > a:hover, .top-nav > .nav-work[aria-current="page"] { color: #e9eff5; }
+.top-nav > a:hover, .top-nav > a[aria-current="page"] { color: #e9eff5; }
 .top-nav :focus-visible { outline-color: #b7c8d5; }
 .contact-trigger {
   min-height: 44px;
@@ -105,6 +105,9 @@
   .hero__footer { bottom: max(12px, env(safe-area-inset-bottom)); }
   .hero__scroll { display: none; }
 }
-@media (max-width: 360px) {
+@media (max-width: 480px) {
   .brand-copy small { display: none; }
+}
+@media (max-width: 360px) {
+  .brand-copy { display: none; }
 }

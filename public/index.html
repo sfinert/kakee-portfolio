@@ -19,7 +19,7 @@
   <title>Kakee — 3D · Motion · Interactive</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <!-- The first-screen variant is picked before the first paint (stage.js reads it), so the Shinjuku variant never shows the Revenant poster while scripts load. -->
-  <script>(function (root) { var asked = new URLSearchParams(location.search).get('hero'); var hero = asked === 'revenant' || asked === 'shinjuku' ? asked : location.hash === '#shinjuku' ? 'shinjuku' : Math.random() < .5 ? 'revenant' : 'shinjuku'; root.dataset.hero = hero; if (hero === 'revenant') { var link = document.createElement('link'); link.rel = 'preload'; link.as = 'image'; link.href = 'media/works/revenant-poster.jpg'; link.setAttribute('fetchpriority', 'high'); document.head.appendChild(link); } })(document.documentElement);</script>
+  <script>(function (root) { var asked = new URLSearchParams(location.search).get('hero'); var hero = asked === 'revenant' || asked === 'shinjuku' ? asked : location.hash === '#shinjuku' ? 'shinjuku' : 'revenant'; root.dataset.hero = hero; if (hero === 'revenant') { var link = document.createElement('link'); link.rel = 'preload'; link.as = 'image'; link.href = 'media/works/revenant-poster.jpg'; link.setAttribute('fetchpriority', 'high'); document.head.appendChild(link); } })(document.documentElement);</script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="hero.css">
   <link rel="stylesheet" href="stage.css">
@@ -43,6 +43,7 @@
       <span class="brand-copy"><strong>Kakee</strong><small>3D / MOTION / INTERACTIVE</small></span>
     </a>
     <nav class="top-nav" aria-label="주요 메뉴">
+      <a href="index.html" class="nav-home" aria-current="page">Home</a>
       <a href="works.html" class="nav-work">Work</a>
       <a href="#about">About</a>
       <button class="contact-trigger" type="button" data-open-contact>Let’s talk</button>
