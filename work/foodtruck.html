@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Neo Tokyo: Food Truck — 핸드 드로잉 컨셉을 기계적으로 개연성 있는 구조로 발전시킨 사이버펑크 푸드트럭. Maya, ZBrush, Substance Painter, Unreal Engine 5.">
+  <meta name="theme-color" content="#050505">
+  <link rel="canonical" href="https://sfinert.github.io/kakee-portfolio/work/foodtruck.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Kakee">
+  <meta property="og:url" content="https://sfinert.github.io/kakee-portfolio/work/foodtruck.html">
+  <meta property="og:title" content="Neo Tokyo: Food Truck — Kakee">
+  <meta property="og:description" content="핸드 드로잉 컨셉을 기계적으로 개연성 있는 구조로 발전시킨 사이버펑크 푸드트럭.">
+  <meta property="og:image" content="https://sfinert.github.io/kakee-portfolio/media/works/food-truck-ue5-poster.jpg">
+  <meta property="og:image:width" content="1920">
+  <meta property="og:image:height" content="1080">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Neo Tokyo: Food Truck — Kakee</title>
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="../media/stage/foodtruck.jpg?v=20261201" fetchpriority="high">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="work.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="work-page">
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Kakee 홈">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-width="1.35"/>
+        <path d="M20 6.8 22.4 14.2 29.3 10.7 25.8 17.6 33.2 20 25.8 22.4 29.3 29.3 22.4 25.8 20 33.2 17.6 25.8 10.7 29.3 14.2 22.4 6.8 20 14.2 17.6 10.7 10.7 17.6 14.2Z" fill="currentColor"/>
+      </svg>
+      <span class="brand-copy"><strong>Kakee</strong><small>3D / MOTION / INTERACTIVE</small></span>
+    </a>
+    <nav class="top-nav" aria-label="주요 메뉴">
+      <a href="../works.html" class="nav-work">Work</a>
+      <a href="../index.html#about">About</a>
+      <a class="contact-trigger" href="../index.html#contact">Let’s talk</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Opening: the truck in its street, as it ends up in Unreal. -->
+    <section class="wk-hero" aria-labelledby="wk-title">
+      <video class="wk-hero__media" src="../media/stage/foodtruck.mp4?v=20261201" poster="../media/stage/foodtruck.jpg?v=20261201" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+      <div class="wk-hero__shade" aria-hidden="true"></div>
+      <div class="wk-hero__text">
+        <p class="wk-eyebrow"><span>Worlds &amp; Objects</span> · Prop / Maya → Unreal Engine 5</p>
+        <h1 class="wk-title" id="wk-title"><span class="wk-line"><span>Neo Tokyo:</span></span><span class="wk-line"><span>Food Truck</span></span></h1>
+      </div>
+      <dl class="wk-facts">
+        <div><dt>Role</dt><dd>Prop Artist</dd></div>
+        <div><dt>Duration</dt><dd>76.5h · 3 weeks</dd></div>
+        <div><dt>Poly count</dt><dd>~220k tris (scene)</dd></div>
+        <div><dt>Textures</dt><dd>2K / 4K PBR</dd></div>
+      </dl>
+      <a class="wk-cue" href="#brief"><span>Scroll</span><i aria-hidden="true"></i></a>
+    </section>
+
+    <section class="wk-brief" id="brief" aria-label="작업 소개">
+      <p class="wk-eyebrow"><span>01</span> · Brief</p>
+      <p class="wk-lead" data-reveal>간단한 핸드 드로잉이던 컨셉을, 기계적으로 개연성 있는 구조로.</p>
+      <div class="wk-brief__body" data-reveal>
+        <p>사이버펑크 컨셉의 푸드트럭입니다. ArtStation Neo Tokyo 챌린지의 컨셉아트를 주 레퍼런스로 삼아, 간단한 핸드 드로잉이던 컨셉을 기계적으로 개연성 있는 구조로 발전시키는 데 집중했습니다.</p>
+        <p>문어 크리처는 ZBrush로 디테일을 더해 하이-로우 폴리 베이킹 워크플로우로 작업했고, 데칼과 Photoshop·Substance Painter 핸드 페인팅으로 컨셉아트의 느낌을 살렸습니다. 완성한 에셋은 Unreal Engine 5로 옮겨 시네마틱 영상으로도 만들었습니다.</p>
+        <ul class="wk-tools" aria-label="사용 툴">
+          <li>Maya</li><li>ZBrush</li><li>Substance Painter</li><li>Photoshop</li><li>V-Ray</li><li>Unreal Engine 5</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Build: one camera, three states. Scrolling wipes wireframe -> clay -> final, then the notes land on the render. -->
+    <section class="build" id="build" data-step="wire" aria-labelledby="build-title">
+      <div class="build__pin">
+        <div class="build__side">
+          <p class="wk-eyebrow"><span>02</span> · Build</p>
+          <h2 class="build__title" id="build-title">Wire to render</h2>
+          <ol class="build__steps">
+            <li data-step="wire">
+              <button type="button" data-goto="0.02"><b>01</b><span>Wireframe</span></button>
+              <p>씬 전체 약 220k tris. 컨셉의 드로잉을 기계적으로 개연성 있는 구조로 옮긴 토폴로지.</p>
+            </li>
+            <li data-step="clay">
+              <button type="button" data-goto="0.44"><b>02</b><span>Clay</span></button>
+              <p>형태와 실루엣 확인. 문어는 ZBrush에서 디테일을 올린 뒤 로우폴리로 베이킹했습니다.</p>
+            </li>
+            <li data-step="final">
+              <button type="button" data-goto="0.8"><b>03</b><span>Final render</span></button>
+              <p>데칼과 핸드 페인팅으로 컨셉아트의 느낌을 살린 2K / 4K PBR 텍스처.</p>
+            </li>
+          </ol>
+          <ol class="build__notes" aria-label="렌더 주석">
+            <li data-note="1"><b>A</b><p><strong>문어 요리사</strong>ZBrush 스컬프트 → 하이-로우 폴리 베이킹</p></li>
+            <li data-note="2"><b>B</b><p><strong>차체 그래피티</strong>데칼 + Photoshop · Substance Painter 핸드 페인팅</p></li>
+            <li data-note="3"><b>C</b><p><strong>루프 배관과 힌지</strong>드로잉을 기계적으로 개연성 있는 구조로 재설계</p></li>
+          </ol>
+        </div>
+        <div class="build__stage">
+          <div class="build__frame">
+            <img class="build__layer build__layer--wire" src="../media/process/foodtruck/build-wire.jpg" width="2048" height="1426" alt="푸드트럭의 와이어프레임 렌더" decoding="async">
+            <img class="build__layer build__layer--clay" src="../media/process/foodtruck/build-clay.jpg" width="2048" height="1426" alt="푸드트럭의 클레이 렌더" decoding="async">
+            <img class="build__layer build__layer--final" src="../media/process/foodtruck/build-final.jpg" width="2048" height="1426" alt="수족관과 문어 요리사가 있는 푸드트럭의 최종 렌더" decoding="async">
+            <span class="build__scan" aria-hidden="true"></span>
+            <div class="build__spots">
+              <button class="spot" type="button" data-note="1" style="--x:46.5%;--y:40%" aria-label="A — 문어 요리사"><i>A</i></button>
+              <button class="spot" type="button" data-note="2" style="--x:78.5%;--y:70%" aria-label="B — 차체 그래피티"><i>B</i></button>
+              <button class="spot" type="button" data-note="3" style="--x:32%;--y:22.5%" aria-label="C — 루프 배관과 힌지"><i>C</i></button>
+            </div>
+          </div>
+          <div class="build__meter" aria-hidden="true">
+            <span data-step="wire">Wire</span><span data-step="clay">Clay</span><span data-step="final">Final</span>
+            <i></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="wk-turn" aria-labelledby="turn-title">
+      <header class="wk-head">
+        <p class="wk-eyebrow"><span>03</span> · Turnaround</p>
+        <h2 id="turn-title">Every side</h2>
+      </header>
+      <div class="wk-turn__grid">
+        <figure class="wk-turn__main" data-reveal>
+          <video data-inview src="../media/works/food-truck.mp4" poster="../media/works/food-truck-poster.jpg" muted loop playsinline preload="none" aria-label="푸드트럭 360도 턴테이블 렌더"></video>
+          <figcaption><span>360° render</span><span>00:11</span></figcaption>
+        </figure>
+        <figure data-reveal>
+          <a href="../media/works/food-truck-front.jpg" target="_blank" rel="noopener"><img src="../media/works/food-truck-front.jpg" width="2048" height="1426" alt="해파리 수족관이 있는 푸드트럭 앞면 렌더" loading="lazy" decoding="async"></a>
+          <figcaption><span>Front</span><span>↗</span></figcaption>
+        </figure>
+        <figure data-reveal>
+          <a href="../media/works/food-truck-back.jpg" target="_blank" rel="noopener"><img src="../media/works/food-truck-back.jpg" width="2048" height="1426" alt="붉은 차체와 뒷문 계단이 보이는 푸드트럭 뒷면 렌더" loading="lazy" decoding="async"></a>
+          <figcaption><span>Back</span><span>↗</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wk-engine" aria-labelledby="engine-title">
+      <header class="wk-head">
+        <p class="wk-eyebrow"><span>04</span> · In engine</p>
+        <h2 id="engine-title">Unreal Engine 5</h2>
+        <p class="wk-head__note">완성한 에셋을 Unreal Engine 5로 옮겨 만든 시네마틱.</p>
+      </header>
+      <figure class="wk-engine__film" data-reveal>
+        <video data-inview src="../media/works/food-truck-ue5.mp4?v=20261201" poster="../media/works/food-truck-ue5-poster.jpg?v=20261201" muted loop playsinline preload="none" aria-label="Unreal Engine 5 시네마틱"></video>
+        <figcaption><span>Unreal Engine 5 · Cinematic</span><span>00:11</span></figcaption>
+      </figure>
+    </section>
+
+    <section class="wk-spec" aria-labelledby="spec-title">
+      <header class="wk-head">
+        <p class="wk-eyebrow"><span>05</span> · Spec</p>
+        <h2 id="spec-title">Sheet</h2>
+      </header>
+      <dl class="wk-sheet" data-reveal>
+        <div><dt>Role</dt><dd>Prop Artist</dd></div>
+        <div><dt>Duration</dt><dd>76.5h · 3 weeks</dd></div>
+        <div><dt>Poly count</dt><dd>~220k tris (scene)</dd></div>
+        <div><dt>Textures</dt><dd>2K / 4K PBR</dd></div>
+        <div><dt>Tools</dt><dd>Maya · ZBrush · Substance Painter · Photoshop · V-Ray · Unreal Engine 5</dd></div>
+        <div><dt>Reference</dt><dd>ArtStation Neo Tokyo challenge concept art</dd></div>
+        <div><dt>Source</dt><dd><a class="wk-link" href="https://www.instagram.com/kakeekukeko/reel/DP39RLCE8cB/" target="_blank" rel="noopener"><span>Instagram</span><span aria-hidden="true">↗</span></a></dd></div>
+      </dl>
+    </section>
+
+    <nav class="wk-next" aria-label="다른 작업">
+      <a class="wk-next__all wk-link" href="../works.html"><span aria-hidden="true">←</span><span>All work</span></a>
+      <a class="wk-next__go" href="../works.html?work=station">
+        <span class="wk-eyebrow">Next</span>
+        <strong>Shinjuku, After Hours</strong>
+        <img src="../media/works/shinjuku-final.jpg" alt="" loading="lazy" decoding="async">
+      </a>
+    </nav>
+  </main>
+
+  <footer class="wk-foot">
+    <span>Kakee / 3D &amp; Moving Image Artist</span>
+    <span>© 2026</span>
+  </footer>
+
+  <script src="work.js" defer></script>
+</body>
+</html>
