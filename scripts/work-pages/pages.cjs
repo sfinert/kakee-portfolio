@@ -27,7 +27,7 @@ module.exports = {
       name: 'Shinjuku, After Hours',
       title: ['Shinjuku,', 'After Hours'],
       group: 'Worlds & Objects',
-      hero: { kind: 'cover', image: 'media/works/shinjuku-final.jpg' },
+      hero: { kind: 'cover', image: 'media/works/shinjuku-final-4k.jpg' },
       thumb: 'media/works/shinjuku-final.jpg',
       lead: '사진과 최대한 비슷한 실사풍 텍스처를 목표로.',
       breakAfter: '작업했습니다.',
@@ -37,7 +37,7 @@ module.exports = {
           frames: [
             { label: 'Wireframe', short: 'Wire', src: 'media/works/shinjuku-wire.jpg', note: '씬 전체 약 245k tris. 반복되는 요소는 모듈로 배치해 씬 크기를 줄였습니다.' },
             { label: 'Render', short: 'Render', src: 'media/works/shinjuku-render.jpg', note: '리터치 전 렌더. 사진 레퍼런스에 가까운 실사풍 텍스처를 목표로 했습니다.' },
-            { label: 'Final', short: 'Final', src: 'media/works/shinjuku-final.jpg', note: '리터치한 최종본. 라이팅과 텍스처의 색감을 조절해 분위기를 잡았습니다.' }
+            { label: 'Final', short: 'Final', src: 'media/works/shinjuku-final-4k.jpg', note: '리터치한 최종본. 라이팅과 텍스처의 색감을 조절해 분위기를 잡았습니다.' }
           ]
         },
         { type: 'spec', highlights: false } // both highlights are already said in the build steps
