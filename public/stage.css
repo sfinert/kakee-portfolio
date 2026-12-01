@@ -579,17 +579,22 @@ html:has(.stage-page), .stage-page { height: 100%; overflow: hidden; overscroll-
 .stage[data-hero="shinjuku"][data-cut="about"].is-media .shade--media,
 .stage[data-hero="shinjuku"][data-cut="contact"].is-media .shade--media { opacity: 0; }
 /* Over the photograph a difference blend turns the name pink and violet; it stays a plain warm white there. */
-.stage[data-hero="shinjuku"] .word { color: #e9e4da; mix-blend-mode: normal; }
-/* The station is brighter and busier than the corridor behind the copy: a wider soft darkening under the text block. */
+/* It is see-through like the corridor's name: opacity on the whole word, so overlapping letters do not double up. */
+.stage[data-hero="shinjuku"] .word { color: #e9e4da; mix-blend-mode: normal; opacity: .45; }
+/* The station is brighter and busier than the corridor behind the copy: a wider soft darkening under the text
+   block, kept light enough that the platform still reads through it; the copy carries its own soft shadow. */
 .stage[data-hero="shinjuku"] .shade--about {
   background:
-    radial-gradient(58% 62% at 16% 36%, #05080de6 0%, #05080db3 48%, #05080d00 100%),
-    radial-gradient(74% 92% at 0% 16%, #05080dee 0%, #05080dc7 44%, #05080d00 100%),
-    radial-gradient(40% 62% at 100% 8%, #05080df2 0%, #05080db8 50%, #05080d00 100%),
-    linear-gradient(180deg, #05080d99 0%, #05080d00 26%);
+    radial-gradient(58% 62% at 16% 36%, #05080d8c 0%, #05080d59 48%, #05080d00 100%),
+    radial-gradient(74% 92% at 0% 16%, #05080d99 0%, #05080d66 44%, #05080d00 100%),
+    radial-gradient(40% 62% at 100% 8%, #05080d99 0%, #05080d59 50%, #05080d00 100%),
+    linear-gradient(180deg, #05080d59 0%, #05080d00 26%);
 }
+.stage[data-hero="shinjuku"] :is(.cut--about, .cut--hero) :is(.kicker, .about__headline, .about__copy, .about__actions, .about__tools, .film__title, .film__body, .film__now) { text-shadow: 0 0 18px #05080dd9, 0 0 4px #05080d99; }
+/* The first screen's scrim over the station still: lighter than over the Revenant video. */
+.stage[data-cut="shinjuku"] .shade--film { background: linear-gradient(180deg, #05080d8c 0%, #05080d33 26%, #05080d00 46%, #05080d00 70%, #05080d80 100%); }
 @media (max-width: 820px), (max-aspect-ratio: 1/1) {
-  .stage[data-hero="shinjuku"] .shade--about { background: linear-gradient(180deg, #05080de6 0%, #05080dd1 58%, #05080d66 100%); }
+  .stage[data-hero="shinjuku"] .shade--about { background: linear-gradient(180deg, #05080db3 0%, #05080d99 58%, #05080d4d 100%); }
 }
 /* A switch waiting for the incoming scene to load; past the wait the hero shows the video without the corridor. */
 .hero-switch button[aria-busy="true"] { animation: switch-wait .9s ease-in-out infinite alternate; }
