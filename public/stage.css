@@ -585,3 +585,5 @@ html:has(.stage-page), .stage-page { height: 100%; overflow: hidden; overscroll-
 .hero-switch button[aria-busy="true"] { animation: switch-wait .9s ease-in-out infinite alternate; }
 @keyframes switch-wait { from { opacity: .9; } to { opacity: .3; } }
 .stage.corridor-pending .hero__field, .stage.corridor-pending .hero__cloud { visibility: hidden; }
+/* The station still waits hidden until it is decoded (stage.js), then fades in. */
+.backdrop.is-loading, .backdrop.is-loading.is-on { opacity: 0; transition: none; }

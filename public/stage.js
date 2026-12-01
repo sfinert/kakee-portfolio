@@ -179,7 +179,15 @@ function startStage(stage) {
 
     function load(layer) {
       if (!layer.dataset.src) return;
-      layer.src = layer.dataset.src;
+      // The station still is a whole hero on its own: it stays hidden until decoded rather than painting
+      // line by line on a slow connection, then fades in over the dark stage.
+      if (layer.dataset.work === 'station') {
+        layer.classList.add('is-loading');
+        layer.src = layer.dataset.src;
+        (layer.decode ? layer.decode() : Promise.resolve()).catch(() => {}).then(() => layer.classList.remove('is-loading'));
+      } else {
+        layer.src = layer.dataset.src;
+      }
       layer.removeAttribute('data-src');
     }
     function play(layer) {
