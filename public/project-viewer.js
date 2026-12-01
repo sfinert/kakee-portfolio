@@ -11,9 +11,11 @@ function loadLocalAsset(url) {
       script.src = url.replace(/\.glb$/, '-pack.js');
       script.onload = () => {
         script.remove();
-        const encoded = window.KAKEE_VIEWPORT_ASSETS?.[url];
+        // Packs are keyed from the site root (assets/x.glb); work pages ask for ../assets/x.glb.
+        const key = url.replace(/^(?:\.\.\/)+/, '');
+        const encoded = window.KAKEE_VIEWPORT_ASSETS?.[key];
         if (encoded) {
-          delete window.KAKEE_VIEWPORT_ASSETS[url];
+          delete window.KAKEE_VIEWPORT_ASSETS[key];
           try {
             const decoded = atob(encoded);
             const bytes = new Uint8Array(decoded.length);

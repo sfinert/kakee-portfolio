@@ -1,0 +1,112 @@
+<!doctype html>
+<!-- Written by scripts/build-work-pages.cjs from public/works-data.js. Edit those, not this file. -->
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Nyarlathotep — 불안과 공포, 이유 없이 밀려오는 불안정한 감각을 H. P. Lovecraft의 우주적 공포에서 출발해 조형으로 해석했습니다.">
+  <meta name="theme-color" content="#050505">
+  <link rel="canonical" href="https://sfinert.github.io/kakee-portfolio/work/nyarlathotep.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Kakee">
+  <meta property="og:url" content="https://sfinert.github.io/kakee-portfolio/work/nyarlathotep.html">
+  <meta property="og:title" content="Nyarlathotep — Kakee">
+  <meta property="og:description" content="불안과 공포, 이유 없이 밀려오는 불안정한 감각을 H. P. Lovecraft의 우주적 공포에서 출발해 조형으로 해석했습니다.">
+  <meta property="og:image" content="https://sfinert.github.io/kakee-portfolio/media/nyarlathotep.jpg">
+  <meta property="og:image:width" content="640">
+  <meta property="og:image:height" content="1136">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Nyarlathotep — Kakee</title>
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="work.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body class="work-page">
+  <header class="site-header">
+    <a class="brand" href="../OPEN-PORTFOLIO.html" aria-label="Kakee 홈">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-width="1.35"/>
+        <path d="M20 6.8 22.4 14.2 29.3 10.7 25.8 17.6 33.2 20 25.8 22.4 29.3 29.3 22.4 25.8 20 33.2 17.6 25.8 10.7 29.3 14.2 22.4 6.8 20 14.2 17.6 10.7 10.7 17.6 14.2Z" fill="currentColor"/>
+      </svg>
+      <span class="brand-copy"><strong>Kakee</strong><small>3D / MOTION / INTERACTIVE</small></span>
+    </a>
+    <nav class="top-nav" aria-label="주요 메뉴">
+      <a href="../OPEN-WORKS.html" class="nav-work">Work</a>
+      <a href="../OPEN-PORTFOLIO.html#about">About</a>
+      <a class="contact-trigger" href="../OPEN-PORTFOLIO.html#contact">Let’s talk</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wk-hero wk-hero--split" aria-labelledby="wk-title">
+      <figure class="wk-hero__frame"><img class="wk-hero__media" src="../media/nyarlathotep.jpg" width="640" height="1136" alt="어두운 배경에 고리형 실루엣을 두른 Nyarlathotep 조형" fetchpriority="high" decoding="async"></figure>
+      <div class="wk-hero__text">
+        <p class="wk-eyebrow"><span>Worlds &amp; Objects</span> · Nomad Sculpt · iPad</p>
+        <h1 class="wk-title wk-title--long" id="wk-title"><span class="wk-line"><span>Nyarlathotep</span></span></h1>
+      </div>
+      <a class="wk-cue" href="#brief"><span>Scroll</span><i aria-hidden="true"></i></a>
+    </section>
+
+    <section class="wk-brief" id="brief" aria-label="작업 소개">
+      <p class="wk-eyebrow"><span>01</span> · Brief</p>
+      <p class="wk-lead" data-reveal>불안과 공포, 이유 없이 밀려오는 불안정한 감각을 H. P. Lovecraft의 우주적 공포에서 출발해 조형으로 해석했습니다.</p>
+      <div class="wk-brief__body" data-reveal>
+        <p>Nomad Sculpt와 iPad로 만든 입체 스터디입니다.</p>
+        <ul class="wk-tools" aria-label="사용 툴"><li>Nomad Sculpt</li><li>iPad</li><li>3D Sculpture</li></ul>
+      </div>
+    </section>
+
+    <section class="wk-viewer" aria-labelledby="viewer-title">
+      <header class="wk-head">
+        <p class="wk-eyebrow"><span>02</span> · Interactive 3D</p>
+        <h2 id="viewer-title">Turn it around</h2>
+        <p class="wk-head__note">드래그해서 돌려보고, 휠이나 두 손가락으로 확대해 보세요.</p>
+      </header>
+      <div class="project-viewport" id="projectViewport" data-viewer data-src="../assets/nyarlathotep.glb" data-poster="../media/nyarlathotep.jpg" data-title="Nyarlathotep" data-matcap="nomad-clay">
+        <p class="viewport-heading">INTERACTIVE 3D <span>Texture · Clay · Wire</span></p>
+        <div class="viewport-stage" id="viewportStage"><img id="viewportPoster" alt="" hidden></div>
+        <div class="viewport-controls">
+          <span>드래그해서 회전 · 휠이나 두 손가락으로 확대</span>
+          <div class="viewport-modes" role="group" aria-label="3D 표시 방식">
+            <button type="button" data-viewport-mode="matcap" aria-pressed="false" disabled hidden>Matcap</button>
+            <button type="button" data-viewport-mode="texture" aria-pressed="false" disabled hidden>Texture</button>
+            <button type="button" data-viewport-mode="clay" aria-pressed="true" disabled>Clay</button>
+            <button type="button" data-viewport-mode="wire" aria-pressed="false" disabled>Wire</button>
+          </div>
+          <button type="button" id="viewportReset" disabled>시점 초기화</button>
+        </div>
+        <p id="viewportStatus" role="status"></p>
+      </div>
+    </section>
+
+    <section class="wk-spec" aria-labelledby="spec-title">
+      <header class="wk-head">
+        <p class="wk-eyebrow"><span>03</span> · Spec</p>
+        <h2 id="spec-title">Sheet</h2>
+      </header>
+      <dl class="wk-sheet" data-reveal>
+        <div><dt>Tools</dt><dd>Nomad Sculpt · iPad · 3D Sculpture</dd></div>
+        <div><dt>Source</dt><dd><a class="wk-link" href="https://www.instagram.com/kakeekukeko/reel/DGa-LGnzRxI/" target="_blank" rel="noopener"><span>Instagram</span><span aria-hidden="true">↗</span></a></dd></div>
+      </dl>
+    </section>
+
+    <nav class="wk-next" aria-label="다른 작업">
+      <a class="wk-next__all wk-link" href="../OPEN-WORKS.html"><span aria-hidden="true">←</span><span>All work</span></a>
+      <a class="wk-next__go" href="OPEN-lantern.html">
+        <span class="wk-eyebrow">Next</span>
+        <strong>Field Lamp</strong>
+        <img src="../media/works/lantern-desert.jpg" alt="" loading="lazy" decoding="async">
+      </a>
+    </nav>
+  </main>
+
+  <footer class="wk-foot">
+    <span>Kakee / 3D &amp; Moving Image Artist</span>
+    <span>© 2026</span>
+  </footer>
+
+  <script src="work.js" defer></script>
+  <script defer src="viewer-local.js"></script>
+</body>
+</html>

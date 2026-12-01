@@ -3,6 +3,8 @@ const path = require('node:path');
 const esbuild = process.platform === 'win32' && process.arch === 'x64'
   ? require('./vendor/esbuild')
   : require('esbuild');
+// Work pages first, so the direct-open copies below are made from the fresh ones.
+require('./build-work-pages.cjs');
 const root = path.resolve(__dirname, '..');
 const publicRoot = path.join(root, 'public');
 for (const [source, output] of [['index.html', 'OPEN-PORTFOLIO.html'], ['works.html', 'OPEN-WORKS.html']]) {
@@ -21,6 +23,9 @@ for (const [source, output] of [['index.html', 'OPEN-PORTFOLIO.html'], ['works.h
 const workRoot = path.join(publicRoot, 'work');
 for (const name of fs.readdirSync(workRoot).filter(name => name.endsWith('.html') && !name.startsWith('OPEN-'))) {
   const html = fs.readFileSync(path.join(workRoot, name), 'utf8')
+    .replace(/\s*<script type="importmap">.*?<\/script>/, '')
+    .replace('<script type="module" src="viewer.js"></script>', '<script defer src="viewer-local.js"></script>')
+    .replace(/href="(?!https?:|\.\.\/|#)([\w-]+\.html)/g, 'href="OPEN-$1')
     .replaceAll('href="../index.html', 'href="../OPEN-PORTFOLIO.html')
     .replaceAll('href="../works.html', 'href="../OPEN-WORKS.html');
   fs.writeFileSync(path.join(workRoot, 'OPEN-' + name), html);
@@ -61,5 +66,16 @@ esbuild.buildSync({
   minify: true,
   alias: { three: path.join(publicRoot, 'vendor/three.module.js') },
   outfile: path.join(publicRoot, 'app-local.js')
+});
+// The work pages' 3D viewer as one classic script for the direct-open copies.
+esbuild.buildSync({
+  entryPoints: [path.join(workRoot, 'viewer.js')],
+  bundle: true,
+  format: 'iife',
+  platform: 'browser',
+  target: 'es2020',
+  minify: true,
+  alias: { three: path.join(publicRoot, 'vendor/three.module.js') },
+  outfile: path.join(workRoot, 'viewer-local.js')
 });
 console.log('Built direct-open HTML, classic JavaScript bundle, and local viewport assets.');

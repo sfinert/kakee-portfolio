@@ -13,7 +13,8 @@ ZIP을 통째로 풀고 `Kakee-Portfolio/OPEN-PORTFOLIO.html`을 Edge 또는 Chr
 | 복도 3D와 포인트, 영상 재생 | `public/hero-field.js`, `public/hero.css` |
 | 홈 배경용 루프 영상 | `public/media/stage/` |
 | 작품 카드, 카테고리와 상세 내용 | `public/works.html`, `public/main.js`, `public/works-ribbon.css` |
-| 작품별 페이지(시안: Food Truck) | `public/work/foodtruck.html`, `public/work/work.css`, `public/work/work.js` |
+| 작품 데이터(글·이미지·영상·3D) | `public/works-data.js` |
+| 작품별 페이지 | `public/work/<작품>.html` (Food Truck만 직접 쓴 페이지, 나머지는 `scripts/build-work-pages.cjs`가 생성), `public/work/work.css`, `work.js`, `viewer.js` |
 | 작품별 페이지의 과정 자료 | `public/media/process/<작품 키>/`, 목록은 `PROCESS-ASSETS.md` |
 | Work 상단 영상 리본 | `public/works-ribbon.js`와 `public/media/previews/` |
 | 회전·확대, Clay·Wire 모드 | `public/project-viewer.js`와 `public/assets/*.glb` |
@@ -43,7 +44,10 @@ npm run build
 - Moving Image와 Worlds & Objects는 작품 세 점씩을 담은 릴입니다. 활성 작품의 영상이나 렌더가 화면 전체를 채우고 6.5초마다 다음 작품으로 넘어가며, 카드에 마우스를 올리면 그 작품으로 바뀝니다. 작품을 바꾸려면 `index.html`의 카드(`data-work`, `data-desc` 등)와 `.backdrops` 안의 같은 `data-work` 레이어를 함께 고칩니다.
 - 배경 루프는 원본 영상에서 잘라 만듭니다. 예: `ffmpeg -ss 37 -t 8 -i public/media/works/ritual.mp4 -an -vf scale=1600:-2 -c:v libx264 -crf 28 -movflags +faststart public/media/stage/ritual.mp4`
 
-- 작품별 페이지 시안이 Food Truck 하나로 있습니다(`work/foodtruck.html`). 스크롤하면 한 카메라에서 와이어 → 클레이 → 최종 렌더로 넘어가고, 끝에서 렌더 위에 주석이 올라옵니다. 구간 위치는 `work.js`의 `CLAY`, `FINAL`, `NOTES`, 주석 점의 위치는 HTML의 `--x`, `--y`(프레임 기준 %)입니다. 홈 카드와 Work 카드가 이 페이지로 갑니다. Work 쪽은 `main.js`의 `projectData`에 `page`가 있는 작품만 모달 대신 그 페이지로 이동하며, 예전 `works.html?work=foodtruck` 링크도 따라갑니다. `npm run build`가 `work/` 안의 각 페이지를 홈·Work 링크만 바꾼 `work/OPEN-<이름>.html` 사본으로 만듭니다. 페이지가 `?v=` 태그로 부르는 미디어를 다시 렌더하면 이 HTML의 태그도 함께 올립니다. 3D 뷰어는 Food Truck의 GLB가 없어 빠져 있습니다.
+- 모든 작품이 자기 페이지(`work/<작품>.html`)를 가집니다. Work 카드, 홈 카드, 예전 `works.html?work=<작품>` 링크 모두 그 페이지로 갑니다(Work의 팝업은 더 이상 열리지 않습니다). 글·이미지·영상·3D를 바꿀 때는 `public/works-data.js`만 고치고 `npm run build`를 돌리면 Food Truck을 뺀 10개 페이지가 다시 만들어집니다. 생성된 HTML은 직접 고치지 않습니다. `name`은 페이지 제목 줄바꿈, `hero`는 첫 화면(`cover` 전체 화면, `split` 제목 옆 정사각·세로 그림, `band` 제목 아래 가로로 긴 띠)입니다. 순서와 Next는 `works.html` 카드 순서를 따릅니다.
+- Food Truck(`work/foodtruck.html`)은 직접 쓴 페이지입니다. 스크롤하면 와이어 → 클레이 → 최종 렌더로 넘어가고 끝에 주석이 올라옵니다. 구간 위치는 `work.js`의 `CLAY`, `FINAL`, `NOTES`, 주석 점 위치는 HTML의 `--x`, `--y`(프레임 기준 %)입니다. 페이지가 `?v=` 태그로 부르는 미디어를 다시 렌더하면 이 HTML의 태그도 함께 올립니다. Food Truck은 GLB가 없어 3D 뷰어가 없습니다.
+- `npm run build`가 각 작품 페이지의 직접 열기용 사본 `work/OPEN-<작품>.html`과 3D 뷰어 묶음 `work/viewer-local.js`도 만듭니다.
+- Work 페이지의 팝업(`projectDialog`) 코드는 아직 `works.html`·`main.js`에 남아 있지만 쓰이지 않습니다.
 - 작품마다 주소가 있습니다(`works.html?work=revenant`). 홈의 Selected Work가 이 주소로 연결되고, 상세창에서 링크 복사와 이전·다음 이동을 할 수 있습니다. 키는 `main.js`의 `projectData`와 같습니다.
 - 공유 미리보기용 `og:` 주소와 `404.html`은 `https://sfinert.github.io/kakee-portfolio/` 기준입니다. 도메인을 옮기면 `index.html`, `works.html`, `404.html`의 주소를 함께 바꿉니다.
 

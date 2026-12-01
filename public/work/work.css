@@ -93,7 +93,7 @@
 @keyframes wk-drop { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
 
 /* ---- Shared section frame ---- */
-.wk-brief, .wk-turn, .wk-engine, .wk-spec { padding: clamp(88px, 15vh, 190px) var(--gx) 0; }
+.wk-brief, .wk-turn, .wk-engine, .wk-spec, .wk-viewer, .wk-films, .wk-gallery { padding: clamp(88px, 15vh, 190px) var(--gx) 0; }
 .wk-head {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 320px);
@@ -292,6 +292,64 @@
 .wk-next__go:hover img { opacity: 1; transform: translateY(-50%); }
 
 .wk-foot { display: flex; justify-content: space-between; gap: 20px; padding: 30px var(--gx) 34px; color: var(--dim); font: 400 10.5px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; }
+
+/* ==== Generated work pages (scripts/build-work-pages.cjs) ==== */
+
+/* Hero, split: the title beside a square or tall picture shown whole. */
+.wk-hero--split { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: 1fr auto auto; column-gap: clamp(24px, 4vw, 72px); }
+.wk-hero--split .wk-hero__frame { grid-column: 2; grid-row: 1 / -1; align-self: center; justify-self: end; margin: 0; max-height: calc(100svh - 170px); }
+.wk-hero--split .wk-hero__frame .wk-hero__media { position: static; width: auto; max-width: 100%; height: auto; max-height: calc(100svh - 170px); object-fit: contain; animation: wk-fade 1.4s .1s ease both; }
+.wk-hero--split .wk-hero__text { grid-column: 1; grid-row: 2; }
+/* Pictures with black bars (Nyarlathotep) melt into the page instead of showing a box. */
+.wk-hero--split { background: #050505; }
+.wk-hero--split .wk-hero__frame .wk-hero__media { mix-blend-mode: lighten; }
+.wk-hero--split .wk-facts, .wk-hero--split .wk-cue { grid-column: 1; }
+.wk-hero--split .wk-cue { display: none; }
+
+/* Hero, band: the title above a wide strip shown at its own shape. */
+.wk-hero--band { min-height: 0; align-content: start; padding-top: clamp(120px, 20vh, 220px); }
+.wk-hero--band .wk-hero__frame { order: 2; margin: clamp(28px, 5vh, 56px) calc(var(--gx) * -1) 0; }
+.wk-hero--band .wk-hero__frame .wk-hero__media { position: static; width: 100%; height: auto; animation: wk-fade 1.4s .1s ease both; }
+.wk-hero--band .wk-facts { order: 3; }
+.wk-hero--band .wk-cue { display: none; }
+.wk-title--long { font-size: clamp(44px, 9.4vw, 168px); }
+.wk-hero--split .wk-title { font-size: clamp(44px, 6.6vw, 124px); }
+.wk-title { word-break: keep-all; overflow-wrap: normal; }
+
+/* Brief: the work's points under the text. */
+.wk-points { display: grid; gap: 8px; margin-top: 6px; }
+.wk-points li { position: relative; padding-left: 20px; color: var(--ink, #fff); font-size: 14px; line-height: 1.6; }
+.wk-points li::before { position: absolute; top: .72em; left: 0; width: 8px; height: 1px; background: var(--accent); content: ''; }
+
+/* 3D viewer: the same viewer as before, given the whole width. */
+.wk-viewer .project-viewport { margin-top: 0; }
+.wk-viewer .viewport-stage { height: min(74svh, 760px); min-height: 320px; }
+
+/* Films: played by the visitor, with sound, at their own shape. */
+.wk-films { display: grid; gap: clamp(28px, 5vw, 64px); }
+.wk-films .wk-head { margin-bottom: 0; }
+.wk-film { margin: 0; }
+.wk-film video { width: 100%; height: auto; background: #000; }
+.wk-film--square { width: min(100%, 720px); }
+.wk-film figcaption { display: flex; justify-content: space-between; gap: 16px; padding-top: 12px; color: var(--dim); font: 400 10.5px/1.4 var(--mono); letter-spacing: .09em; text-transform: uppercase; }
+
+/* Stills: wide pictures take the row, square and tall ones pair up. */
+.wk-gallery__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(8px, 1vw, 16px); align-items: start; }
+.wk-gallery__grid .is-wide { grid-column: 1 / -1; }
+.wk-gallery figure { position: relative; margin: 0; overflow: hidden; background: #000; }
+.wk-gallery img { width: 100%; height: auto; transition: transform 1.4s var(--ease); }
+.wk-gallery a:hover img { transform: scale(1.025); }
+.wk-gallery figcaption { position: absolute; right: 14px; bottom: 12px; left: 14px; display: flex; justify-content: space-between; gap: 16px; color: rgba(255, 255, 255, .86); font: 400 10.5px/1.4 var(--mono); letter-spacing: .09em; text-shadow: 0 1px 8px rgba(0, 0, 0, .6); text-transform: uppercase; pointer-events: none; }
+
+@media (max-width: 860px) {
+  .wk-hero--split { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto; min-height: 0; padding-top: 96px; }
+  .wk-hero--split .wk-hero__frame { grid-column: 1; grid-row: auto; justify-self: center; max-height: none; margin-bottom: 28px; }
+  .wk-hero--split .wk-hero__frame .wk-hero__media { max-height: 62svh; }
+  .wk-hero--split .wk-hero__text, .wk-hero--split .wk-facts { grid-column: 1; grid-row: auto; }
+  .wk-hero--band { padding-top: 110px; }
+  .wk-gallery__grid { grid-template-columns: minmax(0, 1fr); }
+  .wk-viewer .viewport-stage { height: 62svh; }
+}
 
 /* ---- Narrow screens: the frame goes on top, the steps and notes underneath. ---- */
 @media (max-width: 860px) {
