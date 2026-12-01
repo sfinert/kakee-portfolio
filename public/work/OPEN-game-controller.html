@@ -1,5 +1,4 @@
 <!doctype html>
-<!-- Written by scripts/build-work-pages.cjs from public/works-data.js. Edit those, not this file. -->
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
@@ -18,11 +17,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>VHS: Game Boy — Kakee</title>
   <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="../media/works/game-controller.jpg" fetchpriority="high">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="work.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="work-page">
+  <!-- Written by scripts/work-pages/build.cjs from public/works-data.js and scripts/work-pages/pages.cjs. Edit those, not this file. -->
   <header class="site-header">
     <a class="brand" href="../OPEN-PORTFOLIO.html" aria-label="Kakee 홈">
       <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
@@ -39,10 +40,11 @@
   </header>
 
   <main>
-    <section class="wk-hero wk-hero--split" aria-labelledby="wk-title">
-      <figure class="wk-hero__frame"><img class="wk-hero__media" src="../media/works/game-controller.jpg" width="1600" height="1600" alt="따뜻한 조명 아래 게임기와 소품이 놓인 공간" fetchpriority="high" decoding="async"></figure>
+    <section class="wk-hero wk-hero--cover" aria-labelledby="wk-title">
+      <img class="wk-hero__media" src="../media/works/game-controller.jpg" alt="" fetchpriority="high" decoding="async" style="object-position:50% 64%">
+      <div class="wk-hero__shade" aria-hidden="true"></div>
       <div class="wk-hero__text">
-        <p class="wk-eyebrow"><span>Worlds &amp; Objects</span> · Environment &amp; Props</p>
+        <p class="wk-eyebrow"><span>Worlds &amp; Objects</span> · 3D / ENVIRONMENT &amp; PROPS</p>
         <h1 class="wk-title" id="wk-title"><span class="wk-line"><span>VHS:</span></span><span class="wk-line"><span>Game Boy</span></span></h1>
       </div>
       <a class="wk-cue" href="#brief"><span>Scroll</span><i aria-hidden="true"></i></a>
@@ -50,64 +52,97 @@
 
     <section class="wk-brief" id="brief" aria-label="작업 소개">
       <p class="wk-eyebrow"><span>01</span> · Brief</p>
-      <p class="wk-lead" data-reveal>휴대용 게임기와 게임 팩, 스케이트보드, 딱지로 꾸민 공간입니다.</p>
+      <p class="wk-lead" data-reveal>원본 조명 렌더와 VHS 효과를 더한 버전을 함께.</p>
       <div class="wk-brief__body" data-reveal>
-        <p>원본 조명 렌더와 VHS 효과를 더한 버전을 함께 볼 수 있습니다.</p>
-        <ul class="wk-tools" aria-label="사용 툴"><li>Maya</li><li>Environment</li><li>Prop Modeling</li></ul>
+        <p>휴대용 게임기와 게임 팩, 스케이트보드, 딱지로 꾸민 공간입니다. 원본 조명 렌더와 VHS 효과를 더한 버전을 함께 볼 수 있습니다.</p>
+        <ul class="wk-tools" aria-label="사용 툴">
+          <li>Maya</li><li>Environment</li><li>Prop modeling</li>
+        </ul>
       </div>
     </section>
 
-    <section class="wk-viewer" aria-labelledby="viewer-title">
+    <!-- Build: one camera, render after render. Scrolling wipes each over the last, then the notes come in. -->
+    <section class="build build--scene" id="build" data-frames="3" data-step="0" style="--ar:1.0000" aria-labelledby="build-title">
+      <div class="build__pin">
+        <div class="build__side">
+          <p class="wk-eyebrow"><span>02</span> · Build</p>
+          <h2 class="build__title" id="build-title">Wire to tape</h2>
+          <ol class="build__steps">
+            <li data-step="0">
+              <button type="button" data-goto="0.02"><b>01</b><span>Wireframe</span></button>
+              <p>휴대용 게임기와 게임 팩, 스케이트보드, 딱지로 꾸민 공간.</p>
+            </li>
+            <li data-step="1">
+              <button type="button" data-goto="0.44"><b>02</b><span>Render</span></button>
+              <p>원본 조명 렌더.</p>
+            </li>
+            <li data-step="2">
+              <button type="button" data-goto="0.9"><b>03</b><span>VHS</span></button>
+              <p>VHS 효과를 더한 버전.</p>
+            </li>
+          </ol>
+        </div>
+        <div class="build__stage">
+          <div class="build__frame">
+            <img class="build__layer build__layer--1" src="../media/works/game-controller-wire.jpg" width="2048" height="2048" alt="게임기와 소품이 놓인 방의 와이어프레임 렌더" decoding="async">
+            <img class="build__layer build__layer--2" src="../media/works/game-controller.jpg" width="2048" height="2048" alt="따뜻한 조명 아래 게임기와 소품이 놓인 공간" decoding="async">
+            <img class="build__layer build__layer--3" src="../media/works/game-controller-vhs.jpg" width="2048" height="2048" alt="VHS 효과를 적용한 게임기와 방의 렌더" decoding="async">
+            <span class="build__scan" aria-hidden="true"></span>
+          </div>
+          <div class="build__meter" aria-hidden="true">
+            <span data-step="0">Wire</span><span data-step="1">Render</span><span data-step="2">VHS</span>
+            <i></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The shared 3D viewer (project-viewer.js); work-viewer.js loads the model when this comes near the screen. -->
+    <section class="wk-viewer" aria-labelledby="viewer-title" data-viewer='{"src":"../assets/game-controller.glb","poster":"../media/works/game-controller.jpg","title":"VHS: GAME BOY"}'>
       <header class="wk-head">
-        <p class="wk-eyebrow"><span>02</span> · Interactive 3D</p>
-        <h2 id="viewer-title">Turn it around</h2>
-        <p class="wk-head__note">드래그해서 돌려보고, 휠이나 두 손가락으로 확대해 보세요.</p>
+        <p class="wk-eyebrow"><span>03</span> · Model</p>
+        <h2 id="viewer-title">In the round</h2>
+        <p class="wk-head__note">방 배경을 뺀 콘솔과 소품을 돌려 볼 수 있습니다.</p>
       </header>
-      <div class="project-viewport" id="projectViewport" data-viewer data-src="../assets/game-controller.glb" data-poster="../media/works/game-controller.jpg" data-title="VHS: Game Boy">
-        <p class="viewport-heading">INTERACTIVE 3D <span>Texture · Clay · Wire</span></p>
+      <div class="project-viewport" data-reveal>
         <div class="viewport-stage" id="viewportStage"><img id="viewportPoster" alt="" hidden></div>
         <div class="viewport-controls">
           <span>드래그해서 회전 · 휠이나 두 손가락으로 확대</span>
-          <div class="viewport-modes" role="group" aria-label="3D 표시 방식">
-            <button type="button" data-viewport-mode="matcap" aria-pressed="false" disabled hidden>Matcap</button>
-            <button type="button" data-viewport-mode="texture" aria-pressed="false" disabled hidden>Texture</button>
-            <button type="button" data-viewport-mode="clay" aria-pressed="true" disabled>Clay</button>
-            <button type="button" data-viewport-mode="wire" aria-pressed="false" disabled>Wire</button>
+          <div class="viewport-buttons">
+            <div class="viewport-modes" role="group" aria-label="3D 표시 방식">
+              <button type="button" data-viewport-mode="matcap" aria-pressed="false" disabled hidden>Matcap</button>
+              <button type="button" data-viewport-mode="texture" aria-pressed="false" disabled hidden>Texture</button>
+              <button type="button" data-viewport-mode="clay" aria-pressed="true" disabled>Clay</button>
+              <button type="button" data-viewport-mode="wire" aria-pressed="false" disabled>Wire</button>
+            </div>
+            <button type="button" id="viewportReset" disabled>시점 초기화</button>
+            <button type="button" id="viewportFull">전체 화면</button>
           </div>
-          <button type="button" id="viewportReset" disabled>시점 초기화</button>
         </div>
         <p id="viewportStatus" role="status"></p>
       </div>
     </section>
 
-    <section class="wk-gallery" aria-labelledby="gallery-title">
+    <section class="wk-stills wk-stills--single" aria-labelledby="stills-4">
       <header class="wk-head">
-        <p class="wk-eyebrow"><span>03</span> · Renders</p>
-        <h2 id="gallery-title">Stills</h2>
+        <p class="wk-eyebrow"><span>04</span> · Study</p>
+        <h2 id="stills-4">Texture &amp; clay</h2>
       </header>
-      <div class="wk-gallery__grid">
-        <figure class="" data-reveal>
-          <a href="../media/works/game-controller-vhs.jpg" target="_blank" rel="noopener"><img src="../media/works/game-controller-vhs.jpg" width="1600" height="1600" alt="VHS 효과를 적용한 게임기와 방의 렌더" loading="lazy" decoding="async"></a>
-          <figcaption><span>VHS Composite</span><span>↗</span></figcaption>
-        </figure>
-        <figure class="" data-reveal>
+      <div class="wk-stills__grid">
+        <figure style="--ar:1.0000" data-reveal>
           <a href="../media/works/game-controller-study.jpg" target="_blank" rel="noopener"><img src="../media/works/game-controller-study.jpg" width="1600" height="1600" alt="게임기 장면의 텍스처와 클레이 비교" loading="lazy" decoding="async"></a>
-          <figcaption><span>Texture &amp; Clay</span><span>↗</span></figcaption>
-        </figure>
-        <figure class="" data-reveal>
-          <a href="../media/works/game-controller-wire.jpg" target="_blank" rel="noopener"><img src="../media/works/game-controller-wire.jpg" width="2048" height="2048" alt="게임기와 소품이 놓인 방의 와이어프레임 렌더" loading="lazy" decoding="async"></a>
-          <figcaption><span>Wireframe</span><span>↗</span></figcaption>
+          <figcaption><span>TEXTURE &amp; CLAY</span><span>↗</span></figcaption>
         </figure>
       </div>
     </section>
 
     <section class="wk-spec" aria-labelledby="spec-title">
       <header class="wk-head">
-        <p class="wk-eyebrow"><span>04</span> · Spec</p>
+        <p class="wk-eyebrow"><span>05</span> · Spec</p>
         <h2 id="spec-title">Sheet</h2>
       </header>
       <dl class="wk-sheet" data-reveal>
-        <div><dt>Tools</dt><dd>Maya · Environment · Prop Modeling</dd></div>
+        <div><dt>Tools</dt><dd>Maya · Environment · Prop modeling</dd></div>
       </dl>
     </section>
 
@@ -128,6 +163,6 @@
   </footer>
 
   <script src="work.js" defer></script>
-  <script defer src="viewer-local.js"></script>
+  <script defer src="work-viewer-local.js"></script>
 </body>
 </html>

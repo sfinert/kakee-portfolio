@@ -1,5 +1,4 @@
 <!doctype html>
-<!-- Written by scripts/build-work-pages.cjs from public/works-data.js. Edit those, not this file. -->
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
@@ -18,11 +17,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Shinjuku, After Hours — Kakee</title>
   <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="../media/works/shinjuku-final.jpg" fetchpriority="high">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="work.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="work-page">
+  <!-- Written by scripts/work-pages/build.cjs from public/works-data.js and scripts/work-pages/pages.cjs. Edit those, not this file. -->
   <header class="site-header">
     <a class="brand" href="../index.html" aria-label="Kakee 홈">
       <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
@@ -40,45 +41,66 @@
 
   <main>
     <section class="wk-hero wk-hero--cover" aria-labelledby="wk-title">
-      <img class="wk-hero__media" src="../media/works/shinjuku-final.jpg" width="2160" height="1434" alt="젖은 바닥과 녹색 빛이 남은 신주쿠 역 플랫폼의 최종 렌더" fetchpriority="high" decoding="async">
+      <img class="wk-hero__media" src="../media/works/shinjuku-final.jpg" alt="" fetchpriority="high" decoding="async">
       <div class="wk-hero__shade" aria-hidden="true"></div>
       <div class="wk-hero__text">
-        <p class="wk-eyebrow"><span>Worlds &amp; Objects</span> · Environment Study</p>
+        <p class="wk-eyebrow"><span>Worlds &amp; Objects</span> · ENVIRONMENT / ENVIRONMENT STUDY</p>
         <h1 class="wk-title" id="wk-title"><span class="wk-line"><span>Shinjuku,</span></span><span class="wk-line"><span>After Hours</span></span></h1>
       </div>
       <dl class="wk-facts">
-        <div><dt>Role</dt><dd>Environment Artist</dd></div>
-        <div><dt>Duration</dt><dd>33h · 1 week</dd></div>
-        <div><dt>Poly count</dt><dd>~245k tris (scene)</dd></div>
-        <div><dt>Textures</dt><dd>2K / 4K PBR</dd></div>
+        <div><dt>ROLE</dt><dd>Environment Artist</dd></div>
+        <div><dt>DURATION</dt><dd>33h · 1 week</dd></div>
+        <div><dt>POLY COUNT</dt><dd>~245k tris (scene)</dd></div>
+        <div><dt>TEXTURES</dt><dd>2K / 4K PBR</dd></div>
       </dl>
       <a class="wk-cue" href="#brief"><span>Scroll</span><i aria-hidden="true"></i></a>
     </section>
 
     <section class="wk-brief" id="brief" aria-label="작업 소개">
       <p class="wk-eyebrow"><span>01</span> · Brief</p>
-      <p class="wk-lead" data-reveal>일본 지하철역 사진을 레퍼런스로 삼아, 사진과 최대한 비슷한 실사풍 텍스처를 목표로 작업했습니다.</p>
+      <p class="wk-lead" data-reveal>사진과 최대한 비슷한 실사풍 텍스처를 목표로.</p>
       <div class="wk-brief__body" data-reveal>
+        <p>일본 지하철역 사진을 레퍼런스로 삼아, 사진과 최대한 비슷한 실사풍 텍스처를 목표로 작업했습니다.</p>
         <p>반복되는 요소가 많은 지하철 씬의 특성상 필요한 부분에만 변주를 주고, 모듈 작업으로 씬 크기를 최적화하는 데 집중했습니다.</p>
-        <ul class="wk-points" aria-label="작업 포인트"><li>모듈 배치로 씬 크기 최소화</li><li>라이팅과 텍스처의 색감 조절로 특유의 분위기 구현</li></ul>
-        <ul class="wk-tools" aria-label="사용 툴"><li>Maya</li><li>Substance Painter</li><li>Photoshop</li><li>V-Ray</li></ul>
+        <ul class="wk-tools" aria-label="사용 툴">
+          <li>Maya</li><li>Substance Painter</li><li>Photoshop</li><li>V-Ray</li>
+        </ul>
       </div>
     </section>
 
-    <section class="wk-gallery" aria-labelledby="gallery-title">
-      <header class="wk-head">
-        <p class="wk-eyebrow"><span>02</span> · Renders</p>
-        <h2 id="gallery-title">Stills</h2>
-      </header>
-      <div class="wk-gallery__grid">
-        <figure class="is-wide" data-reveal>
-          <a href="../media/works/shinjuku-render.jpg" target="_blank" rel="noopener"><img src="../media/works/shinjuku-render.jpg" width="2160" height="1434" alt="리터치 전 신주쿠 역 플랫폼 렌더" loading="lazy" decoding="async"></a>
-          <figcaption><span>Render · Before Retouch</span><span>↗</span></figcaption>
-        </figure>
-        <figure class="is-wide" data-reveal>
-          <a href="../media/works/shinjuku-wire.jpg" target="_blank" rel="noopener"><img src="../media/works/shinjuku-wire.jpg" width="2160" height="1434" alt="신주쿠 역 플랫폼 장면의 와이어프레임 렌더" loading="lazy" decoding="async"></a>
-          <figcaption><span>Wireframe</span><span>↗</span></figcaption>
-        </figure>
+    <!-- Build: one camera, render after render. Scrolling wipes each over the last, then the notes come in. -->
+    <section class="build build--scene" id="build" data-frames="3" data-step="0" style="--ar:1.5063" aria-labelledby="build-title">
+      <div class="build__pin">
+        <div class="build__side">
+          <p class="wk-eyebrow"><span>02</span> · Build</p>
+          <h2 class="build__title" id="build-title">Wire to final</h2>
+          <ol class="build__steps">
+            <li data-step="0">
+              <button type="button" data-goto="0.02"><b>01</b><span>Wireframe</span></button>
+              <p>씬 전체 약 245k tris. 반복되는 요소는 모듈로 배치해 씬 크기를 줄였습니다.</p>
+            </li>
+            <li data-step="1">
+              <button type="button" data-goto="0.44"><b>02</b><span>Render</span></button>
+              <p>리터치 전 렌더. 사진 레퍼런스에 가까운 실사풍 텍스처를 목표로 했습니다.</p>
+            </li>
+            <li data-step="2">
+              <button type="button" data-goto="0.9"><b>03</b><span>Final</span></button>
+              <p>리터치한 최종본. 라이팅과 텍스처의 색감을 조절해 분위기를 잡았습니다.</p>
+            </li>
+          </ol>
+        </div>
+        <div class="build__stage">
+          <div class="build__frame">
+            <img class="build__layer build__layer--1" src="../media/works/shinjuku-wire.jpg" width="2160" height="1434" alt="신주쿠 역 플랫폼 장면의 와이어프레임 렌더" decoding="async">
+            <img class="build__layer build__layer--2" src="../media/works/shinjuku-render.jpg" width="2160" height="1434" alt="리터치 전 신주쿠 역 플랫폼 렌더" decoding="async">
+            <img class="build__layer build__layer--3" src="../media/works/shinjuku-final.jpg" width="2160" height="1434" alt="젖은 바닥과 녹색 빛이 남은 신주쿠 역 플랫폼의 최종 렌더" decoding="async">
+            <span class="build__scan" aria-hidden="true"></span>
+          </div>
+          <div class="build__meter" aria-hidden="true">
+            <span data-step="0">Wire</span><span data-step="1">Render</span><span data-step="2">Final</span>
+            <i></i>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -88,10 +110,10 @@
         <h2 id="spec-title">Sheet</h2>
       </header>
       <dl class="wk-sheet" data-reveal>
-        <div><dt>Role</dt><dd>Environment Artist</dd></div>
-        <div><dt>Duration</dt><dd>33h · 1 week</dd></div>
-        <div><dt>Poly count</dt><dd>~245k tris (scene)</dd></div>
-        <div><dt>Textures</dt><dd>2K / 4K PBR</dd></div>
+        <div><dt>ROLE</dt><dd>Environment Artist</dd></div>
+        <div><dt>DURATION</dt><dd>33h · 1 week</dd></div>
+        <div><dt>POLY COUNT</dt><dd>~245k tris (scene)</dd></div>
+        <div><dt>TEXTURES</dt><dd>2K / 4K PBR</dd></div>
         <div><dt>Tools</dt><dd>Maya · Substance Painter · Photoshop · V-Ray</dd></div>
         <div><dt>Source</dt><dd><a class="wk-link" href="https://www.instagram.com/kakeekukeko/p/DFmNmKnTHeH/" target="_blank" rel="noopener"><span>Instagram</span><span aria-hidden="true">↗</span></a></dd></div>
       </dl>
@@ -102,7 +124,7 @@
       <a class="wk-next__go" href="foodtruck.html">
         <span class="wk-eyebrow">Next</span>
         <strong>Neo Tokyo: Food Truck</strong>
-        <img src="../media/works/food-truck-ue5-poster.jpg?v=20261201" alt="" loading="lazy" decoding="async">
+        <img src="../media/works/food-truck-final.jpg" alt="" loading="lazy" decoding="async">
       </a>
     </nav>
   </main>

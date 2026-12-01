@@ -1,5 +1,4 @@
 <!doctype html>
-<!-- Written by scripts/build-work-pages.cjs from public/works-data.js. Edit those, not this file. -->
 <html lang="ko">
 <head>
   <meta charset="UTF-8">
@@ -18,11 +17,13 @@
   <meta name="twitter:card" content="summary_large_image">
   <title>Ritual of Data — Kakee</title>
   <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="../media/stage/ritual.jpg" fetchpriority="high">
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="work.css">
   <script>document.documentElement.classList.add('js');</script>
 </head>
 <body class="work-page">
+  <!-- Written by scripts/work-pages/build.cjs from public/works-data.js and scripts/work-pages/pages.cjs. Edit those, not this file. -->
   <header class="site-header">
     <a class="brand" href="../index.html" aria-label="Kakee 홈">
       <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
@@ -39,41 +40,45 @@
   </header>
 
   <main>
-    <section class="wk-hero wk-hero--band" aria-labelledby="wk-title">
-      <figure class="wk-hero__frame"><video class="wk-hero__media" src="../media/stage/ritual.mp4" poster="../media/stage/ritual.jpg" width="1600" height="400" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video></figure>
+    <section class="wk-hero wk-hero--band" style="--ar:4.0000" aria-labelledby="wk-title">
+      <video class="wk-hero__media" src="../media/stage/ritual.mp4" poster="../media/stage/ritual.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true"></video>
+      <div class="wk-hero__shade" aria-hidden="true"></div>
       <div class="wk-hero__text">
-        <p class="wk-eyebrow"><span>Audiovisual</span> · Unreal Engine · 2025</p>
-        <h1 class="wk-title" id="wk-title"><span class="wk-line"><span>Ritual</span></span><span class="wk-line"><span>of Data</span></span></h1>
+        <p class="wk-eyebrow"><span>Moving Image</span> · AUDIOVISUAL / UNREAL ENGINE · 2025</p>
+        <h1 class="wk-title wk-title--long" id="wk-title"><span class="wk-line"><span>Ritual of Data</span></span></h1>
       </div>
       <dl class="wk-facts">
-        <div><dt>Year</dt><dd>2025</dd></div>
-        <div><dt>Format</dt><dd>Single-channel video</dd></div>
-        <div><dt>Details</dt><dd>Color · Stereo sound · Game engine</dd></div>
-        <div><dt>Runtime</dt><dd>01:50</dd></div>
+        <div><dt>YEAR</dt><dd>2025</dd></div>
+        <div><dt>FORMAT</dt><dd>Single-channel video</dd></div>
+        <div><dt>DETAILS</dt><dd>Color · Stereo sound · Game engine</dd></div>
+        <div><dt>RUNTIME</dt><dd>01:50</dd></div>
       </dl>
       <a class="wk-cue" href="#brief"><span>Scroll</span><i aria-hidden="true"></i></a>
     </section>
 
     <section class="wk-brief" id="brief" aria-label="작업 소개">
       <p class="wk-eyebrow"><span>01</span> · Brief</p>
-      <p class="wk-lead" data-reveal>종묘의 구조를 바탕으로, 한국 전통의 오방색(백·흑·적·청·황)을 빛의 순환으로 풀어낸 영상입니다.</p>
+      <p class="wk-lead" data-reveal>데이터가 하나의 의식처럼 반복되고 갱신되는 순간.</p>
       <div class="wk-brief__body" data-reveal>
-        <p>언리얼 엔진에서 생성한 수많은 파티클이 동양적인 전자음악에 반응하며 제례의 호흡처럼 이어지고, 오방색이 생겨나고 사라지며 서로 부딪히는 장면으로 음양오행의 순환을 표현했습니다. 전통적인 공간성과 디지털 표현이 만나, 데이터가 하나의 의식처럼 반복되고 갱신되는 순간을 그리려는 시도에서 출발했습니다.</p>
-        <ul class="wk-points" aria-label="작업 포인트"><li>ACC 전문인 역량 강화 과정 – 언리얼 엔진 VFX 워크숍 「실시간으로 그리는 물·불·빛·파괴의 시각예술」(2025.7.17–27, 8일)에서 제작</li></ul>
-        <ul class="wk-tools" aria-label="사용 툴"><li>Unreal Engine</li><li>Particles</li><li>Audiovisual</li></ul>
+        <p>종묘의 구조를 바탕으로, 한국 전통의 오방색(백·흑·적·청·황)을 빛의 순환으로 풀어낸 영상입니다. 언리얼 엔진에서 생성한 수많은 파티클이 동양적인 전자음악에 반응하며 제례의 호흡처럼 이어지고, 오방색이 생겨나고 사라지며 서로 부딪히는 장면으로 음양오행의 순환을 표현했습니다.</p>
+        <p>전통적인 공간성과 디지털 표현이 만나, 데이터가 하나의 의식처럼 반복되고 갱신되는 순간을 그리려는 시도에서 출발했습니다.</p>
+        <ul class="wk-tools" aria-label="사용 툴">
+          <li>Unreal Engine</li><li>Particles</li><li>Audiovisual</li>
+        </ul>
       </div>
     </section>
 
-    <section class="wk-films" aria-labelledby="film-title">
+    <section class="wk-film" aria-labelledby="film-2">
       <header class="wk-head">
         <p class="wk-eyebrow"><span>02</span> · Film</p>
-        <h2 id="film-title">Film</h2>
-        <p class="wk-head__note">소리를 켜고 보세요.</p>
+        <h2 id="film-2">Full length</h2>
       </header>
-      <figure class="wk-film" data-reveal>
-        <video src="../media/works/ritual.mp4" poster="../media/works/ritual-poster.jpg" width="960" height="240" controls playsinline preload="none" aria-label="Ritual Of Data 영상"></video>
-        <figcaption><span>Ritual Of Data</span><span>01:50</span></figcaption>
-      </figure>
+      <div class="wk-film__list">
+        <figure class="wk-film__frame" style="--ar:4.0000" data-reveal>
+          <video data-film src="../media/works/ritual.mp4" poster="../media/works/ritual-poster.jpg" controls playsinline preload="none" aria-label="Ritual of Data 영상"></video>
+          <figcaption><span>RITUAL OF DATA</span><span>01:50</span></figcaption>
+        </figure>
+      </div>
     </section>
 
     <section class="wk-spec" aria-labelledby="spec-title">
@@ -82,11 +87,12 @@
         <h2 id="spec-title">Sheet</h2>
       </header>
       <dl class="wk-sheet" data-reveal>
-        <div><dt>Year</dt><dd>2025</dd></div>
-        <div><dt>Format</dt><dd>Single-channel video</dd></div>
-        <div><dt>Details</dt><dd>Color · Stereo sound · Game engine</dd></div>
-        <div><dt>Runtime</dt><dd>01:50</dd></div>
+        <div><dt>YEAR</dt><dd>2025</dd></div>
+        <div><dt>FORMAT</dt><dd>Single-channel video</dd></div>
+        <div><dt>DETAILS</dt><dd>Color · Stereo sound · Game engine</dd></div>
+        <div><dt>RUNTIME</dt><dd>01:50</dd></div>
         <div><dt>Tools</dt><dd>Unreal Engine · Particles · Audiovisual</dd></div>
+        <div><dt>Notes</dt><dd><ul><li>ACC 전문인 역량 강화 과정 – 언리얼 엔진 VFX 워크숍 「실시간으로 그리는 물·불·빛·파괴의 시각예술」(2025.7.17–27, 8일)에서 제작</li></ul></dd></div>
       </dl>
     </section>
 
