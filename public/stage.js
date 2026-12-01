@@ -303,6 +303,7 @@ function startStage(stage) {
     const incoming = heroes[next];
     locked = true;
     settle();
+    if (next === 'revenant') wakeCorridor();
     hero = next;
     // The outgoing variant rides along as a temporary extra index so the usual world move applies.
     cuts.push(old);
@@ -334,7 +335,10 @@ function startStage(stage) {
   switchButtons.forEach(button => {
     button.addEventListener('click', () => switchHero(button.dataset.hero));
     // The other variant's media loads when the switch is approached.
-    for (const event of ['pointerenter', 'focus']) button.addEventListener(event, () => reels.forEach(reel => reel.preload()), { once: true });
+    for (const event of ['pointerenter', 'focus']) button.addEventListener(event, () => {
+      reels.forEach(reel => reel.preload());
+      if (button.dataset.hero === 'revenant') wakeCorridor();
+    }, { once: true });
   });
 
   // ---- The world behind the text: corridor camera, the iris onto a work, the wipe between reels. ----
@@ -575,6 +579,9 @@ function startStage(stage) {
 
   const first = Math.max(0, indexOfHash());
   markHero();
+  // The Revenant video and corridor load only when this page can reach them.
+  const wakeCorridor = () => stage.heroApi?.wake?.();
+  if (hero === 'revenant' || ids.some((_, index) => !isMedia(index))) wakeCorridor();
   if (first || reduce.matches || hero !== 'revenant') {
     cuts.forEach((cut, index) => {
       cut.classList.toggle('is-active', index === first);
