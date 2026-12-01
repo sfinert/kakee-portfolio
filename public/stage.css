@@ -71,6 +71,34 @@ html:has(.stage-page), .stage-page { height: 100%; overflow: hidden; overscroll-
 .backdrop.is-cut { transition: none; }
 /* The station space sits pixel-aligned on its still, so it only fades. */
 .backdrop--space { transform: none; transition: opacity .45s ease; }
+/* A cut with a single work: no card strip; inside the space the copy steps back to a caption. */
+.cut--solo .reel__cards { display: none; }
+.cut--solo .reel__all { display: none; }
+/* The first screen's two variants. */
+.hero-switch {
+  position: absolute;
+  top: calc(var(--u) * 134);
+  right: var(--gx);
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--soft);
+  font: max(10px, calc(var(--u) * 10.5))/1 var(--mono);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-shadow: 0 0 12px #05080d;
+  transition: opacity .5s ease;
+}
+.hero-switch button { padding: 4px 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit; cursor: pointer; opacity: .55; transition: opacity .3s ease; }
+.hero-switch button:hover, .hero-switch button:focus-visible { opacity: .9; }
+.hero-switch button[aria-pressed="true"] { opacity: 1; color: #fff; text-decoration: underline; text-underline-offset: 5px; }
+.stage:not([data-cut="film"]):not([data-cut="shinjuku"]) .hero-switch, .stage.space-inside .hero-switch, .stage.pre .hero-switch { opacity: 0; pointer-events: none; }
+
+.cut--solo .reel__info > *, .cut--solo .reel__label, .cut--solo .reel__all { transition: opacity .6s ease; }
+.stage.space-inside .cut--solo .reel__info > :not(.reel__eyebrow):not(.reel__title),
+.stage.space-inside .cut--solo .reel__all { opacity: 0; pointer-events: none; }
+.stage.space-inside .cut--solo .reel__title { opacity: .55; }
 .space-cue {
   position: absolute;
   right: var(--gx);
@@ -102,6 +130,8 @@ html:has(.stage-page), .stage-page { height: 100%; overflow: hidden; overscroll-
   opacity: 0;
   pointer-events: none;
 }
+/* Leaving or entering the dark Shinjuku still: a dim, cool glow instead of white. */
+.light.light--dim { background: radial-gradient(circle at 50% 48%, #4c5d63 0, #2c393fd9 26%, #1a222800 72%); }
 .shade { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity .8s ease; }
 .shade--film { background: linear-gradient(180deg, #05080dcc 0%, #05080d59 26%, #05080d00 46%, #05080d00 66%, #05080dbf 100%); }
 .shade--about {
@@ -513,3 +543,49 @@ html:has(.stage-page), .stage-page { height: 100%; overflow: hidden; overscroll-
   .backdrop, .shade, .rail > button i, .card__img img { transition: none; }
   .film__dot, .film__cue i::after { animation: none; }
 }
+
+/* Shinjuku as the first screen: the Revenant hero's type in place of the reel copy. */
+.cut--hero .reel__label, .cut--hero .reel__info { display: none; }
+.stage[data-cut="shinjuku"] .shade--film { opacity: 1; }
+.stage[data-cut="shinjuku"].is-media .shade--media { opacity: 0; }
+.stage[data-cut="shinjuku"] .space-cue { bottom: calc(var(--u) * 96); }
+.cut--hero .film__col, .cut--hero .film__body, .cut--hero .film__now, .cut--hero .film__index { transition: opacity .6s ease; }
+.stage.space-inside .cut--hero .film__body, .stage.space-inside .cut--hero .film__now, .stage.space-inside .cut--hero .film__index { opacity: 0; pointer-events: none; }
+.stage.space-inside .cut--hero .film__title { opacity: .4; }
+/* The variant switch: a touch larger, the active one marked with a dot. */
+.hero-switch { font-size: max(11px, calc(var(--u) * 12)); gap: 12px; }
+.hero-switch button { position: relative; opacity: .5; text-decoration: none; }
+.hero-switch button:hover { opacity: .95; }
+.hero-switch button[aria-pressed="true"] { text-decoration: none; padding-left: 14px; }
+.hero-switch button[aria-pressed="true"]::before { position: absolute; left: 0; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: #dccefc; content: ''; }
+.hero-switch button::after { position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s ease; content: ''; }
+.hero-switch button:hover::after, .hero-switch button:focus-visible::after { transform: scaleX(1); }
+
+/* Clear of the hero body copy at the top right: sit above the scroll cue. */
+.hero-switch { top: auto; bottom: calc(var(--u) * 150); }
+@media (max-width: 760px) { .cut--hero .film__now { display: none; } }
+
+/* Shinjuku variant: the Kakee cut is set in the station, so it keeps the about scrim and drops the media one. */
+.stage[data-hero="shinjuku"][data-cut="about"].is-media .shade--media,
+.stage[data-hero="shinjuku"][data-cut="contact"].is-media .shade--media { opacity: 0; }
+/* Over the photograph a difference blend turns the name pink and violet; it stays a plain warm white there. */
+.stage[data-hero="shinjuku"] .word { color: #e9e4da; mix-blend-mode: normal; }
+/* The station is brighter and busier than the corridor behind the copy: a wider soft darkening under the text block. */
+.stage[data-hero="shinjuku"] .shade--about {
+  background:
+    radial-gradient(58% 62% at 16% 36%, #05080de6 0%, #05080db3 48%, #05080d00 100%),
+    radial-gradient(74% 92% at 0% 16%, #05080dee 0%, #05080dc7 44%, #05080d00 100%),
+    radial-gradient(40% 62% at 100% 8%, #05080df2 0%, #05080db8 50%, #05080d00 100%),
+    linear-gradient(180deg, #05080d99 0%, #05080d00 26%);
+}
+@media (max-width: 820px), (max-aspect-ratio: 1/1) {
+  .stage[data-hero="shinjuku"] .shade--about { background: linear-gradient(180deg, #05080de6 0%, #05080dd1 58%, #05080d66 100%); }
+}
+/* A switch waiting for the incoming scene to load; past the wait the hero shows the video without the corridor. */
+.hero-switch button[aria-busy="true"] { animation: switch-wait .9s ease-in-out infinite alternate; }
+@keyframes switch-wait { from { opacity: .9; } to { opacity: .3; } }
+.stage.corridor-pending .hero__field, .stage.corridor-pending .hero__cloud { visibility: hidden; }
+/* The station still waits hidden until it is decoded (stage.js), then fades in. */
+.backdrop.is-loading, .backdrop.is-loading.is-on { opacity: 0; transition: none; }
+/* Before stage.js runs, the Shinjuku variant keeps the Revenant hero (poster, corridor) unpainted. */
+html[data-hero="shinjuku"] .stage.pre .hero__stage { visibility: hidden; }

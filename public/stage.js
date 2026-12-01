@@ -1,4 +1,4 @@
-// The home page is one fixed stage with five cuts. A wheel tick, swipe or key moves exactly one
+// The home page is one fixed stage with five cuts (the first in two variants). A wheel tick, swipe or key moves exactly one
 // cut, and each move is a fixed piece of choreography rather than something tied to scroll position.
 const stage = document.querySelector('#stage');
 if (stage) startStage(stage);
@@ -15,10 +15,29 @@ function startStage(stage) {
   const IRIS = ['circle(0% at 50% 48%)', 'circle(76% at 50% 48%)'];
 
   const cuts = [...stage.querySelectorAll('.cut')];
+  // The first screen has two variants, chosen at random per page load (or by ?hero= / #shinjuku);
+  // the other one is parked outside the cut order until the switch brings it in.
+  const heroes = { revenant: stage.querySelector('[data-cut="film"]'), shinjuku: stage.querySelector('[data-cut="shinjuku"]') };
+  // Normally already picked by the inline script in the head; the same rules apply if it did not run.
+  const asked = new URLSearchParams(location.search).get('hero');
+  const early = document.documentElement.dataset.hero;
+  let hero = early in heroes ? early : asked in heroes ? asked : location.hash === '#shinjuku' ? 'shinjuku' : Math.random() < .5 ? 'revenant' : 'shinjuku';
+  const parkedHero = () => heroes[hero === 'revenant' ? 'shinjuku' : 'revenant'];
+  if (heroes.shinjuku) {
+    cuts.splice(cuts.indexOf(parkedHero()), 1);
+    cuts.splice(cuts.indexOf(heroes[hero]), 1);
+    cuts.unshift(heroes[hero]);
+    parkedHero().hidden = true;
+  }
   const ids = cuts.map(cut => cut.dataset.cut);
   // Cuts set in the corridor, and how far the camera has dollied in for each.
   const POSE = { film: 0, about: 1, contact: .72 };
-  const isMedia = index => !(ids[index] in POSE);
+  // In the Shinjuku variant these cuts are set inside the station rather than the corridor: its still
+  // stays on and the station space (station-space.js) carries the camera between them.
+  const STATION = ['about', 'contact'];
+  const inStation = index => hero === 'shinjuku' && (ids[index] === 'shinjuku' || STATION.includes(ids[index]));
+  const reelKey = index => inStation(index) ? 'shinjuku' : ids[index];
+  const isMedia = index => inStation(index) || !(ids[index] in POSE);
   const driver = stage.stageDriver = { progress: 0, push: 0, active: true };
   // A module can take a wheel/key step for itself (the station space enters on the first step down).
   const stepHooks = stage.stepHooks = [];
@@ -146,8 +165,7 @@ function startStage(stage) {
 
   // ---- Reels: three works per cut. The active one fills the stage behind the text. ----
   const reels = new Map();
-  cuts.forEach(cut => {
-    if (!cut.classList.contains('cut--reel')) return;
+  stage.querySelectorAll('.cut--reel').forEach(cut => {
     const cards = [...cut.querySelectorAll('.card')];
     const field = name => cut.querySelector(`[data-f="${name}"]`);
     const fields = { eyebrow: field('eyebrow'), title: field('title'), desc: field('desc'), meta: field('meta') };
@@ -163,7 +181,15 @@ function startStage(stage) {
 
     function load(layer) {
       if (!layer.dataset.src) return;
-      layer.src = layer.dataset.src;
+      // The station still is a whole hero on its own: it stays hidden until decoded rather than painting
+      // line by line on a slow connection, then fades in over the dark stage.
+      if (layer.dataset.work === 'station') {
+        layer.classList.add('is-loading');
+        layer.src = layer.dataset.src;
+        (layer.decode ? layer.decode() : Promise.resolve()).catch(() => {}).then(() => layer.classList.remove('is-loading'));
+      } else {
+        layer.src = layer.dataset.src;
+      }
       layer.removeAttribute('data-src');
     }
     function play(layer) {
@@ -267,7 +293,108 @@ function startStage(stage) {
     });
   });
 
-  stage.holdReel = on => reels.get(ids[current])?.hold(on);
+  const reelOf = index => reels.get(reelKey(index));
+  stage.holdReel = on => reelOf(current)?.hold(on);
+
+  // ---- First screen switch ----
+  const switchButtons = [...stage.querySelectorAll('.hero-switch [data-hero]')];
+  // The name stands in the corridor under the figure's points; in the station it sits over the picture.
+  const [wordHome, wordNext] = [word.parentElement, word.nextElementSibling];
+  function markHero() {
+    stage.dataset.hero = hero;
+    document.documentElement.dataset.hero = hero;
+    if (hero === 'shinjuku') stage.querySelector('.shade--contact').after(word);
+    else wordHome.insertBefore(word, wordNext);
+    switchButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.hero === hero)));
+    railButtons[0].dataset.go = ids[0];
+  }
+  // The incoming variant is never shown half loaded: the switch waits (the outgoing picture stays as the
+  // cover) until its scene can draw, up to SWITCH_WAIT. Past that the Revenant hero shows its video
+  // without the corridor, and the corridor cuts stay shut until it is ready.
+  const SWITCH_WAIT = 6000;
+  let corridorPending = false;
+  function prepare(next) {
+    if (next === 'revenant') {
+      wakeCorridor();
+      return stage.heroApi?.whenReady?.() ?? Promise.resolve();
+    }
+    reels.get('shinjuku').preload();
+    const still = backdrops.querySelector('[data-work="station"]');
+    return still.decode ? still.decode().catch(() => {}) : Promise.resolve();
+  }
+  function switchHero(next) {
+    if (next === hero || !(next in heroes) || locked || current !== 0 || stage.classList.contains('space-inside')) return;
+    locked = true;
+    const button = switchButtons.find(item => item.dataset.hero === next);
+    button?.setAttribute('aria-busy', 'true');
+    let ready = false;
+    const preparing = prepare(next).then(() => { ready = true; });
+    Promise.race([preparing, new Promise(resolve => setTimeout(resolve, SWITCH_WAIT))]).then(() => {
+      if (!ready && next === 'shinjuku') {
+        // The station still is the whole Shinjuku hero, so there is nothing to show in its place: the page
+        // stays usable on Revenant and the switch completes once the still is in, if the visitor is still here.
+        unlock();
+        preparing.then(() => {
+          button?.removeAttribute('aria-busy');
+          if (hero !== next && !locked && current === 0) {
+            locked = true;
+            swapHero(next);
+          }
+        });
+        return;
+      }
+      button?.removeAttribute('aria-busy');
+      if (next === 'revenant' && !ready) {
+        corridorPending = true;
+        stage.classList.add('corridor-pending');
+        preparing.then(() => {
+          corridorPending = false;
+          stage.classList.remove('corridor-pending');
+        });
+      }
+      swapHero(next);
+    });
+  }
+  function swapHero(next) {
+    const old = cuts[0];
+    const incoming = heroes[next];
+    settle();
+    hero = next;
+    // The outgoing variant rides along as a temporary extra index so the usual world move applies.
+    cuts.push(old);
+    ids.push(ids[0]);
+    cuts[0] = incoming;
+    ids[0] = incoming.dataset.cut;
+    incoming.hidden = false;
+    old.classList.replace('is-active', 'is-leaving');
+    old.inert = true;
+    incoming.classList.add('is-active');
+    incoming.inert = false;
+    chrome(0);
+    markHero();
+    if (reduce.matches) {
+      snapWorld(0);
+    } else {
+      exitCut(old, 1);
+      moveWorld(cuts.length - 1, 0, 1);
+      enterCut(incoming, 1, isMedia(0) ? 620 : 520);
+    }
+    later(() => {
+      cuts.pop();
+      ids.pop();
+      old.classList.remove('is-leaving');
+      old.hidden = true;
+      unlock();
+    }, reduce.matches ? 0 : LOCK);
+  }
+  switchButtons.forEach(button => {
+    button.addEventListener('click', () => switchHero(button.dataset.hero));
+    // The other variant's media loads when the switch is approached.
+    for (const event of ['pointerenter', 'focus']) button.addEventListener(event, () => {
+      reels.forEach(reel => reel.preload());
+      if (button.dataset.hero === 'revenant') wakeCorridor();
+    }, { once: true });
+  });
 
   // ---- The world behind the text: corridor camera, the iris onto a work, the wipe between reels. ----
   function corridor(on) {
@@ -278,39 +405,51 @@ function startStage(stage) {
     const fromMedia = isMedia(from);
     const toMedia = isMedia(to);
     stage.classList.toggle('is-media', toMedia);
-    if (!fromMedia && !toMedia) {
+    if (inStation(from) && inStation(to)) {
+      // Within the station: the backdrop stays, the station space moves its camera.
+    } else if (!fromMedia && !toMedia) {
       tween('progress', POSE[ids[to]], { delay: direction > 0 ? 150 : 60, duration: 1500 });
       tween('push', 0, { duration: 600 });
     } else if (!fromMedia && toMedia) {
       // Push on towards the light at the end of the corridor; the work opens out of it.
       tween('progress', 1, { duration: 700 });
       tween('push', 2.6, { delay: 80, duration: 1150, ease: x => x * x * x });
-      run(light, [{ opacity: 0 }, { opacity: .92, offset: .5 }, { opacity: 0 }], { delay: 260, duration: 1250, easing: 'linear' });
+      // The dark station opens out of a dim, tinted glow rather than the corridor's white light.
+      const dim = inStation(to);
+      light.classList.toggle('light--dim', dim);
+      run(light, [{ opacity: 0 }, { opacity: dim ? .5 : .92, offset: .5 }, { opacity: 0 }], { delay: 260, duration: dim ? 1500 : 1250, easing: 'linear' });
       run(backdrops, [{ clipPath: IRIS[0] }, { clipPath: IRIS[1] }], { delay: 560, duration: 900, easing: QOUT });
-      later(() => reels.get(ids[to]).start({ cut: true }), 520);
+      later(() => reelOf(to).start({ cut: true }), 520);
       later(() => corridor(false), 1500);
     } else if (fromMedia && !toMedia) {
       corridor(true);
       driver.progress = POSE[ids[to]];
       driver.push = 2.2;
       tween('push', 0, { delay: 250, duration: 1350 });
-      run(light, [{ opacity: 0 }, { opacity: .8, offset: .55 }, { opacity: 0 }], { delay: 60, duration: 1100, easing: 'linear' });
+      const dim = inStation(from);
+      light.classList.toggle('light--dim', dim);
+      run(light, [{ opacity: 0 }, { opacity: dim ? .45 : .8, offset: .55 }, { opacity: 0 }], { delay: 60, duration: dim ? 1500 : 1100, easing: 'linear' });
       run(backdrops, [{ clipPath: IRIS[1] }, { clipPath: IRIS[0] }], { delay: 120, duration: 760, easing: INOUT });
-      later(() => reels.get(ids[from]).stop(), 900);
+      later(() => reelOf(from).stop(), 900);
     } else {
       // Reel to reel: the next work is pulled up over the last like the next frame of a strip.
-      const incoming = reels.get(ids[to]);
-      const outgoing = reels.get(ids[from]);
+      const incoming = reelOf(to);
+      const outgoing = reelOf(from);
       const old = outgoing.layer();
       outgoing.stop();
       setLayer(old, true, true);
       incoming.start({ cut: true });
       const layer = incoming.layer();
-      layer.style.zIndex = 2;
-      run(layer, [{ clipPath: direction > 0 ? 'inset(100% 0 0 0)' : 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }], { delay: 140, duration: 1100, easing: INOUT });
+      // Coming back into the station, its space canvas rides in with the still it sits on.
+      const space = inStation(to) ? backdrops.querySelector('.backdrop--space') : null;
+      const wiped = space ? [layer, space] : [layer];
+      wiped.forEach((element, order) => {
+        element.style.zIndex = 2 + order;
+        run(element, [{ clipPath: direction > 0 ? 'inset(100% 0 0 0)' : 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }], { delay: 140, duration: 1100, easing: INOUT });
+      });
       later(() => {
         setLayer(old, false, true);
-        layer.style.zIndex = '';
+        wiped.forEach(element => { element.style.zIndex = ''; });
       }, 1300);
     }
     if (ids[to] === 'about') moveWord(true, fromMedia ? 700 : 620);
@@ -334,6 +473,7 @@ function startStage(stage) {
 
   function go(to) {
     if (locked || to === current || to < 0 || to >= cuts.length) return;
+    if (corridorPending && !isMedia(to)) return;
     const from = current;
     const direction = to > from ? 1 : -1;
     const leaving = cuts[from];
@@ -355,7 +495,9 @@ function startStage(stage) {
     }
     exitCut(leaving, direction);
     moveWorld(from, to, direction);
-    enterCut(arriving, direction, isMedia(to) && !isMedia(from) ? 620 : isMedia(from) && !isMedia(to) ? 520 : 300);
+    // Into the station's Kakee cut the copy waits for the camera to near the end of its walk in.
+    const walkIn = inStation(from) && inStation(to) && direction > 0;
+    enterCut(arriving, direction, walkIn ? 650 : isMedia(to) && !isMedia(from) ? 620 : isMedia(from) && !isMedia(to) ? 520 : 300);
     later(() => leaving.classList.remove('is-leaving'), 1300);
     later(unlock, LOCK);
     if (ids[to] === 'about' || isMedia(to)) reels.forEach(reel => reel.preload());
@@ -367,7 +509,9 @@ function startStage(stage) {
     stage.classList.toggle('is-media', media);
     driver.progress = media ? 1 : POSE[ids[index]];
     driver.push = 0;
-    reels.forEach((reel, id) => (id === ids[index] ? reel.start({ cut: true }) : reel.stop()));
+    // Stop the others first: two reels may share a backdrop layer.
+    reels.forEach((reel, id) => id !== reelKey(index) && reel.stop());
+    reelOf(index)?.start({ cut: true });
     corridor(!media);
     if (media) reels.forEach(reel => reel.preload());
   }
@@ -490,7 +634,16 @@ function startStage(stage) {
   }
 
   const first = Math.max(0, indexOfHash());
-  if (first || reduce.matches) {
+  markHero();
+  // The Revenant video and corridor load only when this page can reach them.
+  const wakeCorridor = () => stage.heroApi?.wake?.();
+  if (hero === 'revenant' || ids.some((_, index) => !isMedia(index))) wakeCorridor();
+  // Otherwise the corridor is fetched quietly once the Shinjuku hero has settled, so a later switch rarely waits.
+  else setTimeout(() => {
+    if ('requestIdleCallback' in window) requestIdleCallback(wakeCorridor, { timeout: 4000 });
+    else wakeCorridor();
+  }, 5000);
+  if (first || reduce.matches || hero !== 'revenant') {
     cuts.forEach((cut, index) => {
       cut.classList.toggle('is-active', index === first);
       cut.inert = index !== first;
