@@ -566,7 +566,8 @@ html:has(.stage-page), .stage-page { height: 100%; overflow: hidden; overscroll-
 @media (max-width: 760px) { .cut--hero .film__now { display: none; } }
 
 /* Shinjuku variant: the Kakee cut is set in the station, so it keeps the about scrim and drops the media one. */
-.stage[data-hero="shinjuku"][data-cut="about"].is-media .shade--media { opacity: 0; }
+.stage[data-hero="shinjuku"][data-cut="about"].is-media .shade--media,
+.stage[data-hero="shinjuku"][data-cut="contact"].is-media .shade--media { opacity: 0; }
 /* Over the photograph a difference blend turns the name pink and violet; it stays a plain warm white there. */
 .stage[data-hero="shinjuku"] .word { color: #e9e4da; mix-blend-mode: normal; }
 /* The station is brighter and busier than the corridor behind the copy: a wider soft darkening under the text block. */

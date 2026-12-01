@@ -86,7 +86,7 @@ function setupStationSpace(still, stage) {
 
   // Where each cut puts the camera (0 = the still's own framing, 1 = DEPTH metres in). The hero owns the
   // space; in the Shinjuku variant the Kakee cut is set inside it too.
-  const POSES = { [CUT]: 0, about: 1 };
+  const POSES = { [CUT]: 0, about: 1, contact: .6 };
   const goal = cut => !still.classList.contains('is-on') ? null
     : cut === CUT ? 0 : stage.dataset.hero === 'shinjuku' && cut in POSES ? POSES[cut] : null;
   let aim = 0;

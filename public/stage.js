@@ -32,7 +32,7 @@ function startStage(stage) {
   const POSE = { film: 0, about: 1, contact: .72 };
   // In the Shinjuku variant these cuts are set inside the station rather than the corridor: its still
   // stays on and the station space (station-space.js) carries the camera between them.
-  const STATION = ['about'];
+  const STATION = ['about', 'contact'];
   const inStation = index => hero === 'shinjuku' && (ids[index] === 'shinjuku' || STATION.includes(ids[index]));
   const reelKey = index => inStation(index) ? 'shinjuku' : ids[index];
   const isMedia = index => inStation(index) || !(ids[index] in POSE);
