@@ -15,13 +15,13 @@ function startStage(stage) {
   const IRIS = ['circle(0% at 50% 48%)', 'circle(76% at 50% 48%)'];
 
   const cuts = [...stage.querySelectorAll('.cut')];
-  // The first screen has two variants, chosen at random per page load (or by ?hero= / #shinjuku);
+  // The first screen has two variants, Revenant by default (or by ?hero= / #shinjuku);
   // the other one is parked outside the cut order until the switch brings it in.
   const heroes = { revenant: stage.querySelector('[data-cut="film"]'), shinjuku: stage.querySelector('[data-cut="shinjuku"]') };
   // Normally already picked by the inline script in the head; the same rules apply if it did not run.
   const asked = new URLSearchParams(location.search).get('hero');
   const early = document.documentElement.dataset.hero;
-  let hero = early in heroes ? early : asked in heroes ? asked : location.hash === '#shinjuku' ? 'shinjuku' : Math.random() < .5 ? 'revenant' : 'shinjuku';
+  let hero = early in heroes ? early : asked in heroes ? asked : location.hash === '#shinjuku' ? 'shinjuku' : 'revenant';
   const parkedHero = () => heroes[hero === 'revenant' ? 'shinjuku' : 'revenant'];
   if (heroes.shinjuku) {
     cuts.splice(cuts.indexOf(parkedHero()), 1);
