@@ -24,6 +24,12 @@ function setupHero(hero) {
   // The stage home may not need the corridor at all (the Shinjuku variant); the video then waits in
   // data-src until stage.js asks for it with heroApi.wake().
   let awake = !video.dataset.src;
+  // Ready to be seen: the video has a frame and the corridor is built (or will not be: reduced motion, failure).
+  let fieldFailed = false;
+  const waiters = [];
+  const isReady = () => awake && video.readyState >= 2 && (motion.matches || !!field || fieldFailed);
+  const checkReady = () => { if (isReady()) waiters.splice(0).forEach(resolve => resolve()); };
+  video.addEventListener('loadeddata', checkReady);
   video.volume = .22;
 
   function syncControls() {
@@ -98,6 +104,7 @@ function setupHero(hero) {
       canvas.hidden = true;
       if (cloudCanvas) cloudCanvas.hidden = true;
       hero.removeAttribute('data-scene');
+      checkReady();
       return;
     }
     if (field) {
@@ -115,13 +122,16 @@ function setupHero(hero) {
         field.requestDraw();
       } catch (error) {
         console.warn('Revenant 3D scene unavailable:', error);
+        fieldFailed = true;
       }
+      checkReady();
     } else if (!loadingField) {
       loadingField = true;
       const script = document.createElement('script');
       script.src = 'assets/revenant-corridor-data.js';
       script.fetchPriority = 'low';
       script.addEventListener('load', showField, { once: true });
+      script.addEventListener('error', () => { fieldFailed = true; checkReady(); }, { once: true });
       document.head.append(script);
     }
   }
@@ -142,6 +152,8 @@ function setupHero(hero) {
       syncPlayback();
       field?.requestDraw();
     },
+    ready: isReady,
+    whenReady: () => isReady() ? Promise.resolve() : new Promise(resolve => waiters.push(resolve)),
     wake() {
       if (awake) return;
       awake = true;

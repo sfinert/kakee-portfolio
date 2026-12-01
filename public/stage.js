@@ -297,13 +297,57 @@ function startStage(stage) {
     switchButtons.forEach(button => button.setAttribute('aria-pressed', String(button.dataset.hero === hero)));
     railButtons[0].dataset.go = ids[0];
   }
+  // The incoming variant is never shown half loaded: the switch waits (the outgoing picture stays as the
+  // cover) until its scene can draw, up to SWITCH_WAIT. Past that the Revenant hero shows its video
+  // without the corridor, and the corridor cuts stay shut until it is ready.
+  const SWITCH_WAIT = 6000;
+  let corridorPending = false;
+  function prepare(next) {
+    if (next === 'revenant') {
+      wakeCorridor();
+      return stage.heroApi?.whenReady?.() ?? Promise.resolve();
+    }
+    reels.get('shinjuku').preload();
+    const still = backdrops.querySelector('[data-work="station"]');
+    return still.decode ? still.decode().catch(() => {}) : Promise.resolve();
+  }
   function switchHero(next) {
     if (next === hero || !(next in heroes) || locked || current !== 0 || stage.classList.contains('space-inside')) return;
+    locked = true;
+    const button = switchButtons.find(item => item.dataset.hero === next);
+    button?.setAttribute('aria-busy', 'true');
+    let ready = false;
+    const preparing = prepare(next).then(() => { ready = true; });
+    Promise.race([preparing, new Promise(resolve => setTimeout(resolve, SWITCH_WAIT))]).then(() => {
+      if (!ready && next === 'shinjuku') {
+        // The station still is the whole Shinjuku hero, so there is nothing to show in its place: the page
+        // stays usable on Revenant and the switch completes once the still is in, if the visitor is still here.
+        unlock();
+        preparing.then(() => {
+          button?.removeAttribute('aria-busy');
+          if (hero !== next && !locked && current === 0) {
+            locked = true;
+            swapHero(next);
+          }
+        });
+        return;
+      }
+      button?.removeAttribute('aria-busy');
+      if (next === 'revenant' && !ready) {
+        corridorPending = true;
+        stage.classList.add('corridor-pending');
+        preparing.then(() => {
+          corridorPending = false;
+          stage.classList.remove('corridor-pending');
+        });
+      }
+      swapHero(next);
+    });
+  }
+  function swapHero(next) {
     const old = cuts[0];
     const incoming = heroes[next];
-    locked = true;
     settle();
-    if (next === 'revenant') wakeCorridor();
     hero = next;
     // The outgoing variant rides along as a temporary extra index so the usual world move applies.
     cuts.push(old);
@@ -418,6 +462,7 @@ function startStage(stage) {
 
   function go(to) {
     if (locked || to === current || to < 0 || to >= cuts.length) return;
+    if (corridorPending && !isMedia(to)) return;
     const from = current;
     const direction = to > from ? 1 : -1;
     const leaving = cuts[from];
@@ -582,6 +627,11 @@ function startStage(stage) {
   // The Revenant video and corridor load only when this page can reach them.
   const wakeCorridor = () => stage.heroApi?.wake?.();
   if (hero === 'revenant' || ids.some((_, index) => !isMedia(index))) wakeCorridor();
+  // Otherwise the corridor is fetched quietly once the Shinjuku hero has settled, so a later switch rarely waits.
+  else setTimeout(() => {
+    if ('requestIdleCallback' in window) requestIdleCallback(wakeCorridor, { timeout: 4000 });
+    else wakeCorridor();
+  }, 5000);
   if (first || reduce.matches || hero !== 'revenant') {
     cuts.forEach((cut, index) => {
       cut.classList.toggle('is-active', index === first);
