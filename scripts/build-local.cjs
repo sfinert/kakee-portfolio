@@ -12,8 +12,18 @@ for (const [source, output] of [['index.html', 'OPEN-PORTFOLIO.html'], ['works.h
     .replace(/\s*<script type="module" src="main.js"><\/script>/, '\n  <script defer src="app-local.js"></script>')
     .replace(/\s*<script type="module" src="(?:hero-field|station-space|works-ribbon|stage).js"><\/script>/g, '')
     .replaceAll('href="index.html', 'href="OPEN-PORTFOLIO.html')
-    .replaceAll('href="works.html', 'href="OPEN-WORKS.html');
+    .replaceAll('href="works.html', 'href="OPEN-WORKS.html')
+    .replace(/href="work\/([\w-]+\.html)/g, 'href="work/OPEN-$1');
   fs.writeFileSync(path.join(publicRoot, output), portable);
+}
+// Work pages are plain scripts, so they open from disk as they are; only their links back
+// to the module-based home and Work pages are pointed at the direct-open copies.
+const workRoot = path.join(publicRoot, 'work');
+for (const name of fs.readdirSync(workRoot).filter(name => name.endsWith('.html') && !name.startsWith('OPEN-'))) {
+  const html = fs.readFileSync(path.join(workRoot, name), 'utf8')
+    .replaceAll('href="../index.html', 'href="../OPEN-PORTFOLIO.html')
+    .replaceAll('href="../works.html', 'href="../OPEN-WORKS.html');
+  fs.writeFileSync(path.join(workRoot, 'OPEN-' + name), html);
 }
 fs.writeFileSync(path.join(root, 'OPEN-PORTFOLIO.html'), '<!doctype html><html lang="ko"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=public/OPEN-PORTFOLIO.html"><title>Kakee 포트폴리오 열기</title><a href="public/OPEN-PORTFOLIO.html">포트폴리오 열기</a></html>');
 const modelRoot = path.join(root, 'models');

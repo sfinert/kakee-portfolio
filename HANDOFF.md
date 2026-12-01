@@ -43,7 +43,7 @@ npm run build
 - Moving Image와 Worlds & Objects는 작품 세 점씩을 담은 릴입니다. 활성 작품의 영상이나 렌더가 화면 전체를 채우고 6.5초마다 다음 작품으로 넘어가며, 카드에 마우스를 올리면 그 작품으로 바뀝니다. 작품을 바꾸려면 `index.html`의 카드(`data-work`, `data-desc` 등)와 `.backdrops` 안의 같은 `data-work` 레이어를 함께 고칩니다.
 - 배경 루프는 원본 영상에서 잘라 만듭니다. 예: `ffmpeg -ss 37 -t 8 -i public/media/works/ritual.mp4 -an -vf scale=1600:-2 -c:v libx264 -crf 28 -movflags +faststart public/media/stage/ritual.mp4`
 
-- 작품별 페이지 시안이 Food Truck 하나로 있습니다(`work/foodtruck.html`). 스크롤하면 한 카메라에서 와이어 → 클레이 → 최종 렌더로 넘어가고, 끝에서 렌더 위에 주석이 올라옵니다. 구간 위치는 `work.js`의 `CLAY`, `FINAL`, `NOTES`, 주석 점의 위치는 HTML의 `--x`, `--y`(프레임 기준 %)입니다. 아직 홈과 Work에서 이 페이지로 가는 링크는 없고, 직접 열 수 있는 빌드(`npm run build`)에도 들어 있지 않습니다. 3D 뷰어는 Food Truck의 GLB가 없어 빠져 있습니다.
+- 작품별 페이지 시안이 Food Truck 하나로 있습니다(`work/foodtruck.html`). 스크롤하면 한 카메라에서 와이어 → 클레이 → 최종 렌더로 넘어가고, 끝에서 렌더 위에 주석이 올라옵니다. 구간 위치는 `work.js`의 `CLAY`, `FINAL`, `NOTES`, 주석 점의 위치는 HTML의 `--x`, `--y`(프레임 기준 %)입니다. 홈 카드와 Work 카드가 이 페이지로 갑니다. Work 쪽은 `main.js`의 `projectData`에 `page`가 있는 작품만 모달 대신 그 페이지로 이동하며, 예전 `works.html?work=foodtruck` 링크도 따라갑니다. `npm run build`가 `work/` 안의 각 페이지를 홈·Work 링크만 바꾼 `work/OPEN-<이름>.html` 사본으로 만듭니다. 페이지가 `?v=` 태그로 부르는 미디어를 다시 렌더하면 이 HTML의 태그도 함께 올립니다. 3D 뷰어는 Food Truck의 GLB가 없어 빠져 있습니다.
 - 작품마다 주소가 있습니다(`works.html?work=revenant`). 홈의 Selected Work가 이 주소로 연결되고, 상세창에서 링크 복사와 이전·다음 이동을 할 수 있습니다. 키는 `main.js`의 `projectData`와 같습니다.
 - 공유 미리보기용 `og:` 주소와 `404.html`은 `https://sfinert.github.io/kakee-portfolio/` 기준입니다. 도메인을 옮기면 `index.html`, `works.html`, `404.html`의 주소를 함께 바꿉니다.
 

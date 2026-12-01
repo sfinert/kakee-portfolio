@@ -2,6 +2,8 @@ import { openProjectViewport, closeProjectViewport } from './project-viewer.js';
 
 const projectData = {
   foodtruck: {
+    // A work with its own page opens that page instead of the sheet (see showProject).
+    page: 'work/foodtruck.html',
     eyebrow: 'PROP / MAYA → UNREAL ENGINE 5',
     title: 'NEO TOKYO: FOOD TRUCK',
     copy: '사이버펑크 컨셉의 푸드트럭입니다. ArtStation Neo Tokyo 챌린지의 컨셉아트를 주 레퍼런스로 삼아, 간단한 핸드 드로잉이던 컨셉을 기계적으로 개연성 있는 구조로 발전시키는 데 집중했습니다. 문어 크리처는 ZBrush로 디테일을 더해 하이-로우 폴리 베이킹 워크플로우로 작업했고, 데칼과 Photoshop·Substance Painter 핸드 페인팅으로 컨셉아트의 느낌을 살렸습니다. 완성한 에셋은 Unreal Engine 5로 옮겨 시네마틱 영상으로도 만들었습니다.',
@@ -418,9 +420,22 @@ function revealFrom(dialog, origin) {
   });
 }
 
+// The direct-open build (OPEN-WORKS.html) links to its own OPEN- copy of each work page.
+function workPageUrl(page) {
+  return /\/OPEN-[^/]*$/.test(location.pathname) ? page.replace(/[^/]+$/, name => 'OPEN-' + name) : page;
+}
+
 export function showProject(key, origin, { history: mode = 'push' } = {}) {
   const item = projectData[key];
-  if (!item || !projectDialog) return;
+  if (!item) return;
+  if (item.page) {
+    // Opening from a card or the sheet's prev/next adds a history entry, so Back returns here.
+    // An old shared works.html?work= link is replaced, so Back does not bounce into the page again.
+    if (mode === 'none') location.replace(workPageUrl(item.page));
+    else location.assign(workPageUrl(item.page));
+    return;
+  }
+  if (!projectDialog) return;
   const switching = projectDialog.open;
   if (switching) clearProject();
   currentProject = key;
@@ -561,7 +576,9 @@ if (categoryLinks.length) {
 
 // A direct link to a work skips the reel, lands on its card and opens it.
 const linkedProject = new URLSearchParams(location.search).get('work');
-if (linkedProject && projectData[linkedProject] && projectDialog) {
+if (linkedProject && projectData[linkedProject]?.page) {
+  showProject(linkedProject, null, { history: 'none' });
+} else if (linkedProject && projectData[linkedProject] && projectDialog) {
   const card = document.querySelector(`.work-card[data-project="${CSS.escape(linkedProject)}"]`);
   const open = () => {
     card?.scrollIntoView({ block: 'center', behavior: 'instant' });
