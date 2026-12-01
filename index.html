@@ -18,7 +18,8 @@
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Kakee","jobTitle":"3D & Moving Image Artist","url":"https://sfinert.github.io/kakee-portfolio/","sameAs":["https://www.instagram.com/kakeekukeko/"],"knowsAbout":["3D environment art","Prop modeling","Audiovisual","TouchDesigner","Unreal Engine 5","Blender","Maya"]}</script>
   <title>Kakee — 3D · Motion · Interactive</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="preload" as="image" href="media/works/revenant-poster.jpg" fetchpriority="high">
+  <!-- The first-screen variant is picked before the first paint (stage.js reads it), so the Shinjuku variant never shows the Revenant poster while scripts load. -->
+  <script>(function (root) { var asked = new URLSearchParams(location.search).get('hero'); var hero = asked === 'revenant' || asked === 'shinjuku' ? asked : location.hash === '#shinjuku' ? 'shinjuku' : Math.random() < .5 ? 'revenant' : 'shinjuku'; root.dataset.hero = hero; if (hero === 'revenant') { var link = document.createElement('link'); link.rel = 'preload'; link.as = 'image'; link.href = 'media/works/revenant-poster.jpg'; link.setAttribute('fetchpriority', 'high'); document.head.appendChild(link); } })(document.documentElement);</script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="hero.css">
   <link rel="stylesheet" href="stage.css">
@@ -52,7 +53,7 @@
   <main class="stage hero pre" id="stage" data-cut="film">
     <div class="hero__stage">
       <div class="hero__frame">
-        <video id="heroVideo" class="hero__video" src="media/works/revenant.mp4" poster="media/works/revenant-poster.jpg" loop playsinline preload="auto" aria-label="Loathe — Revenant 영상"></video>
+        <video id="heroVideo" class="hero__video" data-src="media/works/revenant.mp4" poster="media/works/revenant-poster.jpg" loop playsinline preload="auto" aria-label="Loathe — Revenant 영상"></video>
         <canvas id="heroField" class="hero__field" aria-hidden="true" hidden></canvas>
         <div class="word" aria-hidden="true"><span><i>K</i><i>a</i><i>k</i><i>e</i><i>e</i></span></div>
         <canvas id="heroCloud" class="hero__cloud" aria-hidden="true" hidden></canvas>
@@ -65,6 +66,7 @@
       <video class="backdrop" data-work="heavener" data-src="media/stage/heavener.mp4" poster="media/stage/heavener.jpg" muted loop playsinline preload="none"></video>
       <video class="backdrop" data-work="foodtruck" data-src="media/stage/foodtruck.mp4?v=20261201" poster="media/stage/foodtruck.jpg?v=20261201" muted loop playsinline preload="none"></video>
       <img class="backdrop" data-work="station" data-src="media/works/shinjuku-final.jpg" alt="">
+      <img class="backdrop" data-work="game-controller" data-src="media/works/game-controller.jpg" alt="">
       <img class="backdrop" data-work="lantern" data-src="media/works/lantern-desert.jpg" alt="">
     </div>
     <div class="light" aria-hidden="true"></div>
@@ -73,12 +75,15 @@
     <div class="shade shade--media" aria-hidden="true"></div>
     <div class="shade shade--contact" aria-hidden="true"></div>
 
+    <div class="hero-switch" role="group" aria-label="첫 화면 작품">
+      <button type="button" data-hero="revenant">Revenant</button><span aria-hidden="true">/</span><button type="button" data-hero="shinjuku">Shinjuku</button>
+    </div>
     <nav class="rail" aria-label="장면 이동">
       <p class="rail__count" aria-hidden="true"><b>01</b><span>/ 05</span></p>
       <button type="button" data-go="film" aria-current="true"><i></i><span>Film</span></button>
       <button type="button" data-go="about"><i></i><span>Kakee</span></button>
-      <button type="button" data-go="moving-image"><i></i><span>Moving Image</span></button>
       <button type="button" data-go="worlds"><i></i><span>Worlds &amp; Objects</span></button>
+      <button type="button" data-go="moving-image"><i></i><span>Moving Image</span></button>
       <button type="button" data-go="contact"><i></i><span>Contact</span></button>
       <div class="rail__sound hero__controls">
         <button class="hero__play" type="button" aria-label="재생" title="재생">
@@ -105,10 +110,46 @@
       <p class="film__cue" data-in="fade" aria-hidden="true"><i></i><span>Scroll</span><span>Swipe</span></p>
       <div class="film__index">
         <button class="cap m" type="button" data-go="about" data-in="up"><span class="mi"><b>01</b><span class="cap__t"><strong>Kakee</strong>소개 · About</span></span></button>
-        <button class="cap m" type="button" data-go="moving-image" data-in="up"><span class="mi"><b>02</b><span class="cap__t"><strong>Moving Image</strong>오디오비주얼 3편</span></span></button>
-        <button class="cap m" type="button" data-go="worlds" data-in="up"><span class="mi"><b>03</b><span class="cap__t"><strong>Worlds &amp; Objects</strong>환경 · 프롭 3점</span></span></button>
+        <button class="cap m" type="button" data-go="worlds" data-in="up"><span class="mi"><b>02</b><span class="cap__t"><strong>Worlds &amp; Objects</strong>환경 · 프롭 3점</span></span></button>
+        <button class="cap m" type="button" data-go="moving-image" data-in="up"><span class="mi"><b>03</b><span class="cap__t"><strong>Moving Image</strong>오디오비주얼 3편</span></span></button>
         <button class="cap m" type="button" data-go="contact" data-in="up"><span class="mi"><b>04</b><span class="cap__t"><strong>Contact</strong>함께 작업하기</span></span></button>
       </div>
+    </section>
+
+    <!-- 00 · Hero, Shinjuku variant (the still, and one scroll into the space) -->
+    <section class="cut cut--reel cut--solo cut--hero" id="shinjuku" data-cut="shinjuku" aria-labelledby="reel-shinjuku" inert>
+            <div class="film__col">
+        <p class="kicker m" data-in="down"><span class="mi">Environment Study — Maya · V-Ray</span></p>
+        <p class="film__title m" data-in="down"><span class="mi">Shinjuku<br>After Hours</span></p>
+      </div>
+      <p class="film__body m" data-in="up"><span class="mi">일본 지하철역 사진을 레퍼런스로 삼아, 사진과 최대한 비슷한 실사풍 텍스처를 목표로 작업했습니다.</span></p>
+      <p class="film__now" data-in="fade">
+        <span class="film__dot" aria-hidden="true"></span>
+        <span><small>ENVIRONMENT ARTIST</small>Shinjuku, After Hours · 33h</span>
+        <a href="works.html?work=station">작업 보기 <span aria-hidden="true">↗</span></a>
+      </p>
+      <div class="film__index">
+        <button class="cap m" type="button" data-go="about" data-in="up"><span class="mi"><b>01</b><span class="cap__t"><strong>Kakee</strong>소개 · About</span></span></button>
+        <button class="cap m" type="button" data-go="worlds" data-in="up"><span class="mi"><b>02</b><span class="cap__t"><strong>Worlds &amp; Objects</strong>환경 · 프롭 3점</span></span></button>
+        <button class="cap m" type="button" data-go="moving-image" data-in="up"><span class="mi"><b>03</b><span class="cap__t"><strong>Moving Image</strong>오디오비주얼 3편</span></span></button>
+        <button class="cap m" type="button" data-go="contact" data-in="up"><span class="mi"><b>04</b><span class="cap__t"><strong>Contact</strong>함께 작업하기</span></span></button>
+      </div>
+      <p class="reel__label" id="reel-shinjuku" data-g="0"><strong>Shinjuku, After Hours</strong><span>공간 · Environment</span></p>
+      <a class="reel__all text-link" href="works.html#work-3d" data-g="0"><span>전체 작업</span><span aria-hidden="true">→</span></a>
+      <div class="reel__info" data-g="60">
+        <p class="reel__eyebrow" data-f="eyebrow">ENVIRONMENT STUDY / MAYA · V-RAY</p>
+        <h2 class="reel__title m"><span class="mi" data-f="title">Shinjuku, After Hours</span></h2>
+        <p class="reel__desc" data-f="desc">지하철역 사진을 레퍼런스로 실사풍 텍스처를 목표로 한 환경. 모듈 배치로 씬 크기를 줄이고 필요한 곳에만 변주를 주었습니다.</p>
+        <p class="reel__meta" data-f="meta">Environment Artist · 33h · ~245k tris</p>
+        <a class="reel__open text-link" href="works.html?work=station"><span>프로젝트 보기</span><span aria-hidden="true">↗</span></a>
+      </div>
+      <ol class="reel__cards">
+        <li data-g="0"><a class="card is-on" href="works.html?work=station" data-work="station"
+          data-eyebrow="ENVIRONMENT STUDY / MAYA · V-RAY" data-meta="Environment Artist · 33h · ~245k tris"
+          data-desc="지하철역 사진을 레퍼런스로 실사풍 텍스처를 목표로 한 환경. 모듈 배치로 씬 크기를 줄이고 필요한 곳에만 변주를 주었습니다.">
+          <span class="card__img"><span class="card__bar"></span></span>
+          <span class="card__cap"><strong>Shinjuku, After Hours</strong></span></a></li>
+      </ol>
     </section>
 
     <!-- 02 · Kakee, inside the corridor -->
@@ -133,9 +174,39 @@
       </div>
     </section>
 
-    <!-- 03 · Moving Image -->
+    <!-- 03 · Worlds & Objects -->
+    <section class="cut cut--reel" id="worlds" data-cut="worlds" aria-labelledby="reel-world" inert>
+      <p class="reel__label" id="reel-world" data-g="0"><b>01</b><strong>Worlds &amp; Objects</strong><span>환경 · 프롭</span></p>
+      <a class="reel__all text-link" href="works.html#work-3d" data-g="0"><span>전체 작업</span><span aria-hidden="true">→</span></a>
+      <div class="reel__info" data-g="60">
+        <p class="reel__eyebrow" data-f="eyebrow">PROP / MAYA → UNREAL ENGINE 5</p>
+        <h2 class="reel__title m"><span class="mi" data-f="title">Neo Tokyo: Food Truck</span></h2>
+        <p class="reel__desc" data-f="desc">핸드 드로잉 컨셉을 기계적으로 개연성 있는 구조로 발전시킨 사이버펑크 푸드트럭. 완성한 에셋을 UE5로 옮겨 시네마틱으로 만들었습니다.</p>
+        <p class="reel__meta" data-f="meta">Prop Artist · 76.5h · ~220k tris</p>
+        <a class="reel__open text-link" href="works.html?work=foodtruck"><span>프로젝트 보기</span><span aria-hidden="true">↗</span></a>
+      </div>
+      <ol class="reel__cards">
+        <li data-g="0"><a class="card is-on" href="works.html?work=foodtruck" data-work="foodtruck"
+          data-eyebrow="PROP / MAYA → UNREAL ENGINE 5" data-meta="Prop Artist · 76.5h · ~220k tris"
+          data-desc="핸드 드로잉 컨셉을 기계적으로 개연성 있는 구조로 발전시킨 사이버펑크 푸드트럭. 완성한 에셋을 UE5로 옮겨 시네마틱으로 만들었습니다.">
+          <span class="card__img"><img src="media/works/food-truck-ue5-poster.jpg?v=20261201" alt="" loading="lazy"><span class="card__bar"></span></span>
+          <span class="card__cap"><span class="card__no">01</span><strong>Neo Tokyo: Food Truck</strong></span></a></li>
+        <li data-g="90"><a class="card" href="works.html?work=game-controller" data-work="game-controller"
+          data-eyebrow="3D / ENVIRONMENT &amp; PROPS" data-meta="Maya · Environment · Prop Modeling"
+          data-desc="휴대용 게임기와 게임 팩, 스케이트보드, 딱지로 꾸민 공간입니다. 원본 조명 렌더와 VHS 효과를 더한 버전을 함께 볼 수 있습니다.">
+          <span class="card__img"><img src="media/works/game-controller.jpg" alt="" loading="lazy"><span class="card__bar"></span></span>
+          <span class="card__cap"><span class="card__no">02</span><strong>VHS: Game Boy</strong></span></a></li>
+        <li data-g="180"><a class="card" href="works.html?work=lantern" data-work="lantern"
+          data-eyebrow="HARD SURFACE PROP / 3D VIEWER" data-meta="Prop Artist · 37h · ~186k tris"
+          data-desc="UDIM 워크플로우로 근접 샷에서도 해상도를 유지한 랜턴 프롭. 상세 페이지에서 Texture · Clay · Wire로 돌려볼 수 있습니다.">
+          <span class="card__img"><img src="media/lantern-study.jpg" alt="" loading="lazy"><span class="card__bar"></span></span>
+          <span class="card__cap"><span class="card__no">03</span><strong>Field Lamp</strong></span></a></li>
+      </ol>
+    </section>
+
+    <!-- 04 · Moving Image -->
     <section class="cut cut--reel" id="moving-image" data-cut="moving-image" aria-labelledby="reel-film" inert>
-      <p class="reel__label" id="reel-film" data-g="0"><b>01</b><strong>Moving Image</strong><span>오디오비주얼 · 실시간 영상</span></p>
+      <p class="reel__label" id="reel-film" data-g="0"><b>02</b><strong>Moving Image</strong><span>오디오비주얼 · 실시간 영상</span></p>
       <a class="reel__all text-link" href="works.html#work-touchdesigner" data-g="0"><span>전체 작업</span><span aria-hidden="true">→</span></a>
       <div class="reel__info" data-g="60">
         <p class="reel__eyebrow" data-f="eyebrow">AUDIOVISUAL / UNREAL ENGINE</p>
@@ -160,36 +231,6 @@
           data-desc="좋아하는 밴드의 음악에서 떠오른 심상을 생성형 도구로 재현하고, TouchDesigner로 음악에 맞춘 이펙트를 실험했습니다.">
           <span class="card__img"><img src="media/stage/heavener.jpg" alt="" loading="lazy"><span class="card__bar"></span></span>
           <span class="card__cap"><span class="card__no">03</span><strong>Heavener</strong></span></a></li>
-      </ol>
-    </section>
-
-    <!-- 04 · Worlds & Objects -->
-    <section class="cut cut--reel" id="worlds" data-cut="worlds" aria-labelledby="reel-world" inert>
-      <p class="reel__label" id="reel-world" data-g="0"><b>02</b><strong>Worlds &amp; Objects</strong><span>환경 · 프롭</span></p>
-      <a class="reel__all text-link" href="works.html#work-3d" data-g="0"><span>전체 작업</span><span aria-hidden="true">→</span></a>
-      <div class="reel__info" data-g="60">
-        <p class="reel__eyebrow" data-f="eyebrow">PROP / MAYA → UNREAL ENGINE 5</p>
-        <h2 class="reel__title m"><span class="mi" data-f="title">Neo Tokyo: Food Truck</span></h2>
-        <p class="reel__desc" data-f="desc">핸드 드로잉 컨셉을 기계적으로 개연성 있는 구조로 발전시킨 사이버펑크 푸드트럭. 완성한 에셋을 UE5로 옮겨 시네마틱으로 만들었습니다.</p>
-        <p class="reel__meta" data-f="meta">Prop Artist · 76.5h · ~220k tris</p>
-        <a class="reel__open text-link" href="works.html?work=foodtruck"><span>프로젝트 보기</span><span aria-hidden="true">↗</span></a>
-      </div>
-      <ol class="reel__cards">
-        <li data-g="0"><a class="card is-on" href="works.html?work=foodtruck" data-work="foodtruck"
-          data-eyebrow="PROP / MAYA → UNREAL ENGINE 5" data-meta="Prop Artist · 76.5h · ~220k tris"
-          data-desc="핸드 드로잉 컨셉을 기계적으로 개연성 있는 구조로 발전시킨 사이버펑크 푸드트럭. 완성한 에셋을 UE5로 옮겨 시네마틱으로 만들었습니다.">
-          <span class="card__img"><img src="media/works/food-truck-ue5-poster.jpg?v=20261201" alt="" loading="lazy"><span class="card__bar"></span></span>
-          <span class="card__cap"><span class="card__no">01</span><strong>Neo Tokyo: Food Truck</strong></span></a></li>
-        <li data-g="90"><a class="card" href="works.html?work=station" data-work="station"
-          data-eyebrow="ENVIRONMENT STUDY / MAYA · V-RAY" data-meta="Environment Artist · 33h · ~245k tris"
-          data-desc="지하철역 사진을 레퍼런스로 실사풍 텍스처를 목표로 한 환경. 모듈 배치로 씬 크기를 줄이고 필요한 곳에만 변주를 주었습니다.">
-          <span class="card__img"><img src="media/station-study.jpg" alt="" loading="lazy"><span class="card__bar"></span></span>
-          <span class="card__cap"><span class="card__no">02</span><strong>Shinjuku, After Hours</strong></span></a></li>
-        <li data-g="180"><a class="card" href="works.html?work=lantern" data-work="lantern"
-          data-eyebrow="HARD SURFACE PROP / 3D VIEWER" data-meta="Prop Artist · 37h · ~186k tris"
-          data-desc="UDIM 워크플로우로 근접 샷에서도 해상도를 유지한 랜턴 프롭. 상세 페이지에서 Texture · Clay · Wire로 돌려볼 수 있습니다.">
-          <span class="card__img"><img src="media/lantern-study.jpg" alt="" loading="lazy"><span class="card__bar"></span></span>
-          <span class="card__cap"><span class="card__no">03</span><strong>Field Lamp</strong></span></a></li>
       </ol>
     </section>
 

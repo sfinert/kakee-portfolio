@@ -4,9 +4,11 @@ import * as THREE from 'three';
 // onto the rebuilt station geometry. Surfaces the render camera cannot see fall back to a darkened vertex color.
 // The plate projected onto the geometry. null = the backdrop still itself (whatever the page shows);
 // a path = a separate plate that crossfades in over the still.
-const PLATE = null;
+const PLATE = 'media/stage/station-space-plate-4k.jpg';
 // How far the first scroll carries the camera into the platform, in metres.
-const DEPTH = 3;
+const DEPTH = 4;
+// The hero cut that owns the space; elsewhere (the Worlds reel) the same still stays a plain still.
+const CUT = 'shinjuku';
 
 const still = document.querySelector('.backdrops [data-work="station"]');
 const stage = document.querySelector('#stage');
@@ -14,14 +16,13 @@ const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 const coarse = matchMedia('(pointer: coarse)');
 // A file:// page cannot upload its own images to WebGL, so it keeps the still without fetching the data.
 const local = location.protocol === 'file:';
-// stage.js runs after this module and installs the step hooks, so wait for the document to finish.
+// stage.js runs after this module and sets up the stage, so wait for the document to finish.
 const init = () => { if (still && stage?.stepHooks && !local && !reduce.matches && !coarse.matches && innerWidth >= 760) setupStationSpace(still, stage); };
 if (document.readyState === 'loading') addEventListener('DOMContentLoaded', init, { once: true });
 else setTimeout(init);
 
-// At rest the Shinjuku backdrop is the still. While it is the active work, the first step down (wheel,
-// arrow, page down, space) enters the space instead of leaving the cut; the next step down leaves as usual,
-// a step up walks back out to the still.
+// At rest the Shinjuku hero is the still. In the Shinjuku variant the step down to the Kakee cut walks the
+// camera into the station, and the step back up walks it out to the still again.
 function setupStationSpace(still, stage) {
   const canvas = document.createElement('canvas');
   canvas.className = 'backdrop backdrop--space';
@@ -63,66 +64,92 @@ function setupStationSpace(still, stage) {
         console.warn('Station space unavailable:', error);
         return;
       }
-      sync();
+      sync(true);
     }, { once: true });
-    plate.src = PLATE || still.currentSrc || still.src || still.dataset.src;
-  }
-
-  const active = () => still.classList.contains('is-on');
-
-  function enter() {
-    inside = true;
-    stage.holdReel?.(true);
-    space.setRunning(true);
-    space.to(1, 2000);
-    canvas.classList.add('is-on');
-    sync();
-  }
-  function leave(walk) {
-    if (!inside) return;
-    inside = false;
-    stage.holdReel?.(false);
-    if (walk) {
-      space.to(0, 1600, () => {
-        if (!inside) {
-          canvas.classList.remove('is-on');
-          space.setRunning(false);
-        }
-      });
-    } else {
-      canvas.classList.add('is-cut');
-      canvas.classList.remove('is-on');
-      void canvas.offsetWidth;
-      canvas.classList.remove('is-cut');
-      space.reset();
-      space.setRunning(false);
+    // The 4K plate only where the GPU can hold it; otherwise the still itself.
+    const probe = document.createElement('canvas').getContext('webgl');
+    const fits = probe && probe.getParameter(probe.MAX_TEXTURE_SIZE) >= 4320;
+    probe?.getExtension('WEBGL_lose_context')?.loseContext();
+    plate.src = still.currentSrc || still.src || still.dataset.src;
+    // The 4K plate is not needed for the first paint: it loads when the page is idle and takes over unseen.
+    if (fits && PLATE) {
+      const upgrade = () => {
+        const sharp = new Image();
+        sharp.decoding = 'async';
+        sharp.addEventListener('load', () => space?.upgrade(sharp), { once: true });
+        sharp.src = PLATE;
+      };
+      if ('requestIdleCallback' in window) requestIdleCallback(upgrade, { timeout: 6000 });
+      else setTimeout(upgrade, 3000);
     }
-    sync();
   }
 
-  stage.stepHooks.push(step => {
-    if (!space?.ready() || !active() || document.hidden) return false;
-    if (step > 0 && !inside) { enter(); return true; }
-    if (step < 0 && inside) { leave(true); return true; }
-    return false;
-  });
+  // Where each cut puts the camera (0 = the still's own framing, 1 = DEPTH metres in). The hero owns the
+  // space; in the Shinjuku variant the Kakee cut is set inside it too.
+  const POSES = { [CUT]: 0, about: 1, contact: .6 };
+  const goal = cut => !still.classList.contains('is-on') ? null
+    : cut === CUT ? 0 : stage.dataset.hero === 'shinjuku' && cut in POSES ? POSES[cut] : null;
+  let aim = 0;
+  let lastCut = stage.dataset.cut;
 
-  function sync() {
+  function show() {
+    canvas.classList.add('is-on');
+  }
+  function hide() {
+    canvas.classList.add('is-cut');
+    canvas.classList.remove('is-on');
+    void canvas.offsetWidth;
+    canvas.classList.remove('is-cut');
+    space.reset();
+    space.setRunning(false);
+    aim = 0;
+  }
+
+  // Moving between two cuts of the space walks the camera (the first scroll from the hero is the walk in);
+  // arriving any other way (a hash link, a wipe back from Worlds) lands on the pose directly.
+  function sync(late) {
     if (still.getAttribute('src')) load();
-    // Any other way off Shinjuku (next cut, another card, a rail button, a hash link) resets the space.
-    if (inside && !active()) leave(false);
-    cue.classList.toggle('is-on', !!space?.ready() && active() && !inside);
-    if (space && inside) space.setRunning(!document.hidden);
+    const cut = stage.dataset.cut;
+    const from = lastCut;
+    lastCut = cut;
+    const target = goal(cut);
+    cue.classList.toggle('is-on', !!space && target === 0);
+    if (!space) return;
+    if (target === null) {
+      // Another work is taking over: while a wipe passes over the still, the last frame stays put.
+      if (!still.classList.contains('is-on')) hide();
+      else space.setRunning(false);
+      return;
+    }
+    const walk = late === true || (from !== cut && goal(from) !== null);
+    if (target !== aim) {
+      aim = target;
+      if (target > 0) {
+        show();
+        space.setRunning(!document.hidden);
+        if (walk) space.to(target, 2300);
+        else space.set(target);
+      } else if (walk) {
+        space.to(0, 1600, () => { if (aim === 0) hide(); });
+      } else {
+        hide();
+      }
+    } else if (target > 0) {
+      show();
+      space.setRunning(!document.hidden);
+    }
   }
 
-  new MutationObserver(sync).observe(still, { attributes: true, attributeFilter: ['class', 'src'] });
-  document.addEventListener('visibilitychange', sync);
+  new MutationObserver(() => sync()).observe(still, { attributes: true, attributeFilter: ['class', 'src'] });
+  new MutationObserver(() => sync()).observe(stage, { attributes: true, attributeFilter: ['data-cut', 'data-hero'] });
+  document.addEventListener('visibilitychange', () => sync());
   reduce.addEventListener('change', () => {
     if (!reduce.matches) return;
-    leave(false);
+    if (space) hide();
     canvas.remove();
     cue.remove();
     failed = true;
+    space = null;
   });
   sync();
 }
@@ -139,7 +166,7 @@ function rowMajor(values) {
 }
 
 function createSpace(data, canvas, plate) {
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: false, alpha: false, powerPreference: 'high-performance' });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 1.5));
   renderer.setClearColor(0x0b1214, 1);
 
@@ -169,7 +196,11 @@ function createSpace(data, canvas, plate) {
   texture.minFilter = THREE.LinearFilter;
   texture.generateMipmaps = false;
   // A mipmapped copy feeds the soft fill for surfaces the render camera never saw.
-  const smearTexture = new THREE.Texture(plate);
+  // A small copy is enough for a blur, and keeps the 4K plate from being stored twice.
+  const small = document.createElement('canvas');
+  small.width = 512; small.height = Math.round(512 * plate.naturalHeight / plate.naturalWidth);
+  small.getContext('2d').drawImage(plate, 0, 0, small.width, small.height);
+  const smearTexture = new THREE.CanvasTexture(small);
   smearTexture.minFilter = THREE.LinearMipmapLinearFilter;
   smearTexture.generateMipmaps = true;
   smearTexture.needsUpdate = true;
@@ -218,7 +249,7 @@ function createSpace(data, canvas, plate) {
         float weight = step(0., clip.w) * edge.x * edge.y * visible;
         float fog = smoothstep(6., 45., fragDepth);
         // Gaps the still cannot cover: a blurred smear of the same image (same texture feel), toned by the vertex colour.
-        vec3 smear = texture2D(uSmear, clamp(uv, 0., 1.), 4.5).rgb;
+        vec3 smear = texture2D(uSmear, clamp(uv, 0., 1.), 1.5).rgb;
         vec3 fallback = mix(mix(vColor * .82, smear * .85, .7), uFog, fog * .4);
         gl_FragColor = vec4(mix(fallback, texture2D(uPlate, uv).rgb, weight), 1.);
       }`
@@ -382,12 +413,23 @@ function createSpace(data, canvas, plate) {
 
   return {
     ready: () => true,
+    upgrade(image) {
+      const sharp = new THREE.Texture(image);
+      sharp.minFilter = THREE.LinearFilter;
+      sharp.generateMipmaps = false;
+      sharp.needsUpdate = true;
+      uniforms.uPlate.value = sharp;
+    },
     to(target, duration, done) {
       tween = { from: depth, to: target, start: performance.now(), duration, done };
     },
     reset() {
       tween = null;
       depth = 0;
+    },
+    set(value) {
+      tween = null;
+      depth = value;
     },
     setRunning(on) {
       if (on === running) return;
