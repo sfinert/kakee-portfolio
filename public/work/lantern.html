@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Field Lamp — Barou 사의 랜턴 사진 레퍼런스를 모아 만든 프롭 에셋입니다.">
+  <meta name="theme-color" content="#050505">
+  <link rel="canonical" href="https://sfinert.github.io/kakee-portfolio/work/lantern.html">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Kakee">
+  <meta property="og:url" content="https://sfinert.github.io/kakee-portfolio/work/lantern.html">
+  <meta property="og:title" content="Field Lamp — Kakee">
+  <meta property="og:description" content="Barou 사의 랜턴 사진 레퍼런스를 모아 만든 프롭 에셋입니다.">
+  <meta property="og:image" content="https://sfinert.github.io/kakee-portfolio/media/works/lantern-desert.jpg">
+  <meta property="og:image:width" content="2048">
+  <meta property="og:image:height" content="1152">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>Field Lamp — Kakee</title>
+  <link rel="icon" href="../mark.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="../media/works/lantern-desert.jpg" fetchpriority="high">
+  <link rel="stylesheet" href="../style.css">
+  <link rel="stylesheet" href="work.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script type="importmap">{"imports":{"three":"../vendor/three.module.js"}}</script>
+</head>
+<body class="work-page">
+  <!-- Written by scripts/work-pages/build.cjs from public/main.js and scripts/work-pages/pages.cjs. Edit those, not this file. -->
+  <header class="site-header">
+    <a class="brand" href="../index.html" aria-label="Kakee 홈">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+        <circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-width="1.35"/>
+        <path d="M20 6.8 22.4 14.2 29.3 10.7 25.8 17.6 33.2 20 25.8 22.4 29.3 29.3 22.4 25.8 20 33.2 17.6 25.8 10.7 29.3 14.2 22.4 6.8 20 14.2 17.6 10.7 10.7 17.6 14.2Z" fill="currentColor"/>
+      </svg>
+      <span class="brand-copy"><strong>Kakee</strong><small>3D / MOTION / INTERACTIVE</small></span>
+    </a>
+    <nav class="top-nav" aria-label="주요 메뉴">
+      <a href="../works.html" class="nav-work">Work</a>
+      <a href="../index.html#about">About</a>
+      <a class="contact-trigger" href="../index.html#contact">Let’s talk</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="wk-hero wk-hero--cover" aria-labelledby="wk-title">
+      <img class="wk-hero__media" src="../media/works/lantern-desert.jpg" alt="" fetchpriority="high" decoding="async">
+      <div class="wk-hero__shade" aria-hidden="true"></div>
+      <div class="wk-hero__text">
+        <p class="wk-eyebrow"><span>Worlds &amp; Objects</span> · OBJECT / HARD SURFACE PROP</p>
+        <h1 class="wk-title" id="wk-title"><span class="wk-line"><span>Field Lamp</span></span></h1>
+      </div>
+      <dl class="wk-facts">
+        <div><dt>ROLE</dt><dd>Prop Artist</dd></div>
+        <div><dt>DURATION</dt><dd>37h · 1 week</dd></div>
+        <div><dt>POLY COUNT</dt><dd>~186k tris (scene)</dd></div>
+        <div><dt>TEXTURES</dt><dd>2K / 4K PBR</dd></div>
+      </dl>
+      <a class="wk-cue" href="#brief"><span>Scroll</span><i aria-hidden="true"></i></a>
+    </section>
+
+    <section class="wk-brief" id="brief" aria-label="작업 소개">
+      <p class="wk-eyebrow"><span>01</span> · Brief</p>
+      <p class="wk-lead" data-reveal>근접 샷에서도 고해상도를 유지하도록.</p>
+      <div class="wk-brief__body" data-reveal>
+        <p>Barou 사의 랜턴 사진 레퍼런스를 모아 만든 프롭 에셋입니다.</p>
+        <p>UDIM 작업으로 근접 샷에서도 고해상도를 유지하는 것을 목표로 했고, 부품이 많은 작업이라 서브디비전을 줄 물체와 주지 않을 물체를 나눠 아웃라이너를 정리하고 Color ID로 작업했습니다.</p>
+        <ul class="wk-tools" aria-label="사용 툴">
+          <li>Maya</li><li>Substance Painter</li><li>V-Ray</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Build: one camera, render after render. Scrolling wipes each over the last, then the notes come in. -->
+    <section class="build build--scene" id="build" data-frames="2" data-step="0" style="--ar:1.7778" aria-labelledby="build-title">
+      <div class="build__pin">
+        <div class="build__side">
+          <p class="wk-eyebrow"><span>02</span> · Build</p>
+          <h2 class="build__title" id="build-title">Wire to render</h2>
+          <ol class="build__steps">
+            <li data-step="0">
+              <button type="button" data-goto="0.02"><b>01</b><span>Wireframe</span></button>
+              <p>씬 전체 약 186k tris. 서브디비전을 줄 물체와 주지 않을 물체를 나눠 정리했습니다.</p>
+            </li>
+            <li data-step="1">
+              <button type="button" data-goto="0.9"><b>02</b><span>Final render</span></button>
+              <p>UDIM 작업으로 근접 샷에서도 고해상도를 유지합니다.</p>
+            </li>
+          </ol>
+          <ol class="build__notes" aria-label="렌더 주석">
+            <li><b aria-hidden="true"></b><p><strong>Color ID로 비슷한 텍스처의 부품 관리</strong></p></li>
+            <li><b aria-hidden="true"></b><p><strong>UDIM 워크플로우로 근접 샷에서도 고해상도 유지</strong></p></li>
+          </ol>
+        </div>
+        <div class="build__stage">
+          <div class="build__frame">
+            <img class="build__layer build__layer--1" src="../media/works/lantern-wire-scene.jpg" width="2048" height="1152" alt="바위 지형 위 랜턴 장면의 와이어프레임 렌더" decoding="async">
+            <img class="build__layer build__layer--2" src="../media/works/lantern-desert.jpg" width="2048" height="1152" alt="붉은 바위와 풀 사이에 놓인 랜턴 렌더" decoding="async">
+            <span class="build__scan" aria-hidden="true"></span>
+          </div>
+          <div class="build__meter" aria-hidden="true">
+            <span data-step="0">Wire</span><span data-step="1">Final</span>
+            <i></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- The same viewer the Work dialog uses; work-viewer.js loads the model when this comes near the screen. -->
+    <section class="wk-viewer" aria-labelledby="viewer-title" data-viewer='{"src":"../assets/lantern.glb","poster":"../media/lantern-study.jpg","title":"FIELD LAMP"}'>
+      <header class="wk-head">
+        <p class="wk-eyebrow"><span>03</span> · Model</p>
+        <h2 id="viewer-title">In the round</h2>
+      </header>
+      <div class="project-viewport" data-reveal>
+        <div class="viewport-stage" id="viewportStage"><img id="viewportPoster" alt="" hidden></div>
+        <div class="viewport-controls">
+          <span>드래그해서 회전 · 휠이나 두 손가락으로 확대</span>
+          <div class="viewport-buttons">
+            <div class="viewport-modes" role="group" aria-label="3D 표시 방식">
+              <button type="button" data-viewport-mode="matcap" aria-pressed="false" disabled hidden>Matcap</button>
+              <button type="button" data-viewport-mode="texture" aria-pressed="false" disabled hidden>Texture</button>
+              <button type="button" data-viewport-mode="clay" aria-pressed="true" disabled>Clay</button>
+              <button type="button" data-viewport-mode="wire" aria-pressed="false" disabled>Wire</button>
+            </div>
+            <button type="button" id="viewportReset" disabled>시점 초기화</button>
+            <button type="button" id="viewportFull">전체 화면</button>
+          </div>
+        </div>
+        <p id="viewportStatus" role="status"></p>
+      </div>
+    </section>
+
+    <section class="wk-stills wk-stills--feature" aria-labelledby="stills-4">
+      <header class="wk-head">
+        <p class="wk-eyebrow"><span>04</span> · Stills</p>
+        <h2 id="stills-4">Up close</h2>
+      </header>
+      <div class="wk-stills__grid">
+        <figure style="--ar:1.0000" data-reveal>
+          <a href="../media/works/lantern-detail.jpg" target="_blank" rel="noopener"><img src="../media/works/lantern-detail.jpg" width="2048" height="2048" alt="랜턴 상단의 계기판과 전구를 가까이 본 렌더" loading="lazy" decoding="async"></a>
+          <figcaption><span>DETAIL</span><span>↗</span></figcaption>
+        </figure>
+        <figure style="--ar:1.0000" data-reveal>
+          <a href="../media/works/lantern-front.jpg" target="_blank" rel="noopener"><img src="../media/works/lantern-front.jpg" width="2048" height="2048" alt="정면에서 직교 투영으로 본 랜턴 렌더" loading="lazy" decoding="async"></a>
+          <figcaption><span>FRONT · ORTHOGRAPHIC</span><span>↗</span></figcaption>
+        </figure>
+        <figure style="--ar:1.0000" data-reveal>
+          <a href="../media/works/lantern-studio.jpg" target="_blank" rel="noopener"><img src="../media/works/lantern-studio.jpg" width="2048" height="2048" alt="검은 배경의 랜턴 렌더" loading="lazy" decoding="async"></a>
+          <figcaption><span>STUDIO</span><span>↗</span></figcaption>
+        </figure>
+        <figure style="--ar:1.0000" data-reveal>
+          <a href="../media/works/lantern-studio-2.jpg" target="_blank" rel="noopener"><img src="../media/works/lantern-studio-2.jpg" width="2048" height="2048" alt="검은 배경에서 다른 각도로 본 랜턴 렌더" loading="lazy" decoding="async"></a>
+          <figcaption><span>STUDIO · ALTERNATE</span><span>↗</span></figcaption>
+        </figure>
+        <figure style="--ar:1.0000" data-reveal>
+          <a href="../media/works/lantern-wire.jpg" target="_blank" rel="noopener"><img src="../media/works/lantern-wire.jpg" width="2048" height="2048" alt="랜턴의 와이어프레임 렌더" loading="lazy" decoding="async"></a>
+          <figcaption><span>WIREFRAME</span><span>↗</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="wk-spec" aria-labelledby="spec-title">
+      <header class="wk-head">
+        <p class="wk-eyebrow"><span>05</span> · Spec</p>
+        <h2 id="spec-title">Sheet</h2>
+      </header>
+      <dl class="wk-sheet" data-reveal>
+        <div><dt>ROLE</dt><dd>Prop Artist</dd></div>
+        <div><dt>DURATION</dt><dd>37h · 1 week</dd></div>
+        <div><dt>POLY COUNT</dt><dd>~186k tris (scene)</dd></div>
+        <div><dt>TEXTURES</dt><dd>2K / 4K PBR</dd></div>
+        <div><dt>Tools</dt><dd>Maya · Substance Painter · V-Ray</dd></div>
+        <div><dt>Source</dt><dd><a class="wk-link" href="https://www.instagram.com/kakeekukeko/p/DF7SB5CzDtb/" target="_blank" rel="noopener"><span>Instagram</span><span aria-hidden="true">↗</span></a></dd></div>
+      </dl>
+    </section>
+
+    <nav class="wk-next" aria-label="다른 작업">
+      <a class="wk-next__all wk-link" href="../works.html"><span aria-hidden="true">←</span><span>All work</span></a>
+      <a class="wk-next__go" href="heavener.html">
+        <span class="wk-eyebrow">Next</span>
+        <strong>Heavener</strong>
+        <img src="../media/works/heavener-poster.jpg" alt="" loading="lazy" decoding="async">
+      </a>
+    </nav>
+  </main>
+
+  <footer class="wk-foot">
+    <span>Kakee / 3D &amp; Moving Image Artist</span>
+    <span>© 2026</span>
+  </footer>
+
+  <script src="work.js" defer></script>
+  <script type="module" src="work-viewer.js"></script>
+</body>
+</html>

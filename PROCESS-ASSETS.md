@@ -16,6 +16,16 @@
 - 렌더마다 위치가 다른 NEO TOKYO 챌린지 배지를 지웠습니다. 화면이 넘어갈 때 배지만 튀기 때문입니다. 배지가 있는 원본은 `public/media/works/`에 그대로 있고, 페이지의 Turnaround 구간은 원본을 씁니다.
 - 배경 밝기를 페이지 배경(#050505)에 맞췄습니다.
 
+## keychain
+
+| 파일 | 내용 | 원본 |
+|---|---|---|
+| `build-studio.jpg` | 스튜디오 렌더. 빌드 시퀀스 2단계 | `public/media/works/keychain.jpg` |
+
+`scripts/asset-prep/align-build-frames.py`가 만듭니다. 스튜디오 렌더만 와이어·Frutiger Aero 렌더보다 약 4% 넓게 찍혀 있어 1.0397배 확대하고 (10, 34)px 옮겨 같은 카메라에 맞췄습니다.
+
+Shinjuku, Field Lamp, Game Boy의 빌드 시퀀스는 렌더들이 이미 같은 카메라라 `public/media/works/`의 원본을 그대로 씁니다.
+
 ## 아직 없는 자료
 
 아래는 Soro-pc에만 있어서 수집하지 못했습니다. 만들어 넣지 않았습니다.
