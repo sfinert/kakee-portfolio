@@ -587,3 +587,5 @@ html:has(.stage-page), .stage-page { height: 100%; overflow: hidden; overscroll-
 .stage.corridor-pending .hero__field, .stage.corridor-pending .hero__cloud { visibility: hidden; }
 /* The station still waits hidden until it is decoded (stage.js), then fades in. */
 .backdrop.is-loading, .backdrop.is-loading.is-on { opacity: 0; transition: none; }
+/* Before stage.js runs, the Shinjuku variant keeps the Revenant hero (poster, corridor) unpainted. */
+html[data-hero="shinjuku"] .stage.pre .hero__stage { visibility: hidden; }
