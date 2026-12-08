@@ -51,7 +51,7 @@ npm run build
 - 공유 미리보기용 `og:` 주소와 `404.html`은 `https://sfinert.github.io/kakee-portfolio/` 기준입니다. 도메인을 옮기면 `index.html`, `works.html`, `404.html`의 주소를 함께 바꿉니다.
 
 - 홈은 60fps Revenant 영상에서 원본 Blender 카메라와 정렬한 실시간 복도로 전환됩니다. 복도 중앙의 Revenant 형상에서 샘플링한 24,000개 포인트가 커서와 사운드에 반응합니다. 소리 있는 자동재생이 차단되면 영상이 무음으로 시작하고 스피커 버튼으로 소리를 켤 수 있습니다.
-- Work는 총 14개이며 3D 12개, TouchDesigner 3개가 있습니다. 일부 작품은 두 분류에 포함됩니다. Nowhere2Run 내용은 Revenant 항목에 통합했습니다.
+- Work는 총 11개이며 3D 10개, AI 1개, TouchDesigner 2개가 있습니다. 일부 작품은 두 분류에 포함됩니다. Nowhere2Run 내용은 Revenant 항목에 통합했습니다.
 - Nyarlathotep은 `Project niala 2.obj`로 교체한 네 파트 모델입니다. Nyarlathotep, Field Lamp, Keychain, Game Controller, Jonglu, Guitar에 3D 뷰어가 있습니다. Keychain과 Game Controller의 완성 텍스처는 렌더 이미지에서 볼 수 있습니다.
 
 ## 3D 원본과 변환 도구
@@ -68,7 +68,7 @@ blender -b --factory-startup --disable-autoexec --python scripts/asset-prep/expo
 
 `exports/jonglu-scene.glb`는 `public/assets/jonglu.glb`에 대응합니다. Field Lamp를 다시 내보낼 때는 `export-work-models.py`에 입력 FBX와 출력 GLB 경로를 전달합니다. 변환 결과를 확인한 뒤 웹용 파일을 교체하고 다시 빌드합니다.
 
-Revenant 영상의 새 마스터가 나오면 아래 한 줄로 사이트의 Revenant 파일을 모두 다시 만듭니다. 본편(1080p), 포스터, 홈 배경 루프, loathe-hero 루프와 포스터, 사운드 분석 데이터가 대상입니다. 사이트가 쓰는 94.86초 구간은 사운드트랙을 맞춰 자동으로 찾고, `exports/revenant-check-*.jpg`에 이전·새 프레임을 나란히 남깁니다. 구간을 직접 정하려면 `--start <초>`를 붙입니다.
+Revenant 영상의 새 마스터가 나오면 아래 한 줄로 사이트의 Revenant 파일을 모두 다시 만듭니다. 본편(1080p), 휴대폰용 본편(720p), 포스터, 홈 배경 루프, loathe-hero 루프와 포스터, 사운드 분석 데이터가 대상입니다. 사이트가 쓰는 94.86초 구간은 사운드트랙을 맞춰 자동으로 찾고, `exports/revenant-check-*.jpg`에 이전·새 프레임을 나란히 남깁니다. 구간을 직접 정하려면 `--start <초>`를 붙입니다.
 
 ```shell
 node scripts/asset-prep/replace-revenant.cjs "/path/to/Revenant_4K_final.mp4"

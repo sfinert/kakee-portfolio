@@ -145,6 +145,10 @@ console.log('Encoding the film (this is the slow one)…');
 write('media/works/revenant.mp4', [...at(0), '-t', String(CUT_SECONDS), '-i', master, '-map', '0:v:0', '-map', '0:a:0?',
   '-vf', 'scale=1920:1080:flags=lanczos', ...x264(23, ['-maxrate', '2800k', '-bufsize', '5600k', '-g', '120']),
   '-c:a', 'aac', '-b:a', '128k', '-ar', '44100', '-ac', '2', '-map_metadata', '-1']);
+// The same cut for phones (hero-field.js picks it under 620px or with data saver): 720p30, same sound.
+write('media/works/revenant-mobile.mp4', [...at(0), '-t', String(CUT_SECONDS), '-i', master, '-map', '0:v:0', '-map', '0:a:0?',
+  '-vf', 'fps=30,scale=1280:720:flags=lanczos', ...x264(26, ['-maxrate', '1000k', '-bufsize', '2000k', '-g', '60']),
+  '-c:a', 'aac', '-b:a', '96k', '-ar', '44100', '-ac', '2', '-map_metadata', '-1']);
 write('media/works/revenant-poster.jpg', [...at(POSTER_AT), '-i', master, '-frames:v', '1', '-vf', 'scale=1600:900:flags=lanczos', '-q:v', '3']);
 
 console.log('Encoding the backdrop and loops…');

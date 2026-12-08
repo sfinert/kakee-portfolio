@@ -104,7 +104,7 @@ export const projectData = {
     hero: { layout: 'cover', video: 'media/stage/heavener.mp4', image: 'media/stage/heavener.jpg' },
     eyebrow: 'AUDIOVISUAL / FIREFLY × TOUCHDESIGNER',
     title: 'HEAVENER',
-    copy: '처음으로 생성형 도구를 활용해 본 작업입니다. 좋아하는 밴드의 음악을 들었을 때 떠오른 심상을 이미지와 영상으로 재현하고, TouchDesigner에 연결해 음악에 맞춘 작은 이펙트를 실험했습니다. Project credit: @invent_animate.',
+    copy: '밴드의 음악에서 떠오른 심상을 생성형 이미지와 영상으로 만들고, TouchDesigner로 음악에 반응시킨 오디오비주얼 실험입니다. Project credit: @invent_animate.',
     tools: ['ADOBE FIREFLY', 'TOUCHDESIGNER', 'AUDIOVISUAL', 'CREDIT: @INVENT_ANIMATE'],
     videos: [
       { src: 'media/works/heavener.mp4', poster: 'media/works/heavener-poster.jpg', label: 'HEAVENER · 00:28' },
@@ -117,7 +117,7 @@ export const projectData = {
     hero: { layout: 'cover', video: 'media/stage/revenant.mp4', image: 'media/stage/revenant.jpg' },
     eyebrow: 'AUDIOVISUAL / BLENDER × TOUCHDESIGNER',
     title: 'REVENANT',
-    copy: 'Loathe의 신곡을 처음 들었을 때 머릿속에 떠오른 이미지를 그대로 오디오비주얼 작업으로 만들었습니다. 장면은 Blender에서 만들고 라이팅을 패스별로 분리 렌더한 뒤, TouchDesigner로 가져와 음악에 반응하도록 엮었습니다. TouchDesigner를 배우면서 진행해 시행착오가 많았던 작업입니다.',
+    copy: 'Loathe의 신곡을 처음 들었을 때 머릿속에 떠오른 이미지를 그대로 오디오비주얼 작업으로 만들었습니다. 장면은 Blender에서 만들고 라이팅을 패스별로 분리 렌더한 뒤, TouchDesigner로 가져와 음악에 반응하도록 엮었습니다.',
     tools: ['BLENDER', 'LIGHTING PASSES', 'TOUCHDESIGNER', 'AUDIOVISUAL'],
     videos: [{ src: 'media/works/revenant.mp4', poster: 'media/works/revenant-poster.jpg', label: 'REVENANT · 01:35' }],
     source: 'https://www.instagram.com/kakeekukeko/reel/DdMRA8YJYF5/'

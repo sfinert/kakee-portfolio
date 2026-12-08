@@ -1,6 +1,6 @@
 # 포트폴리오 작품 반영 내역
 
-첫 화면과 Revenant 상세창은 같은 1280×720 MP4를 사용합니다. 홈에서는 전체 화면 영상을 낮은 음량으로 재생하고, 소리 있는 자동재생이 차단되면 무음으로 이어집니다. Work에는 작품 14개가 있습니다. Nowhere2Run과 Revenant는 하나의 Revenant 항목으로 정리했습니다.
+첫 화면과 Revenant 상세창은 같은 1920×1080 MP4를 사용합니다. 폭 620px 이하 화면과 데이터 절약 모드의 첫 화면은 같은 길이의 1280×720 버전(revenant-mobile.mp4)을 씁니다. 홈에서는 전체 화면 영상을 낮은 음량으로 재생하고, 소리 있는 자동재생이 차단되면 무음으로 이어집니다. Work에는 작품 11개가 있습니다. Nowhere2Run과 Revenant는 하나의 Revenant 항목으로 정리했습니다.
 
 Neo Tokyo Food Truck과 Classroom은 제공된 Maya Projects 폴더의 완성 렌더를 사용했습니다. 두 작품의 Instagram 게시물은 확인되지 않았습니다.
 
@@ -23,11 +23,12 @@ Heavener 상세창에서 영상 2개를 볼 수 있습니다.
 
 | 원본 | 사이트 파일 | 용량 | 연결 위치 |
 |---|---|---|---|
-| Revenant_fin.mov | public/media/works/revenant.mp4 | 90.71 MB | 첫 화면과 Revenant 상세창 |
+| Revenant_fin.mov | public/media/works/revenant.mp4 | 34.60 MB | 첫 화면과 Revenant 상세창 |
+| Revenant_fin.mov | public/media/works/revenant-mobile.mp4 | 13.03 MB | 휴대폰 첫 화면 |
 | mo.mov | public/media/works/mo.mp4 | 84.95 MB | mo 상세창 · 원본에 오디오 없음 |
 | heavener_td.mov | public/media/works/heavener-td.mp4 | 14.77 MB | Heavener 상세창 · TD 버전 |
 | heavener.mp4 | public/media/works/heavener.mp4 | 25.02 MB | Heavener 상세창 |
-| ACCUnreal_Ritual_KimSoyeon_수정본.mp4 | public/media/works/ritual.mp4 | 138.70 MB | Ritual 상세창 |
+| ACCUnreal_Ritual_KimSoyeon_수정본.mp4 | public/media/works/ritual.mp4 | 39.74 MB | Ritual 상세창 |
 | Rev_1.115.toe | public/assets/Rev_1.115.toe | 0.11 MB | Revenant 상세창 · 원본 다운로드 |
 
 영상은 H.264 MP4로 만들었으며 원본의 길이와 오디오 유무를 확인했습니다. mo 원본에는 오디오 트랙이 없습니다. 작품 상세창 영상은 방문자가 직접 시작합니다. 원본 파일은 기존 위치에 보존되어 있습니다.

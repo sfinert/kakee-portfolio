@@ -140,7 +140,7 @@ module.exports = {
       hero: { kind: 'cover', video: 'media/stage/heavener.mp4', poster: 'media/stage/heavener.jpg' },
       thumb: 'media/works/heavener-poster.jpg',
       lead: '음악을 들었을 때 떠오른 심상을 이미지와 영상으로.',
-      breakAfter: '작업입니다.',
+      breakAfter: '실험입니다.',
       sections: [
         {
           type: 'film', eyebrow: 'Film', heading: 'Two cuts',
