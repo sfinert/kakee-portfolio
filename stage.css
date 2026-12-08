@@ -354,6 +354,7 @@ html:has(.stage-page), .stage-page { height: 100%; overflow: hidden; overscroll-
 }
 .about__tools p { margin: 0 0 6px; color: var(--dim); }
 .about__tools ul { margin: 0; padding: 8px 0 0; border-top: 1px solid var(--rule); list-style: none; color: var(--ink); }
+.about__tools ul + p { margin-top: calc(var(--u) * 14); }
 
 /* 03 · 04 Reels */
 .reel__label {
@@ -505,6 +506,8 @@ html:has(.stage-page), .stage-page { height: 100%; overflow: hidden; overscroll-
   .about__tools { order: 2; margin-top: 10px; font-size: calc(var(--k) * 10px); line-height: 1.7; }
   .about__tools p { display: none; }
   .about__tools ul { display: flex; flex-wrap: wrap; gap: 0 12px; padding: 0; border: 0; color: var(--dim); }
+  /* The group names are hidden with the <p> here, so each row names itself. */
+  .about__tools ul::before { content: attr(data-label); color: var(--ink); }
   .cut--about { padding-bottom: calc(min(24vw, 20vh) * .88 + 10px); }
 
   .reel__label { flex-wrap: wrap; gap: 4px 10px; padding-right: 84px; font-size: calc(var(--k) * 10.5px); }

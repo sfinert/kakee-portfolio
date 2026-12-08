@@ -9,14 +9,14 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Kakee">
   <meta property="og:url" content="https://sfinert.github.io/kakee-portfolio/">
-  <meta property="og:title" content="Kakee — 3D · Motion · Interactive">
+  <meta property="og:title" content="Kakee — 3D &amp; Moving Image Artist">
   <meta property="og:description" content="이미지와 3D 장면을 인터랙티브한 움직임으로 확장합니다.">
   <meta property="og:image" content="https://sfinert.github.io/kakee-portfolio/media/loathe-poster-desktop.jpg">
   <meta property="og:image:width" content="1440">
   <meta property="og:image:height" content="810">
   <meta name="twitter:card" content="summary_large_image">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Kakee","jobTitle":"3D & Moving Image Artist","url":"https://sfinert.github.io/kakee-portfolio/","sameAs":["https://www.instagram.com/kakeekukeko/"],"knowsAbout":["3D environment art","Prop modeling","Audiovisual","TouchDesigner","Unreal Engine 5","Blender","Maya"]}</script>
-  <title>Kakee — 3D · Motion · Interactive</title>
+  <title>Kakee — 3D &amp; Moving Image Artist</title>
   <link rel="icon" href="mark.svg" type="image/svg+xml">
   <!-- The first-screen variant is picked before the first paint (stage.js reads it), so the Shinjuku variant never shows the Revenant poster while scripts load. -->
   <script>(function (root) { var asked = new URLSearchParams(location.search).get('hero'); var hero = asked === 'revenant' || asked === 'shinjuku' ? asked : location.hash === '#shinjuku' ? 'shinjuku' : 'revenant'; root.dataset.hero = hero; if (hero === 'revenant') { var link = document.createElement('link'); link.rel = 'preload'; link.as = 'image'; link.href = 'media/works/revenant-poster.jpg'; link.setAttribute('fetchpriority', 'high'); document.head.appendChild(link); } })(document.documentElement);</script>
@@ -53,7 +53,7 @@
   <main class="stage hero pre" id="stage" data-cut="film">
     <div class="hero__stage">
       <div class="hero__frame">
-        <video id="heroVideo" class="hero__video" data-src="media/works/revenant.mp4" poster="media/works/revenant-poster.jpg" loop playsinline preload="auto" aria-label="Loathe — Revenant 영상"></video>
+        <video id="heroVideo" class="hero__video" data-src="media/works/revenant.mp4" data-src-small="media/works/revenant-mobile.mp4" poster="media/works/revenant-poster.jpg" loop playsinline preload="auto" aria-label="Loathe — Revenant 영상"></video>
         <canvas id="heroField" class="hero__field" aria-hidden="true" hidden></canvas>
         <div class="word" aria-hidden="true"><span><i>K</i><i>a</i><i>k</i><i>e</i><i>e</i></span></div>
         <canvas id="heroCloud" class="hero__cloud" aria-hidden="true" hidden></canvas>
@@ -170,7 +170,11 @@
       <div class="about__tools m" data-in="up">
         <div class="mi">
           <p>Tools</p>
-          <ul><li>Blender</li><li>Maya</li><li>ZBrush</li><li>Substance Painter</li><li>Unreal Engine 5</li><li>TouchDesigner</li></ul>
+          <ul data-label="Tools"><li>Maya</li><li>Blender</li><li>Substance Painter</li><li>Unreal Engine 5</li></ul>
+          <p>AI</p>
+          <ul data-label="AI"><li>Midjourney</li><li>Higgsfield</li><li>ChatGPT</li><li>Claude</li></ul>
+          <p>Learning</p>
+          <ul data-label="Learning"><li>TouchDesigner</li><li>ZBrush</li></ul>
         </div>
       </div>
     </section>

@@ -157,7 +157,10 @@ function setupHero(hero) {
     wake() {
       if (awake) return;
       awake = true;
-      video.src = video.dataset.src;
+      // Phones and data-saver browsers get the 720p cut of the same film: same length and sound,
+      // so the points still follow REVENANT_HERO.bands, at about a third of the download.
+      const small = matchMedia('(max-width: 620px)').matches || navigator.connection?.saveData;
+      video.src = (small && video.dataset.srcSmall) || video.dataset.src;
       video.removeAttribute('data-src');
       syncPlayback();
       showField();
