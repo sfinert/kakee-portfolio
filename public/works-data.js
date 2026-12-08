@@ -82,8 +82,7 @@ export const projectData = {
     viewport: { src: 'assets/jonglu.glb', poster: 'media/works/jonglu-textured.jpg' },
     stills: [
       { src: 'media/works/jonglu-textured.jpg', label: 'TEXTURED RENDER', alt: '기와지붕과 나무 기둥, 난간에 텍스처를 입힌 종루 렌더' },
-      { src: 'media/works/jonglu.jpg', label: 'CLAY PREVIEW', alt: '기와지붕과 난간이 보이는 종루의 클레이 렌더' },
-      { src: 'media/works/jonglu-bell.jpg', label: 'BELL DETAIL · CLAY PREVIEW', alt: '고해상도 종 모델의 형태와 표면을 보여주는 클레이 렌더' }
+      { src: 'media/works/jonglu.jpg', label: 'CLAY PREVIEW', alt: '기와지붕과 난간이 보이는 종루의 클레이 렌더' }
     ]
   },
   nyarlathotep: {

@@ -12,7 +12,7 @@ Nyarlathotep 뷰어에는 새로 제공한 `Project niala 2.obj`를 최적화한
 |---|---|---|
 | Keychain | `assetsforexport.fbx` | Maya 원본 스튜디오, 컬러, 와이어 렌더 |
 | Game Controller | `scene.fbx` | Maya 원본, VHS, 텍스처·클레이 렌더 |
-| Jonglu | `jonglu_fin.fbx` | 종루와 `jong_high.obj` 기반 종 디테일을 새로 렌더 |
+| Jonglu | `jonglu_fin.fbx` | 종루를 새로 렌더. `jong_high.obj` 기반 종 클레이 컷은 미완성본이라 2026-12-08에 뺌 |
 | Guitar · Clay Study | `guitar_all.fbx` | Maya 원본 앞·뒤 클레이 렌더 |
 
 웹 뷰어는 원본 FBX에서 작업물의 형태를 살린 경량 GLB를 사용합니다. Keychain은 폴더폰과 키링, Game Controller는 방 배경을 제외한 콘솔과 소품을 표시합니다.

@@ -215,7 +215,6 @@ module.exports = {
       sections: [
         { type: 'viewer', note: '지붕과 구조를 돌려 볼 수 있습니다.' },
         { type: 'stills', eyebrow: 'Stills', heading: 'Clay to texture', layout: 'pair', items: [{ image: 'media/works/jonglu.jpg' }, { image: 'media/works/jonglu-textured.jpg' }] },
-        { type: 'stills', eyebrow: 'Detail', heading: 'The bell', layout: 'single', items: [{ image: 'media/works/jonglu-bell.jpg' }] },
         { type: 'spec' }
       ]
     }
