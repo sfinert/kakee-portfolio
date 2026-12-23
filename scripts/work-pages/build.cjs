@@ -96,7 +96,7 @@ function brief(page, data) {
       <p class="wk-eyebrow"><span>01</span> · Brief</p>
       <p class="wk-lead" data-reveal>${esc(page.lead)}</p>
       <div class="wk-brief__body" data-reveal>
-${paragraphs.map(text => `        <p>${esc(text)}</p>`).join('\n')}
+${paragraphs.map(text => `        <p>${esc(text)}</p>`).join('\n')}${page.notice ? `\n        <p class="wk-notice">${esc(page.notice)}</p>` : ''}
         <ul class="wk-tools" aria-label="사용 툴">
           ${tools.map(tool => `<li>${esc(tool)}</li>`).join('')}
         </ul>
@@ -298,6 +298,7 @@ function render(key, page, data) {
     <nav class="top-nav" aria-label="주요 메뉴">
       <a href="../index.html" class="nav-home">Home</a>
       <a href="../works.html" class="nav-work">Work</a>
+      <a href="../cv.html">CV</a>
       <a href="../index.html#about">About</a>
       <a class="contact-trigger" href="../index.html#contact">Let’s talk</a>
     </nav>

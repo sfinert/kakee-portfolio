@@ -345,6 +345,8 @@
 .wk-sheet dd { font-size: clamp(15px, 1.35vw, 19px); letter-spacing: -.025em; line-height: 1.5; }
 .wk-sheet dd li + li { margin-top: .35em; }
 
+.wk-brief__body .wk-notice { color: var(--dim); font-size: 13px; }
+
 /* ---- Onward ---- */
 .wk-next { display: grid; gap: clamp(30px, 5vw, 60px); margin-top: clamp(88px, 15vh, 190px); padding: 0 var(--gx); }
 .wk-next__all { width: fit-content; }

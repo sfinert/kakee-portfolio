@@ -7,7 +7,7 @@ const esbuild = process.platform === 'win32' && process.arch === 'x64'
 require('./work-pages/build.cjs');
 const root = path.resolve(__dirname, '..');
 const publicRoot = path.join(root, 'public');
-for (const [source, output] of [['index.html', 'OPEN-PORTFOLIO.html'], ['works.html', 'OPEN-WORKS.html']]) {
+for (const [source, output] of [['index.html', 'OPEN-PORTFOLIO.html'], ['works.html', 'OPEN-WORKS.html'], ['cv.html', 'OPEN-CV.html']]) {
   const html = fs.readFileSync(path.join(publicRoot, source), 'utf8');
   const portable = html
     .replace(/\s*<script type="importmap">.*?<\/script>/, '')
@@ -15,6 +15,7 @@ for (const [source, output] of [['index.html', 'OPEN-PORTFOLIO.html'], ['works.h
     .replace(/\s*<script type="module" src="(?:hero-field|station-space|classroom-space|stage).js"><\/script>/g, '')
     .replaceAll('href="index.html', 'href="OPEN-PORTFOLIO.html')
     .replaceAll('href="works.html', 'href="OPEN-WORKS.html')
+    .replaceAll('href="cv.html', 'href="OPEN-CV.html')
     .replace(/href="work\/([\w-]+\.html)/g, 'href="work/OPEN-$1');
   fs.writeFileSync(path.join(publicRoot, output), portable);
 }
@@ -27,7 +28,8 @@ for (const name of fs.readdirSync(workRoot).filter(name => name.endsWith('.html'
     .replace('<script type="module" src="work-viewer.js"></script>', '<script defer src="work-viewer-local.js"></script>')
     .replace(/href="(?!https?:|\.\.\/|#)([\w-]+\.html)/g, 'href="OPEN-$1')
     .replaceAll('href="../index.html', 'href="../OPEN-PORTFOLIO.html')
-    .replaceAll('href="../works.html', 'href="../OPEN-WORKS.html');
+    .replaceAll('href="../works.html', 'href="../OPEN-WORKS.html')
+    .replaceAll('href="../cv.html', 'href="../OPEN-CV.html');
   fs.writeFileSync(path.join(workRoot, 'OPEN-' + name), html);
 }
 fs.writeFileSync(path.join(root, 'OPEN-PORTFOLIO.html'), '<!doctype html><html lang="ko"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=public/OPEN-PORTFOLIO.html"><title>Kakee 포트폴리오 열기</title><a href="public/OPEN-PORTFOLIO.html">포트폴리오 열기</a></html>');

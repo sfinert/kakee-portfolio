@@ -7,7 +7,7 @@ const V = '?v=20261201'; // the tag main uses for the re-rendered food truck cli
 
 module.exports = {
   // The order of the Work grid; "Next" follows it and wraps around.
-  order: ['revenant', 'station', 'foodtruck', 'ritual', 'nyarlathotep', 'lantern', 'heavener', 'classroom', 'game-controller', 'keychain', 'jonglu'],
+  order: ['revenant', 'keychain', 'station', 'foodtruck', 'ritual', 'nyarlathotep', 'lantern', 'heavener', 'classroom', 'game-controller', 'jonglu'],
 
   pages: {
     revenant: {
@@ -17,6 +17,7 @@ module.exports = {
       thumb: 'media/works/revenant-poster.jpg',
       lead: '신곡을 처음 들었을 때 머릿속에 떠오른 이미지를 그대로.',
       breakAfter: '만들었습니다.',
+      notice: 'Loathe의 곡으로 만든 비공식 팬 작업입니다.',
       sections: [
         { type: 'film', eyebrow: 'Film', heading: 'Full length', videos: [{ src: 'media/works/revenant.mp4', ratio: [16, 9] }] },
         { type: 'spec' }
@@ -141,6 +142,7 @@ module.exports = {
       thumb: 'media/works/heavener-poster.jpg',
       lead: '음악을 들었을 때 떠오른 심상을 이미지와 영상으로.',
       breakAfter: '실험입니다.',
+      notice: 'Invent Animate의 곡으로 만든 비공식 팬 작업입니다.',
       sections: [
         {
           type: 'film', eyebrow: 'Film', heading: 'Two cuts',
@@ -191,11 +193,12 @@ module.exports = {
       hero: { kind: 'cover', image: 'media/works/keychain-alt.jpg', position: '50% 46%' },
       thumb: 'media/works/keychain-alt.jpg',
       lead: '어두운 스튜디오와 빛이 번지는 배경에서 각각.',
+      breakAfter: '렌더했습니다.',
       sections: [
         {
           type: 'build', heading: 'Wire to render', frame: 'scene',
           frames: [
-            { label: 'Wireframe', short: 'Wire', src: 'media/works/keychain-wire.jpg', note: '폴더폰과 작은 키링의 와이어프레임.' },
+            { label: 'Wireframe', short: 'Wire', src: 'media/works/keychain-wire.jpg', note: '폴더폰과 작은 키링의 와이어프레임. 모델 약 41k tris.' },
             { label: 'Studio', short: 'Studio', src: 'media/process/keychain/build-studio.jpg', from: 'media/works/keychain.jpg', note: '어두운 스튜디오에서 렌더한 버전.' },
             { label: 'Frutiger Aero', short: 'Aero', src: 'media/works/keychain-alt.jpg', note: '빛이 번지는 배경에서 렌더한 버전.' }
           ]
