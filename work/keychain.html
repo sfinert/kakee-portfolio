@@ -36,6 +36,7 @@
     <nav class="top-nav" aria-label="주요 메뉴">
       <a href="../index.html" class="nav-home">Home</a>
       <a href="../works.html" class="nav-work">Work</a>
+      <a href="../cv.html">CV</a>
       <a href="../index.html#about">About</a>
       <a class="contact-trigger" href="../index.html#contact">Let’s talk</a>
     </nav>
@@ -49,6 +50,12 @@
         <p class="wk-eyebrow"><span>Worlds &amp; Objects</span> · 3D / HARD SURFACE PROP</p>
         <h1 class="wk-title wk-title--long" id="wk-title"><span class="wk-line"><span>Frutiger Aero:</span></span><span class="wk-line"><span>Keychain</span></span></h1>
       </div>
+      <dl class="wk-facts">
+        <div><dt>ROLE</dt><dd>Prop Artist</dd></div>
+        <div><dt>POLY COUNT</dt><dd>~41k tris (model)</dd></div>
+        <div><dt>TEXTURES</dt><dd>UDIM · PBR</dd></div>
+        <div><dt>LOOKS</dt><dd>Studio / Frutiger Aero</dd></div>
+      </dl>
       <a class="wk-cue" href="#brief"><span>Scroll</span><i aria-hidden="true"></i></a>
     </section>
 
@@ -57,8 +64,9 @@
       <p class="wk-lead" data-reveal>어두운 스튜디오와 빛이 번지는 배경에서 각각.</p>
       <div class="wk-brief__body" data-reveal>
         <p>폴더폰과 작은 키링을 모델링하고, 어두운 스튜디오와 빛이 번지는 배경에서 각각 렌더했습니다.</p>
+        <p>같은 제품이 조명과 배경에 따라 어떻게 달라 보이는지 두 가지 무드로 보여 줍니다. 텍스처는 Substance Painter에서 UDIM으로 나누어 작업했습니다.</p>
         <ul class="wk-tools" aria-label="사용 툴">
-          <li>Maya</li><li>Prop modeling</li><li>Lighting</li>
+          <li>Maya</li><li>Substance Painter</li><li>V-Ray</li>
         </ul>
       </div>
     </section>
@@ -72,7 +80,7 @@
           <ol class="build__steps">
             <li data-step="0">
               <button type="button" data-goto="0.02"><b>01</b><span>Wireframe</span></button>
-              <p>폴더폰과 작은 키링의 와이어프레임.</p>
+              <p>폴더폰과 작은 키링의 와이어프레임. 모델 약 41k tris.</p>
             </li>
             <li data-step="1">
               <button type="button" data-goto="0.44"><b>02</b><span>Studio</span></button>
@@ -100,7 +108,7 @@
     </section>
 
     <!-- The shared 3D viewer (project-viewer.js); work-viewer.js loads the model when this comes near the screen. -->
-    <section class="wk-viewer" aria-labelledby="viewer-title" data-viewer='{"src":"../assets/keychain.glb","poster":"../media/works/keychain-alt.jpg","title":"FRUTIGER AERO: KEYCHAIN"}'>
+    <section class="wk-viewer" aria-labelledby="viewer-title" data-viewer='{"src":"../assets/keychain.glb","poster":"../media/works/keychain-alt.jpg","view":[0.2,1,0.45],"zoom":1.4,"title":"FRUTIGER AERO: KEYCHAIN"}'>
       <header class="wk-head">
         <p class="wk-eyebrow"><span>03</span> · Model</p>
         <h2 id="viewer-title">In the round</h2>
@@ -144,16 +152,20 @@
         <h2 id="spec-title">Sheet</h2>
       </header>
       <dl class="wk-sheet" data-reveal>
-        <div><dt>Tools</dt><dd>Maya · Prop modeling · Lighting</dd></div>
+        <div><dt>ROLE</dt><dd>Prop Artist</dd></div>
+        <div><dt>POLY COUNT</dt><dd>~41k tris (model)</dd></div>
+        <div><dt>TEXTURES</dt><dd>UDIM · PBR</dd></div>
+        <div><dt>LOOKS</dt><dd>Studio / Frutiger Aero</dd></div>
+        <div><dt>Tools</dt><dd>Maya · Substance Painter · V-Ray</dd></div>
       </dl>
     </section>
 
     <nav class="wk-next" aria-label="다른 작업">
       <a class="wk-next__all wk-link" href="../works.html"><span aria-hidden="true">←</span><span>All work</span></a>
-      <a class="wk-next__go" href="jonglu.html">
+      <a class="wk-next__go" href="station.html">
         <span class="wk-eyebrow">Next</span>
-        <strong>Jonglu</strong>
-        <img src="../media/works/jonglu-textured.jpg" alt="" loading="lazy" decoding="async">
+        <strong>Shinjuku, After Hours</strong>
+        <img src="../media/works/shinjuku-final.jpg" alt="" loading="lazy" decoding="async">
       </a>
     </nav>
   </main>

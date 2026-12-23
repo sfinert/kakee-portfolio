@@ -147,7 +147,7 @@ async function loadMatcap(name) {
   return texture;
 }
 
-export async function openProjectViewport({ src, poster, title, matcap }) {
+export async function openProjectViewport({ src, poster, title, matcap, view = [0.25, 0.17, 1], zoom = 1 }) {
   closeProjectViewport();
   const stage = document.querySelector('#viewportStage');
   const status = document.querySelector('#viewportStatus');
@@ -278,7 +278,7 @@ export async function openProjectViewport({ src, poster, title, matcap }) {
     state.controls = controls;
     controls.minDistance = 0.45;
     controls.maxDistance = 45;
-    const direction = new THREE.Vector3(0.25, 0.17, 1).normalize();
+    const direction = new THREE.Vector3(...view).normalize();
     const render = () => { if (active === state) renderer.render(scene, camera); };
     const resize = () => {
       if (active !== state) return;
@@ -291,7 +291,7 @@ export async function openProjectViewport({ src, poster, title, matcap }) {
     function resetView() {
       const halfFov = THREE.MathUtils.degToRad(camera.fov / 2);
       const fitAngle = Math.min(halfFov, Math.atan(Math.tan(halfFov) * camera.aspect));
-      camera.position.copy(direction).multiplyScalar((radius * 1.08) / Math.sin(fitAngle));
+      camera.position.copy(direction).multiplyScalar((radius * 1.08) / Math.sin(fitAngle) / zoom);
       controls.target.set(0, 0, 0);
       controls.update();
       render();

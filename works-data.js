@@ -47,9 +47,10 @@ export const projectData = {
     hero: { layout: 'split', image: 'media/works/keychain-alt.jpg' },
     eyebrow: '3D / HARD SURFACE PROP',
     title: 'FRUTIGER AERO: KEYCHAIN',
-    copy: '폴더폰과 작은 키링을 모델링하고, 어두운 스튜디오와 빛이 번지는 배경에서 각각 렌더했습니다.',
-    tools: ['MAYA', 'PROP MODELING', 'LIGHTING'],
-    viewport: { src: 'assets/keychain.glb', poster: 'media/works/keychain-alt.jpg' },
+    copy: '폴더폰과 작은 키링을 모델링하고, 어두운 스튜디오와 빛이 번지는 배경에서 각각 렌더했습니다. 같은 제품이 조명과 배경에 따라 어떻게 달라 보이는지 두 가지 무드로 보여 줍니다. 텍스처는 Substance Painter에서 UDIM으로 나누어 작업했습니다.',
+    tools: ['MAYA', 'SUBSTANCE PAINTER', 'V-RAY'],
+    specs: [['ROLE', 'Prop Artist'], ['POLY COUNT', '~41k tris (model)'], ['TEXTURES', 'UDIM · PBR'], ['LOOKS', 'Studio / Frutiger Aero']],
+    viewport: { src: 'assets/keychain.glb', poster: 'media/works/keychain-alt.jpg', view: [0.2, 1, 0.45], zoom: 1.4 },
     stills: [
       { src: 'media/works/keychain-alt.jpg', label: 'FRUTIGER AERO', alt: '구름 하늘과 비눗방울 배경에 떠 있는 폴더폰과 키링' },
       { src: 'media/works/keychain.jpg', label: 'STUDIO RENDER', alt: '푸른빛을 받는 폴더폰과 키링' },
