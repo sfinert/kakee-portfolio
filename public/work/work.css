@@ -152,6 +152,32 @@
   letter-spacing: -.055em;
 }
 .wk-brief__body { display: grid; grid-column: 7 / -1; gap: 1.2em; margin-top: clamp(40px, 7vw, 96px); color: var(--soft); font-size: 15px; line-height: 1.9; }
+/* The finished renders, small, in the columns the brief leaves empty. A click opens one across the screen. */
+.wk-finals { display: grid; grid-column: 1 / span 5; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; align-self: start; margin-top: clamp(40px, 7vw, 96px); padding-right: clamp(0px, 3vw, 48px); }
+.wk-final { position: relative; grid-column: span 3; display: block; padding: 0; border: 0; background: none; color: var(--ink); text-align: left; cursor: zoom-in; }
+.wk-final:first-child { grid-column: 1 / -1; }
+.wk-finals[data-count="2"] .wk-final { grid-column: span 3; }
+.wk-final img { display: block; width: 100%; height: auto; aspect-ratio: var(--ar); object-fit: cover; outline: 1px solid var(--rule); outline-offset: -1px; transition: filter .5s ease; }
+.wk-final:not(:first-child) img, .wk-finals[data-count="2"] .wk-final img { aspect-ratio: 1.5; }
+.wk-final__cap { display: flex; justify-content: space-between; gap: 12px; padding-top: 9px; color: var(--dim); font: 400 10.5px/1.4 var(--mono); letter-spacing: .07em; text-transform: uppercase; }
+.wk-final__cap span:last-child { color: var(--ink); opacity: 0; transition: opacity .3s ease; }
+.wk-final:not(:first-child) .wk-final__cap span:last-child, .wk-finals[data-count="2"] .wk-final__cap span:last-child { display: none; }
+.wk-final:hover img, .wk-final:focus-visible img { filter: brightness(1.14); }
+.wk-final:hover .wk-final__cap span:last-child, .wk-final:focus-visible .wk-final__cap span:last-child { opacity: 1; }
+.wk-final:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
+.wk-finals + .wk-brief__body { grid-row: 3; align-self: start; }
+.wk-finals { grid-row: 3; }
+
+/* The full-screen view those thumbnails open. */
+.wk-full { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: #020203; color: var(--ink); overflow: hidden; }
+.wk-full::backdrop { background: #020203; }
+.wk-full__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; cursor: zoom-out; }
+.wk-full__bar { position: absolute; inset: auto 0 0; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px var(--gx) max(14px, env(safe-area-inset-bottom)); background: linear-gradient(180deg, transparent, rgba(2, 2, 3, .78)); font: 400 10.5px/1.4 var(--mono); letter-spacing: .07em; text-transform: uppercase; pointer-events: none; }
+.wk-full__bar > * { pointer-events: auto; }
+.wk-full__nav { display: flex; gap: 6px; }
+.wk-full button { padding: 9px 13px 8px; border: 1px solid var(--rule); border-radius: 999px; background: rgba(2, 2, 3, .5); color: var(--ink); font: inherit; letter-spacing: inherit; text-transform: inherit; }
+.wk-full button:hover { border-color: var(--ink); }
+.wk-full__close { position: absolute; top: max(14px, env(safe-area-inset-top)); right: var(--gx); }
 .wk-tools { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
 .wk-tools li { padding: 7px 11px 6px; border: 1px solid var(--rule); border-radius: 999px; color: var(--ink); font: 400 10.5px/1 var(--mono); letter-spacing: .07em; text-transform: uppercase; }
 
@@ -364,7 +390,10 @@
   .wk-cue { display: none; }
   .wk-hero--figure .wk-hero__media { inset: 4% 0 auto; width: 100%; height: auto; }
   .wk-head { grid-template-columns: minmax(0, 1fr); }
-  .wk-lead, .wk-brief__body { grid-column: 1 / -1; }
+  .wk-lead, .wk-brief__body, .wk-finals { grid-column: 1 / -1; }
+  .wk-finals { grid-row: auto; order: 2; padding-right: 0; margin-top: 34px; }
+  .wk-finals + .wk-brief__body { grid-row: auto; }
+  .wk-final__cap span:last-child { opacity: 1; }
   .js .build { height: 400vh; }
   .js .build[data-frames="2"] { height: 300vh; }
   .js .build__pin { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); align-items: start; gap: 16px; padding: 82px var(--gx) 14px; }

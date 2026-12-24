@@ -30,6 +30,7 @@ module.exports = {
       group: 'Worlds & Objects',
       hero: { kind: 'cover', image: 'media/works/shinjuku-final-4k.jpg' },
       thumb: 'media/works/shinjuku-final.jpg',
+      finals: [{ image: 'media/works/shinjuku-final.jpg', full: 'media/works/shinjuku-final-4k.jpg', label: 'Final render' }],
       lead: '사진과 최대한 비슷한 실사풍 텍스처를 목표로.',
       breakAfter: '작업했습니다.',
       sections: [
@@ -52,6 +53,7 @@ module.exports = {
       hero: { kind: 'cover', video: 'media/stage/foodtruck.mp4' + V, poster: 'media/stage/foodtruck.jpg' + V },
       og: 'media/works/food-truck-ue5-poster.jpg',
       thumb: 'media/works/food-truck-final.jpg',
+      finals: [{ image: 'media/works/food-truck-final.jpg', label: 'Final render' }, 'media/works/food-truck-front.jpg', 'media/works/food-truck-back.jpg'],
       lead: '간단한 핸드 드로잉이던 컨셉을, 기계적으로 개연성 있는 구조로.',
       breakAfter: '집중했습니다.',
       tools: ['Maya', 'ZBrush', 'Substance Painter', 'Photoshop', 'V-Ray', 'Unreal Engine 5'], // the copy names Photoshop; the dialog's list leaves it out
@@ -115,6 +117,7 @@ module.exports = {
       group: 'Worlds & Objects',
       hero: { kind: 'cover', image: 'media/works/lantern-desert.jpg' },
       thumb: 'media/works/lantern-desert.jpg',
+      finals: [{ image: 'media/works/lantern-desert.jpg', label: 'Final render' }, 'media/works/lantern-studio.jpg'],
       lead: '근접 샷에서도 고해상도를 유지하도록.',
       breakAfter: '프롭 에셋입니다.',
       sections: [
@@ -157,6 +160,7 @@ module.exports = {
       group: 'Worlds & Objects',
       hero: { kind: 'band', image: 'media/works/classroom-blue.jpg' },
       thumb: 'media/works/classroom-blue.jpg',
+      finals: ['media/works/classroom-blue.jpg', 'media/works/classroom-green.jpg'],
       lead: '여러 컨셉을 섞어, 상상한 무속적인 교실을 새로.',
       sections: [
         { type: 'stills', eyebrow: 'Lighting', heading: 'Second light', layout: 'single', items: [{ image: 'media/works/classroom-green.jpg' }] },
@@ -170,6 +174,7 @@ module.exports = {
       group: 'Worlds & Objects',
       hero: { kind: 'cover', image: 'media/works/game-controller.jpg', position: '50% 64%' },
       thumb: 'media/works/game-controller.jpg',
+      finals: [{ image: 'media/works/game-controller.jpg', label: 'Final render' }, 'media/works/game-controller-vhs.jpg'],
       lead: '원본 조명 렌더와 VHS 효과를 더한 버전을 함께.',
       sections: [
         {
@@ -192,6 +197,7 @@ module.exports = {
       group: 'Worlds & Objects',
       hero: { kind: 'cover', image: 'media/works/keychain-alt.jpg', position: '50% 46%' },
       thumb: 'media/works/keychain-alt.jpg',
+      finals: ['media/works/keychain-alt.jpg', 'media/works/keychain.jpg'],
       lead: '어두운 스튜디오와 빛이 번지는 배경에서 각각.',
       breakAfter: '렌더했습니다.',
       sections: [
@@ -214,6 +220,7 @@ module.exports = {
       group: 'Worlds & Objects',
       hero: { kind: 'cover', image: 'media/works/jonglu-textured.jpg' },
       thumb: 'media/works/jonglu-textured.jpg',
+      finals: [{ image: 'media/works/jonglu-textured.jpg', label: 'Final render' }],
       lead: '기와지붕, 계단과 난간, 내부에 걸린 종까지.',
       sections: [
         { type: 'viewer', note: '지붕과 구조를 돌려 볼 수 있습니다.' },
