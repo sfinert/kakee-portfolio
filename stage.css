@@ -519,7 +519,7 @@ html:has(.stage-page), .stage-page { height: 100%; overflow: hidden; overscroll-
   .reel__meta { margin: 8px 0 0; }
   .reel__cards { gap: 8px; margin-top: 10px; margin-right: calc(18px - var(--rail)); }
   .reel__cards li { flex: 1 1 0; min-width: 0; }
-  .card { width: auto; }
+  .card, .reel__cards:has(li:nth-child(4)) .card { width: auto; }
   .card__cap { display: block; padding-top: 6px; font-size: calc(var(--k) * 11px); }
   .card__no { display: none; }
 

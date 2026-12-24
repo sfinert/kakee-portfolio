@@ -100,6 +100,41 @@
   const films = [...document.querySelectorAll('video[data-film]')];
   films.forEach(film => film.addEventListener('play', () => films.forEach(other => { if (other !== film) other.pause(); })));
 
+  // ---- The small final renders beside the brief open across the whole screen. ----
+  const finals = [...document.querySelectorAll('.wk-final')];
+  if (finals.length && 'showModal' in HTMLDialogElement.prototype) {
+    const view = document.createElement('dialog');
+    view.className = 'wk-full';
+    view.setAttribute('aria-label', '최종 렌더 전체 화면');
+    view.innerHTML = '<img class="wk-full__img" alt=""><button class="wk-full__close" type="button">Close ✕</button>'
+      + '<div class="wk-full__bar"><span class="wk-full__label"></span><div class="wk-full__nav"><button type="button" data-step="-1" aria-label="이전 이미지">←</button><button type="button" data-step="1" aria-label="다음 이미지">→</button></div></div>';
+    document.body.appendChild(view);
+    const picture = view.querySelector('.wk-full__img');
+    const label = view.querySelector('.wk-full__label');
+    const nav = view.querySelector('.wk-full__nav');
+    let at = 0;
+    const show = index => {
+      at = (index + finals.length) % finals.length;
+      const from = finals[at];
+      picture.src = from.dataset.full;
+      picture.alt = from.querySelector('img').alt;
+      label.textContent = finals.length > 1 ? `${from.dataset.label} · ${at + 1} / ${finals.length}` : from.dataset.label;
+    };
+    nav.hidden = finals.length < 2;
+    finals.forEach((button, index) => button.addEventListener('click', () => { show(index); view.showModal(); }));
+    picture.addEventListener('click', () => view.close());
+    view.querySelector('.wk-full__close').addEventListener('click', () => view.close());
+    nav.addEventListener('click', event => {
+      const step = event.target.closest('[data-step]');
+      if (step) show(at + Number(step.dataset.step));
+    });
+    view.addEventListener('keydown', event => {
+      if (finals.length < 2) return;
+      if (event.key === 'ArrowRight') show(at + 1);
+      if (event.key === 'ArrowLeft') show(at - 1);
+    });
+  }
+
   // ---- Blocks rise in once. ----
   const blocks = [...document.querySelectorAll('[data-reveal]')];
   if ('IntersectionObserver' in window && !calm) {
