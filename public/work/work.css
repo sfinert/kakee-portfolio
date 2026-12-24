@@ -151,6 +151,8 @@
   font: 500 clamp(27px, 4.5vw, 70px)/1.2 var(--sans);
   letter-spacing: -.055em;
 }
+/* One line under the headline, saying what the work is. */
+.wk-sub { grid-column: 1 / span 8; margin-top: clamp(14px, 1.7vw, 26px); color: var(--soft); font: 400 clamp(15px, 1.55vw, 22px)/1.55 var(--sans); letter-spacing: -.025em; }
 .wk-brief__body { display: grid; grid-column: 7 / -1; gap: 1.2em; margin-top: clamp(40px, 7vw, 96px); color: var(--soft); font-size: 15px; line-height: 1.9; }
 /* The finished renders, small, in the columns the brief leaves empty. A click opens one across the screen. */
 .wk-finals { display: grid; grid-column: 1 / span 5; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; align-self: start; margin-top: clamp(40px, 7vw, 96px); padding-right: clamp(0px, 3vw, 48px); }
@@ -165,8 +167,7 @@
 .wk-final:hover img, .wk-final:focus-visible img { filter: brightness(1.14); }
 .wk-final:hover .wk-final__cap span:last-child, .wk-final:focus-visible .wk-final__cap span:last-child { opacity: 1; }
 .wk-final:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
-.wk-finals + .wk-brief__body { grid-row: 3; align-self: start; }
-.wk-finals { grid-row: 3; }
+.wk-finals + .wk-brief__body { align-self: start; }
 
 /* The full-screen view those thumbnails open. */
 .wk-full { width: 100vw; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: #020203; color: var(--ink); overflow: hidden; }
@@ -390,9 +391,8 @@
   .wk-cue { display: none; }
   .wk-hero--figure .wk-hero__media { inset: 4% 0 auto; width: 100%; height: auto; }
   .wk-head { grid-template-columns: minmax(0, 1fr); }
-  .wk-lead, .wk-brief__body, .wk-finals { grid-column: 1 / -1; }
-  .wk-finals { grid-row: auto; order: 2; padding-right: 0; margin-top: 34px; }
-  .wk-finals + .wk-brief__body { grid-row: auto; }
+  .wk-lead, .wk-sub, .wk-brief__body, .wk-finals { grid-column: 1 / -1; }
+  .wk-finals { order: 2; padding-right: 0; margin-top: 34px; }
   .wk-final__cap span:last-child { opacity: 1; }
   .js .build { height: 400vh; }
   .js .build[data-frames="2"] { height: 300vh; }

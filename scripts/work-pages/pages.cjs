@@ -6,8 +6,9 @@
 const V = '?v=20261201'; // the tag main uses for the re-rendered food truck clips
 
 module.exports = {
+  // In each page: lead is the Brief's headline, written like a title; sub is the one line under it, ending on a noun.
   // The order of the Work grid; "Next" follows it and wraps around.
-  order: ['revenant', 'keychain', 'station', 'foodtruck', 'ritual', 'nyarlathotep', 'lantern', 'heavener', 'classroom', 'game-controller', 'jonglu'],
+  order: ['foodtruck', 'station', 'ritual', 'keychain', 'lantern', 'classroom', 'revenant', 'game-controller', 'jonglu', 'heavener', 'nyarlathotep'],
 
   pages: {
     revenant: {
@@ -15,7 +16,8 @@ module.exports = {
       group: 'Moving Image',
       hero: { kind: 'cover', video: 'media/stage/revenant.mp4', poster: 'media/stage/revenant.jpg' },
       thumb: 'media/works/revenant-poster.jpg',
-      lead: '신곡을 처음 들었을 때 머릿속에 떠오른 이미지를 그대로.',
+      lead: '처음 들은 순간의 잔상.',
+      sub: 'Loathe의 신곡을 처음 들었을 때 떠오른 이미지를 그대로 옮긴 오디오비주얼',
       breakAfter: '만들었습니다.',
       notice: 'Loathe의 곡으로 만든 비공식 팬 작업입니다.',
       sections: [
@@ -31,7 +33,8 @@ module.exports = {
       hero: { kind: 'cover', image: 'media/works/shinjuku-final-4k.jpg' },
       thumb: 'media/works/shinjuku-final.jpg',
       finals: [{ image: 'media/works/shinjuku-final.jpg', full: 'media/works/shinjuku-final-4k.jpg', label: 'Final render' }],
-      lead: '사진과 최대한 비슷한 실사풍 텍스처를 목표로.',
+      lead: '막차가 떠난 뒤의 승강장.',
+      sub: '사진에 최대한 가까운 실사풍 텍스처를 목표로 한 환경 스터디',
       breakAfter: '작업했습니다.',
       sections: [
         {
@@ -54,7 +57,8 @@ module.exports = {
       og: 'media/works/food-truck-ue5-poster.jpg',
       thumb: 'media/works/food-truck-final.jpg',
       finals: [{ image: 'media/works/food-truck-final.jpg', label: 'Final render' }, 'media/works/food-truck-front.jpg', 'media/works/food-truck-back.jpg'],
-      lead: '간단한 핸드 드로잉이던 컨셉을, 기계적으로 개연성 있는 구조로.',
+      lead: '기계가 된 손그림.',
+      sub: '간단한 핸드 드로잉 컨셉을 기계적으로 개연성 있는 구조로 발전시킨 푸드트럭',
       breakAfter: '집중했습니다.',
       tools: ['Maya', 'ZBrush', 'Substance Painter', 'Photoshop', 'V-Ray', 'Unreal Engine 5'], // the copy names Photoshop; the dialog's list leaves it out
       sections: [
@@ -92,7 +96,8 @@ module.exports = {
       group: 'Moving Image',
       hero: { kind: 'band', video: 'media/stage/ritual.mp4', poster: 'media/stage/ritual.jpg', ratio: [4, 1] },
       thumb: 'media/works/ritual-poster.jpg',
-      lead: '데이터가 하나의 의식처럼 반복되고 갱신되는 순간.',
+      lead: '의식이 된 데이터.',
+      sub: '데이터가 하나의 의식처럼 반복되고 갱신되는 순간을 그린 영상',
       breakAfter: '표현했습니다.',
       sections: [
         { type: 'film', eyebrow: 'Film', heading: 'Full length', videos: [{ src: 'media/works/ritual.mp4', ratio: [4, 1] }] },
@@ -105,7 +110,8 @@ module.exports = {
       group: 'Worlds & Objects',
       hero: { kind: 'figure', image: 'media/nyarlathotep.jpg' },
       thumb: 'media/nyarlathotep.jpg',
-      lead: '이유 없이 밀려오는 불안정한 감각을 조형으로.',
+      lead: '형태를 얻은 불안.',
+      sub: '이유 없이 밀려오는 불안정한 감각을 조형으로 해석한 입체 스터디',
       sections: [
         { type: 'viewer', note: 'Nomad Sculpt에서 작업할 때의 클레이 매트캡 그대로 돌려 볼 수 있습니다.' },
         { type: 'spec' }
@@ -118,7 +124,8 @@ module.exports = {
       hero: { kind: 'cover', image: 'media/works/lantern-desert.jpg' },
       thumb: 'media/works/lantern-desert.jpg',
       finals: [{ image: 'media/works/lantern-desert.jpg', label: 'Final render' }, 'media/works/lantern-studio.jpg'],
-      lead: '근접 샷에서도 고해상도를 유지하도록.',
+      lead: '가까이 볼수록 선명한 랜턴.',
+      sub: 'UDIM 워크플로우로 근접 샷에서도 고해상도를 유지한 프롭 에셋',
       breakAfter: '프롭 에셋입니다.',
       sections: [
         {
@@ -143,7 +150,8 @@ module.exports = {
       group: 'Moving Image',
       hero: { kind: 'cover', video: 'media/stage/heavener.mp4', poster: 'media/stage/heavener.jpg' },
       thumb: 'media/works/heavener-poster.jpg',
-      lead: '음악을 들었을 때 떠오른 심상을 이미지와 영상으로.',
+      lead: '음악이 남긴 심상.',
+      sub: '밴드의 음악에서 떠오른 심상을 생성형 이미지와 영상으로 옮긴 오디오비주얼 실험',
       breakAfter: '실험입니다.',
       notice: 'Invent Animate의 곡으로 만든 비공식 팬 작업입니다.',
       sections: [
@@ -161,7 +169,8 @@ module.exports = {
       hero: { kind: 'band', image: 'media/works/classroom-blue.jpg' },
       thumb: 'media/works/classroom-blue.jpg',
       finals: ['media/works/classroom-blue.jpg', 'media/works/classroom-green.jpg'],
-      lead: '여러 컨셉을 섞어, 상상한 무속적인 교실을 새로.',
+      lead: '무속이 스며든 교실.',
+      sub: '여러 컨셉을 섞어 새로 상상한 교실 환경',
       sections: [
         { type: 'stills', eyebrow: 'Lighting', heading: 'Second light', layout: 'single', items: [{ image: 'media/works/classroom-green.jpg' }] },
         { type: 'spec' }
@@ -175,7 +184,8 @@ module.exports = {
       hero: { kind: 'cover', image: 'media/works/game-controller.jpg', position: '50% 64%' },
       thumb: 'media/works/game-controller.jpg',
       finals: [{ image: 'media/works/game-controller.jpg', label: 'Final render' }, 'media/works/game-controller-vhs.jpg'],
-      lead: '원본 조명 렌더와 VHS 효과를 더한 버전을 함께.',
+      lead: 'VHS에 담긴 방.',
+      sub: '원본 조명 렌더와 VHS 효과 버전으로 함께 보는 소품 공간',
       sections: [
         {
           type: 'build', heading: 'Wire to tape', frame: 'scene',
@@ -198,7 +208,8 @@ module.exports = {
       hero: { kind: 'cover', image: 'media/works/keychain-alt.jpg', position: '50% 46%' },
       thumb: 'media/works/keychain-alt.jpg',
       finals: ['media/works/keychain-alt.jpg', 'media/works/keychain.jpg'],
-      lead: '어두운 스튜디오와 빛이 번지는 배경에서 각각.',
+      lead: '한 제품, 두 개의 빛.',
+      sub: '어두운 스튜디오와 빛이 번지는 배경, 두 가지 무드로 렌더한 폴더폰과 키링',
       breakAfter: '렌더했습니다.',
       sections: [
         {
@@ -221,7 +232,8 @@ module.exports = {
       hero: { kind: 'cover', image: 'media/works/jonglu-textured.jpg' },
       thumb: 'media/works/jonglu-textured.jpg',
       finals: [{ image: 'media/works/jonglu-textured.jpg', label: 'Final render' }],
-      lead: '기와지붕, 계단과 난간, 내부에 걸린 종까지.',
+      lead: '종을 품은 누각.',
+      sub: '기와지붕, 계단과 난간, 내부에 걸린 종까지 모델링한 종루',
       sections: [
         { type: 'viewer', note: '지붕과 구조를 돌려 볼 수 있습니다.' },
         { type: 'stills', eyebrow: 'Stills', heading: 'Clay to texture', layout: 'pair', items: [{ image: 'media/works/jonglu.jpg' }, { image: 'media/works/jonglu-textured.jpg' }] },

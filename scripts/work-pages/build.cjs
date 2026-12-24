@@ -115,7 +115,7 @@ function brief(page, data) {
   return `    <section class="wk-brief" id="brief" aria-label="작업 소개">
       <p class="wk-eyebrow"><span>01</span> · Brief</p>
       <p class="wk-lead" data-reveal>${esc(page.lead)}</p>
-${finals(page, data)}      <div class="wk-brief__body" data-reveal>
+${page.sub ? `      <p class="wk-sub" data-reveal>${esc(page.sub)}</p>\n` : ''}${finals(page, data)}      <div class="wk-brief__body" data-reveal>
 ${paragraphs.map(text => `        <p>${esc(text)}</p>`).join('\n')}${page.notice ? `\n        <p class="wk-notice">${esc(page.notice)}</p>` : ''}
         <ul class="wk-tools" aria-label="사용 툴">
           ${tools.map(tool => `<li>${esc(tool)}</li>`).join('')}
