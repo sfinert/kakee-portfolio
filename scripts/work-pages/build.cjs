@@ -90,6 +90,7 @@ ${facts ? `      <dl class="wk-facts">\n${facts}\n      </dl>\n` : ''}      <a c
 
 // The finished renders, small, beside the brief. A click opens one across the whole screen (work.js).
 // pages.cjs lists them as `finals`: a path, or { image, full, label } when the full-screen file is a larger one.
+// whole: true shows the picture uncropped, for an object on plain black.
 function finals(page, data) {
   const items = (page.finals || []).map(item => (typeof item === 'string' ? { image: item } : item));
   if (!items.length) return '';
@@ -97,7 +98,7 @@ function finals(page, data) {
     const still = (data.stills || []).find(entry => entry.src === bare(item.image)) || {};
     const label = item.label || still.label || 'Final render';
     const [width, height] = imageSize(check(item.image));
-    return `        <button class="wk-final" type="button" data-full="${up(check(item.full || item.image))}" data-label="${attr(label)}" style="--ar:${(width / height).toFixed(4)}" aria-label="${attr(label)} 전체 화면으로 보기">
+    return `        <button class="wk-final${item.whole ? ' wk-final--whole' : ''}" type="button" data-full="${up(check(item.full || item.image))}" data-label="${attr(label)}" style="--ar:${(width / height).toFixed(4)}" aria-label="${attr(label)} 전체 화면으로 보기">
           <img src="${up(item.image)}" width="${width}" height="${height}" alt="${attr(still.alt || label)}" loading="lazy" decoding="async">
           <span class="wk-final__cap"><span>${esc(label)}</span><span aria-hidden="true">Full screen ↗</span></span>
         </button>`;

@@ -18,6 +18,7 @@
 .work-item--c3 { grid-column: span 3; }
 .work-item--c4 { grid-column: span 4; }
 .work-item--c5 { grid-column: span 5; }
+.work-item--c6 { grid-column: span 6; }
 .work-item--c7 { grid-column: span 7; }
 .work-item--band { grid-column: 1 / -1; }
 .work-item > a { display: block; }

@@ -119,7 +119,7 @@ module.exports = {
       group: 'Worlds & Objects',
       hero: { kind: 'cover', image: 'media/works/lantern-desert.jpg' },
       thumb: 'media/works/lantern-desert.jpg',
-      finals: [{ image: 'media/works/lantern-desert.jpg', label: 'Final render' }, 'media/works/lantern-studio.jpg'],
+      finals: [{ image: 'media/works/lantern-desert.jpg', label: 'Final render' }, { image: 'media/works/lantern-front.jpg', label: 'Studio render', whole: true }],
       sub: 'Barou Lamps의 스팀펑크 랜턴을 사진 레퍼런스로 재현하고, UDIM으로 근접 샷에서도 고해상도를 유지한 하드서피스 프롭',
       breakAfter: '프롭 에셋입니다.',
       sections: [
