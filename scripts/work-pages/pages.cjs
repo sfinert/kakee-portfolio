@@ -223,7 +223,7 @@ module.exports = {
       hero: { kind: 'cover', image: 'media/works/jonglu-textured.jpg' },
       thumb: 'media/works/jonglu-textured.jpg',
       finals: [{ image: 'media/works/jonglu-textured.jpg', label: 'Final render' }],
-      sub: '게임 개발 동아리 Nachal에 단기 참여하며, 기와지붕부터 내부의 종까지 모델링하고 텍스처링한 종루 에셋',
+      sub: '게임 개발 동아리 Timelabs에 단기 참여하며, 기와지붕부터 내부의 종까지 모델링하고 텍스처링한 종루 에셋',
       sections: [
         { type: 'viewer', note: '지붕과 구조를 돌려 볼 수 있습니다.' },
         { type: 'stills', eyebrow: 'Stills', heading: 'Clay to texture', layout: 'pair', items: [{ image: 'media/works/jonglu.jpg' }, { image: 'media/works/jonglu-textured.jpg' }] },
