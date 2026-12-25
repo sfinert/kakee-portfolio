@@ -3,7 +3,7 @@ import { projectData } from './works-data.js';
 // Works marked data-private stay off the page unless it is opened with ?private.
 // This only hides them from the listing: the files are still in the public repository.
 if (!new URLSearchParams(location.search).has('private')) {
-  document.querySelectorAll('.work-card[data-private]').forEach(card => card.remove());
+  document.querySelectorAll('.work-item[data-private]').forEach(card => card.remove());
 }
 
 const contactDialog = document.querySelector('#contactDialog');
@@ -41,47 +41,52 @@ export function showProject(key, origin, { history: mode = 'push' } = {}) {
   else location.assign(page);
 }
 
-document.querySelectorAll('.work-card__button[data-project], .work-card[data-project] .work-card__button').forEach(button => {
-  button.addEventListener('click', () => showProject(button.closest('.work-card').dataset.project, button));
-});
-
-// Number every card in order, so the sequence has no gaps.
-document.querySelectorAll('.work-card[data-project]').forEach((card, index) => {
-  const overlay = card.querySelector('.work-card__overlay');
-  if (!overlay) return;
-  let number = overlay.querySelector('.work-card__number');
-  if (!number) overlay.append(number = Object.assign(document.createElement('span'), { className: 'work-card__number' }));
-  number.textContent = String(index + 1).padStart(2, '0');
-});
-
-const categoryLinks = [...document.querySelectorAll('.work-category-link[data-filter]')];
+const categoryLinks = [...document.querySelectorAll('.work-filter[data-filter]')];
 if (categoryLinks.length) {
-  const workCards = [...document.querySelectorAll('.work-card[data-categories]')];
-  const workTitle = document.querySelector('#work-title');
-  const workCount = document.querySelector('.work-count');
-  const cardsByCategory = new Map();
+  const grid = document.querySelector('#workGrid');
+  const items = [...grid.querySelectorAll('.work-item')];
+  const title = document.querySelector('#work-title');
+  const count = document.querySelector('.work-count');
+  const matching = filter => items.filter(item => filter === 'all' || item.dataset.categories.split(/\s+/).includes(filter));
 
-  categoryLinks.forEach(link => {
-    const filter = link.dataset.filter;
-    const matches = workCards.filter(card => filter === 'all' || card.dataset.categories.split(/\s+/).includes(filter));
-    cardsByCategory.set(link, new Set(matches));
-    link.querySelector('.work-category-count').textContent = String(matches.length).padStart(2, '0');
-  });
+  categoryLinks.forEach(link => { link.querySelector('sup').textContent = matching(link.dataset.filter).length; });
 
-  function showCategoryFromLocation() {
-    const active = categoryLinks.find(link => link.hash === window.location.hash) || categoryLinks[0];
-    const matches = cardsByCategory.get(active);
-    categoryLinks.forEach(link => {
-      if (link === active) link.setAttribute('aria-current', 'true');
-      else link.removeAttribute('aria-current');
-    });
-    workCards.forEach(card => { card.hidden = !matches.has(card); });
-    workTitle.textContent = active.dataset.categoryTitle;
-    workCount.textContent = `${String(matches.size).padStart(2, '0')} PROJECTS`;
+  function showCategory() {
+    const active = categoryLinks.find(link => link.hash === location.hash) || categoryLinks[0];
+    const shown = matching(active.dataset.filter);
+    categoryLinks.forEach(link => link.toggleAttribute('aria-current', link === active));
+    active.setAttribute('aria-current', 'true');
+    // The composed rows only fit the full list; a filtered list falls back to an even grid.
+    grid.classList.toggle('is-filtered', active.dataset.filter !== 'all');
+    items.forEach(item => { item.hidden = !shown.includes(item); });
+    title.textContent = active.dataset.categoryTitle;
+    count.textContent = `${shown.length}개 작품`;
   }
 
-  window.addEventListener('hashchange', showCategoryFromLocation);
-  showCategoryFromLocation();
+  window.addEventListener('hashchange', () => {
+    if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.startViewTransition(showCategory);
+    else showCategory();
+  });
+  showCategory();
+}
+
+// Film cards: the loop is fetched and played only while a mouse rests on the card.
+if (matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)').matches) {
+  document.querySelectorAll('.work-item video[data-src]').forEach(video => {
+    const card = video.closest('a');
+    let wait;
+    card.addEventListener('pointerenter', () => {
+      wait = setTimeout(() => {
+        if (!video.src) video.src = video.dataset.src;
+        video.play().then(() => video.classList.add('is-playing')).catch(() => {});
+      }, 140);
+    });
+    card.addEventListener('pointerleave', () => {
+      clearTimeout(wait);
+      video.classList.remove('is-playing');
+      video.pause();
+    });
+  });
 }
 
 // Old shared links (works.html?work=revenant) go straight to that work's page.
@@ -128,16 +133,6 @@ copyButton?.addEventListener('click', async () => {
     copyFeedback.textContent = 'PLEASE EMAIL sfinert@gmail.com';
   }
 });
-
-const revealObserver = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('is-visible');
-      revealObserver.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.08 });
-document.querySelectorAll('.work-card').forEach(card => revealObserver.observe(card));
 
 const lineObserver = new IntersectionObserver(entries => {
   entries.forEach(entry => {

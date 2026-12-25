@@ -39,6 +39,9 @@
   text-transform: uppercase;
 }
 .wk-eyebrow > span:first-child { color: var(--accent); }
+/* Over a full-screen picture the small line needs more than the page's dim grey. */
+.wk-hero:not(.wk-hero--band, .wk-hero--figure) .wk-eyebrow { color: #fff; text-shadow: 0 0 2px #050505, 0 0 14px #050505, 0 0 28px #050505; }
+.wk-hero:not(.wk-hero--band, .wk-hero--figure) .wk-eyebrow > span:first-child { color: #d3c2ff; }
 
 .wk-link { display: inline-flex; align-items: baseline; gap: 8px; font: 400 12px/1.4 var(--mono); letter-spacing: .06em; text-transform: uppercase; }
 .wk-link span:not([aria-hidden]) { padding-bottom: 4px; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; transition: background-size .45s var(--ease); }
