@@ -49,6 +49,7 @@ npm run build
 - `npm run build`가 각 작품 페이지의 직접 열기용 사본 `work/OPEN-<작품>.html`과 3D 뷰어 묶음 `work/work-viewer-local.js`도 만듭니다.
 - Work 페이지(`works.html`, `works.css`)는 큰 제목, 분야 필터 한 줄, 12칸 그리드로 짠 작품 목록입니다. 3D(Worlds & Objects)를 먼저, 오디오비주얼(Moving Image)을 다음에 둡니다. 한 줄의 폭은 `work-item--c3/c4/c5/c6/c7`(합이 12), 가로로 긴 작품은 `work-item--band`로 정합니다. 필터를 고르면 고른 2열로 바뀝니다. 영상 작품은 카드의 `video[data-src]`가 마우스를 올렸을 때만 재생됩니다. 작품을 더하면 `scripts/work-pages/pages.cjs`의 `order`와 순서, 번호를 맞춥니다.
 - 예전에는 열자마자 카테고리 타일과 같은 크기의 카드가 보였습니다. 예전의 작품 팝업과 상단 "Selected work" 리본 연출은 2026-12-01에 없앴습니다(필요하면 git 기록에서 되살릴 수 있습니다).
+- 검색 노출을 막으려고 모든 페이지에 `<meta name="robots" content="noindex, …">`를 넣었습니다. 작품 페이지는 `scripts/work-pages/build.cjs`의 템플릿에 있습니다. 다시 검색에 나오게 하려면 이 줄을 지웁니다.
 - 공유 미리보기용 `og:` 주소와 `404.html`은 `https://sfinert.github.io/kakee-portfolio/` 기준입니다. 도메인을 옮기면 `index.html`, `works.html`, `404.html`의 주소를 함께 바꿉니다.
 
 - 홈은 60fps Revenant 영상에서 원본 Blender 카메라와 정렬한 실시간 복도로 전환됩니다. 복도 중앙의 Revenant 형상에서 샘플링한 24,000개 포인트가 커서와 사운드에 반응합니다. 소리 있는 자동재생이 차단되면 영상이 무음으로 시작하고 스피커 버튼으로 소리를 켤 수 있습니다.

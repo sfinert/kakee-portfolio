@@ -286,6 +286,7 @@ function render(key, page, data) {
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
   <meta name="description" content="${attr(`${page.name} — ${firstSentence}`)}">
   <meta name="theme-color" content="#050505">
   <link rel="canonical" href="${SITE}work/${key}.html">
