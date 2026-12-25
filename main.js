@@ -58,6 +58,7 @@ if (categoryLinks.length) {
     active.setAttribute('aria-current', 'true');
     // The composed rows only fit the full list; a filtered list falls back to an even grid.
     grid.classList.toggle('is-filtered', active.dataset.filter !== 'all');
+    grid.querySelectorAll('.work-group').forEach(heading => { heading.hidden = active.dataset.filter !== 'all'; });
     items.forEach(item => { item.hidden = !shown.includes(item); });
     title.textContent = active.dataset.categoryTitle;
     count.textContent = `${shown.length}개 작품`;

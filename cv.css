@@ -5,7 +5,7 @@
 
 .cv-head h1 { margin-top: 18px; font: 500 clamp(46px, 8vw, 118px)/1 var(--sans); letter-spacing: -.07em; }
 .cv-head h1 span { color: var(--dim); }
-.cv-lead { max-width: 34em; margin-top: clamp(20px, 3vh, 32px); color: var(--soft); font-size: clamp(16px, 1.5vw, 20px); line-height: 1.7; }
+.cv-lead { text-wrap: pretty; margin-top: clamp(20px, 3vh, 32px); color: var(--soft); font-size: clamp(16px, 1.5vw, 20px); line-height: 1.7; }
 .cv-links { display: flex; flex-wrap: wrap; gap: 14px 30px; margin-top: 26px; }
 .cv-links .wk-link { text-transform: none; }
 
@@ -30,7 +30,7 @@
 .cv-note { margin-top: 2px; color: var(--dim); font-size: 13.5px; }
 .cv-project { margin-top: 18px; padding-left: 18px; border-left: 2px solid var(--accent); }
 .cv-project h4 { font: 600 16px/1.5 var(--sans); letter-spacing: -.03em; }
-.cv-item ul { display: grid; gap: 7px; max-width: 46em; margin-top: 12px; color: var(--soft); line-height: 1.7; }
+.cv-item ul { display: grid; gap: 7px; text-wrap: pretty; margin-top: 12px; color: var(--soft); line-height: 1.7; }
 .cv-item li { position: relative; padding-left: 15px; }
 .cv-item li::before { position: absolute; left: 0; top: .82em; width: 5px; height: 1px; background: var(--dim); content: ''; }
 .cv-skills { gap: 14px; }
