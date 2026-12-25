@@ -56,6 +56,16 @@ npm run build
 - Work는 총 11개이며 3D 10개, AI 1개, TouchDesigner 2개가 있습니다. 일부 작품은 두 분류에 포함됩니다. Nowhere2Run 내용은 Revenant 항목에 통합했습니다.
 - Nyarlathotep은 `Project niala 2.obj`로 교체한 네 파트 모델입니다. Nyarlathotep, Field Lamp, Keychain, Game Controller, Jonglu, Guitar에 3D 뷰어가 있습니다. Keychain과 Game Controller의 완성 텍스처는 렌더 이미지에서 볼 수 있습니다.
 
+## 다시 설계한 미리보기 (`public/next/`)
+
+지금 사이트와 따로 놓인 새 디자인 시안입니다. 주소는 `…/kakee-portfolio/next/`이고, 지금 사이트의 어느 페이지에서도 연결하지 않습니다. 글과 미디어는 지금 사이트의 것(`public/works-data.js`, `scripts/work-pages/pages.cjs`, `public/media/`)을 그대로 읽으므로, 그쪽을 고친 뒤 `npm run build:next`를 실행하면 시안도 따라옵니다.
+
+- `scripts/next/build.cjs`가 `public/next/index.html`과 `public/next/work/<작품 키>.html`을 씁니다. 홈의 순서와 배치는 그 파일의 `HERO`, `ROWS`에 있습니다.
+- 스타일은 `public/next/next.css`, 동작은 `public/next/next.js`에 손으로 썼습니다. 라이브러리는 쓰지 않습니다.
+- 렌더와 같은 카메라의 와이어프레임이 있는 작품(`build.cjs`의 `PASS`)은 커서를 올리면 그 자리의 와이어가 보이고, `W` 키나 아래 바의 Final / Wire로 화면 전체가 바뀝니다. 와이어 컷을 더하려면 렌더와 비율이 같은 파일을 `PASS`에 적습니다.
+- 글꼴(Pretendard, Instrument Serif, DM Mono, 모두 SIL OFL)은 `public/next/fonts/`에 들어 있어 외부 서버에 기대지 않습니다.
+- 3D 뷰어는 지금 사이트의 `project-viewer.js`를 그대로 씁니다.
+
 ## 3D 원본과 변환 도구
 
 `source-assets/`에는 Revenant Blender 씬, 새 Nyarlathotep OBJ, Keychain·Game Controller·Jonglu·Guitar·Field Lamp의 모델 입력 파일과 SHA-256 목록이 있습니다. 웹에서 사용하는 영상과 렌더는 `public/media/`에 있습니다. Blender·Maya 전체 제작 폴더, 외부 텍스처, 원본 영상 전체를 모은 아카이브는 별도 보관 대상입니다. `public/assets/Rev_1.115.toe`를 TouchDesigner에서 열 때도 원래 미디어 경로를 다시 연결해야 할 수 있습니다.
