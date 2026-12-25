@@ -150,12 +150,12 @@
 .wk-brief { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; }
 .wk-brief .wk-eyebrow { grid-column: 1 / -1; margin-bottom: clamp(20px, 3vw, 36px); }
 .wk-lead {
-  grid-column: 1 / span 10;
+  grid-column: 1 / -1;
   font: 500 clamp(27px, 4.5vw, 70px)/1.2 var(--sans);
   letter-spacing: -.055em;
 }
 /* One line under the headline, saying what the work is. */
-.wk-sub { grid-column: 1 / span 8; margin-top: clamp(14px, 1.7vw, 26px); color: var(--soft); font: 400 clamp(15px, 1.55vw, 22px)/1.55 var(--sans); letter-spacing: -.025em; }
+.wk-sub { grid-column: 1 / -1; text-wrap: pretty; margin-top: clamp(14px, 1.7vw, 26px); color: var(--soft); font: 400 clamp(15px, 1.55vw, 22px)/1.55 var(--sans); letter-spacing: -.025em; }
 .wk-brief__body { display: grid; grid-column: 7 / -1; gap: 1.2em; margin-top: clamp(40px, 7vw, 96px); color: var(--soft); font-size: 15px; line-height: 1.9; }
 /* The finished renders, small, in the columns the brief leaves empty. A click opens one across the screen. */
 .wk-finals { display: grid; grid-column: 1 / span 5; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 10px; align-self: start; margin-top: clamp(40px, 7vw, 96px); padding-right: clamp(0px, 3vw, 48px); }

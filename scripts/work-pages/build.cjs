@@ -290,15 +290,15 @@ function render(key, page, data) {
   <meta name="theme-color" content="#050505">
   <link rel="canonical" href="${SITE}work/${key}.html">
   <meta property="og:type" content="article">
-  <meta property="og:site_name" content="Kakee">
+  <meta property="og:site_name" content="So Yeon Kim">
   <meta property="og:url" content="${SITE}work/${key}.html">
-  <meta property="og:title" content="${attr(page.name)} — Kakee">
+  <meta property="og:title" content="${attr(page.name)} — So Yeon Kim">
   <meta property="og:description" content="${attr(firstSentence)}">
   <meta property="og:image" content="${SITE}${share}">
   <meta property="og:image:width" content="${shareSize[0]}">
   <meta property="og:image:height" content="${shareSize[1]}">
   <meta name="twitter:card" content="summary_large_image">
-  <title>${esc(page.name)} — Kakee</title>
+  <title>${esc(page.name)} — So Yeon Kim</title>
   <link rel="icon" href="../mark.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="${up(preload)}" fetchpriority="high">
   <link rel="stylesheet" href="../style.css">
@@ -309,12 +309,12 @@ function render(key, page, data) {
 <body class="work-page">
   <!-- Written by scripts/work-pages/build.cjs from public/works-data.js and scripts/work-pages/pages.cjs. Edit those, not this file. -->
   <header class="site-header">
-    <a class="brand" href="../index.html" aria-label="Kakee 홈">
+    <a class="brand" href="../index.html" aria-label="So Yeon Kim 홈">
       <svg class="brand-mark" viewBox="0 0 40 40" fill="none" aria-hidden="true">
         <circle cx="20" cy="20" r="18.5" stroke="currentColor" stroke-width="1.35"/>
         <path d="M20 6.8 22.4 14.2 29.3 10.7 25.8 17.6 33.2 20 25.8 22.4 29.3 29.3 22.4 25.8 20 33.2 17.6 25.8 10.7 29.3 14.2 22.4 6.8 20 14.2 17.6 10.7 10.7 17.6 14.2Z" fill="currentColor"/>
       </svg>
-      <span class="brand-copy"><strong>Kakee</strong><small>3D &amp; MOVING IMAGE ARTIST</small></span>
+      <span class="brand-copy"><strong>So Yeon Kim</strong><small>3D &amp; MOVING IMAGE ARTIST</small></span>
     </a>
     <nav class="top-nav" aria-label="주요 메뉴">
       <a href="../index.html" class="nav-home">Home</a>
@@ -343,7 +343,7 @@ ${body}
   </main>
 
   <footer class="site-footer">
-    <a class="footer-brand" href="../index.html">Kakee<span> / 3D &amp; MOVING IMAGE ARTIST</span></a>
+    <a class="footer-brand" href="../index.html">So Yeon Kim<span> / 3D &amp; MOVING IMAGE ARTIST</span></a>
     <p>장면을 만들고, 그 빛을 움직여 봅니다.</p>
     <div class="footer-links"><a href="https://www.instagram.com/kakeekukeko/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a><a href="../index.html#contact">CONTACT ↗</a><span>© 2026</span></div>
   </footer>
