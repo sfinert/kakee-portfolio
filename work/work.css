@@ -421,3 +421,6 @@
   .wk-line > span, .wk-facts, .wk-cue i::after, .spot::after { animation: none !important; }
   .js [data-reveal] { opacity: 1; transform: none; transition: none; }
 }
+
+/* An object on plain black is shown whole in the Brief instead of cropped to the frame. */
+.wk-final.wk-final--whole img { object-fit: contain; background: #000; }
