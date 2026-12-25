@@ -45,6 +45,8 @@ html:has(.stage-page), .stage-page { height: 100%; overflow: hidden; overscroll-
   pointer-events: none;
   mix-blend-mode: difference;
 }
+/* The big name is switched off (2026-12-25): it covered too much of the picture. Delete this rule to bring it back. */
+.word { display: none; }
 .word > span { position: absolute; left: calc(var(--gx) - .06em); bottom: .055em; display: flex; }
 .word i { display: block; font-style: normal; transform: translateY(125%); }
 .stage[data-cut="about"] .word i { transform: none; }
@@ -143,11 +145,12 @@ html:has(.stage-page), .stage-page { height: 100%; overflow: hidden; overscroll-
 .shade { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity .8s ease; }
 .shade--film { background: linear-gradient(180deg, #05080dcc 0%, #05080d59 26%, #05080d00 46%, #05080d00 66%, #05080dbf 100%); }
 .shade--about {
+  /* Only as dark as the copy needs; the picture should stay readable around it. */
   background:
-    radial-gradient(74% 92% at 0% 16%, #05080dee 0%, #05080dc7 44%, #05080d00 100%),
-    radial-gradient(40% 62% at 100% 8%, #05080df2 0%, #05080db8 50%, #05080d00 100%),
-    radial-gradient(34% 74% at 94% 46%, #05080dd1 0%, #05080d9e 50%, #05080d00 100%), /* behind the tools list */
-    linear-gradient(180deg, #05080d99 0%, #05080d00 26%);
+    radial-gradient(74% 92% at 0% 16%, #05080da6 0%, #05080d73 44%, #05080d00 100%),
+    radial-gradient(40% 62% at 100% 8%, #05080d99 0%, #05080d61 50%, #05080d00 100%),
+    radial-gradient(34% 74% at 94% 46%, #05080d8c 0%, #05080d5c 50%, #05080d00 100%), /* behind the tools list */
+    linear-gradient(180deg, #05080d66 0%, #05080d00 26%);
 }
 .shade--media {
   background:
@@ -473,7 +476,7 @@ html:has(.stage-page), .stage-page { height: 100%; overflow: hidden; overscroll-
     mask-image: linear-gradient(180deg, #0000 0%, #000 16%, #000 78%, #0000 100%);
   }
   .shade--film { background: linear-gradient(180deg, #05080de0 0%, #05080d99 28%, #05080d00 48%, #05080d00 68%, #05080dcc 100%); }
-  .shade--about { background: linear-gradient(180deg, #05080dd9 0%, #05080dbf 55%, #05080d59 100%); }
+  .shade--about { background: linear-gradient(180deg, #05080db3 0%, #05080d99 55%, #05080d33 100%); }
   .shade--media { background: linear-gradient(180deg, #040506c7 0%, #04050626 22%, #04050633 36%, #040506d9 62%, #040506f5 100%); }
 
   .rail { left: auto; right: 4px; align-items: flex-end; }
@@ -587,14 +590,14 @@ html:has(.stage-page), .stage-page { height: 100%; overflow: hidden; overscroll-
 /* The station is brighter and busier than the corridor behind the copy: a wider soft darkening under the text block. */
 .stage[data-hero="shinjuku"] .shade--about {
   background:
-    radial-gradient(58% 62% at 16% 36%, #05080de6 0%, #05080db3 48%, #05080d00 100%),
-    radial-gradient(74% 92% at 0% 16%, #05080dee 0%, #05080dc7 44%, #05080d00 100%),
-    radial-gradient(40% 62% at 100% 8%, #05080df2 0%, #05080db8 50%, #05080d00 100%),
-    radial-gradient(34% 74% at 94% 46%, #05080dd1 0%, #05080d9e 50%, #05080d00 100%), /* behind the tools list */
-    linear-gradient(180deg, #05080d99 0%, #05080d00 26%);
+    radial-gradient(58% 62% at 16% 36%, #05080d99 0%, #05080d66 48%, #05080d00 100%),
+    radial-gradient(74% 92% at 0% 16%, #05080d99 0%, #05080d6b 44%, #05080d00 100%),
+    radial-gradient(40% 62% at 100% 8%, #05080d99 0%, #05080d61 50%, #05080d00 100%),
+    radial-gradient(34% 74% at 94% 46%, #05080d8c 0%, #05080d5c 50%, #05080d00 100%), /* behind the tools list */
+    linear-gradient(180deg, #05080d66 0%, #05080d00 26%);
 }
 @media (max-width: 820px), (max-aspect-ratio: 1/1) {
-  .stage[data-hero="shinjuku"] .shade--about { background: linear-gradient(180deg, #05080de6 0%, #05080dd1 58%, #05080d66 100%); }
+  .stage[data-hero="shinjuku"] .shade--about { background: linear-gradient(180deg, #05080dbf 0%, #05080da6 58%, #05080d40 100%); }
 }
 /* A switch waiting for the incoming scene to load; past the wait the hero shows the video without the corridor. */
 .hero-switch button[aria-busy="true"] { animation: switch-wait .9s ease-in-out infinite alternate; }

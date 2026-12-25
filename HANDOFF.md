@@ -40,7 +40,7 @@ npm run build
 ## 현재 구현
 
 - 홈은 문서 스크롤이 없는 고정 스테이지입니다. 휠 한 번, 스와이프, 방향키로 한 컷씩 넘어가며 순서는 Film → Kakee(소개) → Moving Image → Worlds & Objects → Contact입니다. 왼쪽 레일과 `#about`, `#moving-image`, `#worlds`, `#contact` 주소로 바로 이동할 수 있습니다.
-- Film과 Kakee, Contact는 같은 복도 안에서 카메라 위치만 다릅니다(`stage.js`의 `POSE`). 큰 "Kakee" 글자는 복도 캔버스와 포인트 캔버스 사이에 놓여 형상 뒤에 서 있는 것처럼 보입니다.
+- Film과 Kakee, Contact는 같은 복도 안에서 카메라 위치만 다릅니다(`stage.js`의 `POSE`). 큰 "Kakee" 글자는 복도 캔버스와 포인트 캔버스 사이에 놓여 형상 뒤에 서 있는 것처럼 보입니다. (2026-12-25: 이 큰 이름 글자는 화면을 너무 가려서 껐습니다. `stage.css`의 `.word { display: none; }` 한 줄을 지우면 돌아옵니다.)
 - Moving Image와 Worlds & Objects는 작품 세 점씩을 담은 릴입니다. 활성 작품의 영상이나 렌더가 화면 전체를 채우고 6.5초마다 다음 작품으로 넘어가며, 카드에 마우스를 올리면 그 작품으로 바뀝니다. 작품을 바꾸려면 `index.html`의 카드(`data-work`, `data-desc` 등)와 `.backdrops` 안의 같은 `data-work` 레이어를 함께 고칩니다.
 - 배경 루프는 원본 영상에서 잘라 만듭니다. 예: `ffmpeg -ss 37 -t 8 -i public/media/works/ritual.mp4 -an -vf scale=1600:-2 -c:v libx264 -crf 28 -movflags +faststart public/media/stage/ritual.mp4`
 
