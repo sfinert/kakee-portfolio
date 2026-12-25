@@ -10,7 +10,7 @@ export const projectData = {
     hero: { image: 'media/works/food-truck-ue5-poster.jpg?v=20261201' },
     eyebrow: 'PROP / MAYA → UNREAL ENGINE 5',
     title: 'NEO TOKYO: FOOD TRUCK',
-    copy: '사이버펑크 컨셉의 푸드트럭입니다. ArtStation Neo Tokyo 챌린지의 컨셉아트를 주 레퍼런스로 삼아, 간단한 핸드 드로잉이던 컨셉을 기계적으로 개연성 있는 구조로 발전시키는 데 집중했습니다. 문어 크리처는 ZBrush로 디테일을 더해 하이-로우 폴리 베이킹 워크플로우로 작업했고, 데칼과 Photoshop·Substance Painter 핸드 페인팅으로 컨셉아트의 느낌을 살렸습니다. 완성한 에셋은 Unreal Engine 5로 옮겨 시네마틱 영상으로도 만들었습니다.',
+    copy: '사이버펑크 컨셉의 푸드트럭입니다. ArtStation 커뮤니티 챌린지 ‘Neo Tokyo: Exponential Reality’(2023)에 나온 Otis Nyiti의 컨셉아트를 주 레퍼런스로 삼아, 간단한 핸드 드로잉이던 컨셉을 기계적으로 개연성 있는 구조로 발전시키는 데 집중했습니다. 문어 크리처는 ZBrush로 디테일을 더해 하이-로우 폴리 베이킹 워크플로우로 작업했고, 데칼과 Photoshop·Substance Painter 핸드 페인팅으로 컨셉아트의 느낌을 살렸습니다. 완성한 에셋은 Unreal Engine 5로 옮겨 시네마틱 영상으로도 만들었습니다.',
     tools: ['MAYA', 'ZBRUSH', 'SUBSTANCE PAINTER', 'V-RAY', 'UNREAL ENGINE 5'],
     specs: [['ROLE', 'Prop Artist'], ['DURATION', '76.5h · 3 weeks'], ['POLY COUNT', '~220k tris (scene)'], ['TEXTURES', '2K / 4K PBR']],
     videosFirst: true,
