@@ -31,7 +31,7 @@ const STAGE = { at: 19, seconds: 8 };
 const LOOP = { at: 18.1, seconds: 10, posterAt: 4 };
 
 if (!master || !fs.existsSync(master)) {
-  console.error('Give the path of the new master, e.g.\n  node scripts/asset-prep/replace-revenant.cjs ~/Documents/freelancing/revenant_4k/final/Revenant_4K_final.mp4');
+  console.error('Give the path of the new master, e.g.\n  node scripts/asset-prep/replace-revenant.cjs ~/Documents/Work/audio_visual/revenant_4k/final/Revenant_4K_final.mp4');
   process.exit(1);
 }
 const run = list => execFileSync(ffmpeg, ['-v', 'error', '-y', ...list], { stdio: ['ignore', 'pipe', 'inherit'], maxBuffer: 256 * 1024 * 1024 });
