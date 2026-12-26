@@ -320,40 +320,43 @@ function pushPull(color, weight) {
   return color;
 }
 
-// The video's floating figure would smear across the walls behind it once the camera moves, so on
-// the room its area is replaced with the surrounding corridor, refilled from the live frame. The
-// figure itself is drawn on a card at its own depth (figureMask cuts it out); its floor reflection
-// stays in the projected floor.
-function createFigureFill(points, matrix) {
+// The film is a set of still renders that the edit slowly zooms in and out, 1.0x to 1.1x and back
+// every 25 s (measured on the film: lowest at 2.53 s). The projection and the camera follow it, or the
+// film slides over the room's surfaces and door frames end up painted on the walls.
+const FILM_ZOOM = { amount: .05, period: 25, lowestAt: 2.526 };
+function filmZoom(time) {
+  return 1 + FILM_ZOOM.amount * (1 - Math.cos((time - FILM_ZOOM.lowestAt) / FILM_ZOOM.period * Math.PI * 2));
+}
+
+// The figure's reflection would stretch along the floor like a painted shadow once the camera moves,
+// so on the room its area (and the parts of the figure that hang in front of the floor) is replaced
+// with the surrounding floor, refilled from the live frame. The figure and the reflection are drawn
+// on the card instead (createVideoProjection).
+function createFigureFill(points, floorY, matrix) {
   const size = FILL_WIDTH * FILL_HEIGHT;
   const body = new Float32Array(size);
-  // The drips that touch the floor are left out of the hole: the floor keeps its own film there.
-  const airborne = new Float32Array(size);
+  const mirrored = new Float32Array(size);
   const point = new THREE.Vector3();
   for (let index = 0; index < points.length; index += 3) {
-    point.set(points[index], points[index + 1], points[index + 2]).applyMatrix4(matrix);
-    const x = Math.floor((point.x * .5 + .5) * FILL_WIDTH);
-    const row = Math.floor((point.y * .5 + .5) * FILL_HEIGHT);
-    if (x >= 0 && x < FILL_WIDTH && row >= 0 && row < FILL_HEIGHT) {
-      body[row * FILL_WIDTH + x] = 1;
-      if (points[index + 1] > .45) airborne[row * FILL_WIDTH + x] = 1;
+    for (const [target, y] of [[body, points[index + 1]], [mirrored, floorY * 2 - points[index + 1]]]) {
+      point.set(points[index], y, points[index + 2]).applyMatrix4(matrix);
+      const x = Math.floor((point.x * .5 + .5) * FILL_WIDTH);
+      const row = Math.floor((point.y * .5 + .5) * FILL_HEIGHT);
+      if (x >= 0 && x < FILL_WIDTH && row >= 0 && row < FILL_HEIGHT) target[row * FILL_WIDTH + x] = 1;
     }
   }
-  // The figure barely moves in the film, so its sampled surface marks it well; the hole is wider
-  // than the soft mask so the fill only borrows clean corridor pixels.
-  const combined = maxFilter(airborne, 3);
-  const hole = maxFilter(combined, 4);
-  const holeWeight = hole.map(value => value > 0 ? 0 : 1);
-  function maskTexture(values) {
-    const data = new Uint8Array(size * 4);
-    values.forEach((value, index) => { data[index * 4] = Math.round(Math.min(1, value) * 255); });
-    const texture = new THREE.DataTexture(data, FILL_WIDTH, FILL_HEIGHT);
-    texture.magFilter = texture.minFilter = THREE.LinearFilter;
-    texture.needsUpdate = true;
-    return texture;
-  }
-  const mask = maskTexture(boxBlur(boxBlur(combined, 1), 1).map(value => value * 1.5));
-  const figureMask = maskTexture(boxBlur(boxBlur(maxFilter(body, 3), 1), 2));
+  // The figure is still in the film, so its sampled surface (and the mirrored copy for the blurrier
+  // floor reflection) marks it well; the hole is wider than the soft mask so the fill only borrows
+  // clean corridor pixels. These masks are in the still's own frame, before the film's zoom.
+  const mirrorCore = maxFilter(mirrored, 6);
+  const combined = maxFilter(body, 4).map((value, index) => Math.max(value, mirrorCore[index]));
+  const hole = maxFilter(combined, 9);
+  const maskData = new Uint8Array(size * 4);
+  boxBlur(boxBlur(combined, 2), 2).forEach((value, index) => { maskData[index * 4] = Math.round(Math.min(1, value * 1.5) * 255); });
+  const mask = new THREE.DataTexture(maskData, FILL_WIDTH, FILL_HEIGHT);
+  mask.magFilter = mask.minFilter = THREE.LinearFilter;
+  mask.needsUpdate = true;
+  const holeWeight = new Float32Array(size);
   const fillData = new Uint8Array(size * 4);
   const fill = new THREE.DataTexture(fillData, FILL_WIDTH, FILL_HEIGHT);
   fill.magFilter = fill.minFilter = THREE.LinearFilter;
@@ -363,7 +366,14 @@ function createFigureFill(points, matrix) {
   const context = reader.getContext('2d', { willReadFrequently: true });
   const frame = new Float32Array(size * 3);
 
-  function refresh(video) {
+  function refresh(video, zoom) {
+    // The playing frame shows the still magnified by zoom, so the hole moves outwards with it.
+    for (let row = 0; row < FILL_HEIGHT; row++) {
+      const from = Math.min(FILL_HEIGHT - 1, Math.floor((((row + .5) / FILL_HEIGHT - .5) / zoom + .5) * FILL_HEIGHT)) * FILL_WIDTH;
+      for (let x = 0; x < FILL_WIDTH; x++) {
+        holeWeight[row * FILL_WIDTH + x] = hole[from + Math.min(FILL_WIDTH - 1, Math.floor((((x + .5) / FILL_WIDTH - .5) / zoom + .5) * FILL_WIDTH))] > 0 ? 0 : 1;
+      }
+    }
     context.drawImage(video, 0, 0, FILL_WIDTH, FILL_HEIGHT);
     const pixels = context.getImageData(0, 0, FILL_WIDTH, FILL_HEIGHT).data;
     for (let row = 0; row < FILL_HEIGHT; row++) {
@@ -376,7 +386,7 @@ function createFigureFill(points, matrix) {
         frame[index * 3 + 2] = pixels[source + 2];
       }
     }
-    const filled = pushPull(frame, holeWeight.slice());
+    const filled = pushPull(frame, holeWeight);
     for (let index = 0; index < size; index++) {
       fillData[index * 4] = filled[index * 3];
       fillData[index * 4 + 1] = filled[index * 3 + 1];
@@ -386,12 +396,12 @@ function createFigureFill(points, matrix) {
     fill.needsUpdate = true;
   }
 
-  return { mask, figureMask, fill, refresh };
+  return { mask, fill, refresh };
 }
 
 // Projects the playing hero video from the original Blender camera onto the corridor mesh,
 // so the room keeps the rendered textures and lighting as the camera dollies in.
-function createVideoProjection(video, original, origin, orientation, subject) {
+function createVideoProjection(video, original, origin, orientation, subject, floorY) {
   const materials = [];
   const projector = new THREE.PerspectiveCamera(original.verticalFov, original.aspect, .3, 60);
   projector.position.copy(origin);
@@ -413,29 +423,42 @@ function createVideoProjection(video, original, origin, orientation, subject) {
     uProjFar: { value: projector.far },
     uProjMix: { value: 0 },
     uProjLift: { value: 0 },
+    uProjZoom: { value: 1 },
     uProjMask: { value: placeholder },
     uProjFill: { value: placeholder }
   };
-  const figure = createFigureFill(subject.points, uniforms.uProjMatrix.value);
-  // The figure's card: the film frame at the figure's distance, facing the film's camera.
-  const cardDistance = new THREE.Vector3(...subject.center).sub(projector.position)
-    .dot(new THREE.Vector3(0, 0, -1).applyQuaternion(orientation));
+  const figure = createFigureFill(subject.points, floorY, uniforms.uProjMatrix.value);
+  // From the figure's distance on, the film shows haze and no surfaces, so that part of the room is the
+  // frame itself on a card at the figure's distance: the figure stays crisp, with nothing behind it
+  // for it to smear onto. A second pass shows the same card through the floor where the reflection
+  // lies, so the reflection keeps to the figure like a mirror image and does not stretch along the floor.
+  const forward = new THREE.Vector3(0, 0, -1).applyQuaternion(orientation);
+  const cardDistance = new THREE.Vector3(...subject.center).sub(projector.position).dot(forward);
   const cardHeight = 2 * cardDistance * Math.tan(THREE.MathUtils.degToRad(original.verticalFov / 2));
-  const card = new THREE.Mesh(new THREE.PlaneGeometry(cardHeight * original.aspect, cardHeight), new THREE.ShaderMaterial({
-    uniforms: { uProjTex: uniforms.uProjTex, uProjMix: uniforms.uProjMix, uFigure: { value: figure.figureMask } },
-    transparent: true, depthTest: false, depthWrite: false,
-    vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
-    fragmentShader: `
-      uniform sampler2D uProjTex, uFigure;
-      uniform float uProjMix;
-      varying vec2 vUv;
-      void main() {
-        gl_FragColor = vec4(pow(texture2D(uProjTex, vUv).rgb, vec3(2.2)), texture2D(uFigure, vUv).r * uProjMix);
-        #include <encodings_fragment>
-      }`
-  }));
-  card.position.copy(projector.position).addScaledVector(new THREE.Vector3(0, 0, -1).applyQuaternion(orientation), cardDistance);
-  card.quaternion.copy(orientation);
+  const cards = [false, true].map(throughFloor => {
+    const card = new THREE.Mesh(new THREE.PlaneGeometry(cardHeight * original.aspect, cardHeight), new THREE.ShaderMaterial({
+      uniforms: {
+        uProjTex: uniforms.uProjTex, uProjMix: uniforms.uProjMix, uProjLift: uniforms.uProjLift,
+        uProjZoom: uniforms.uProjZoom, uProjMask: uniforms.uProjMask
+      },
+      transparent: true, depthTest: !throughFloor, depthWrite: !throughFloor,
+      vertexShader: 'varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }',
+      fragmentShader: `
+        uniform sampler2D uProjTex, uProjMask;
+        uniform float uProjMix, uProjLift, uProjZoom;
+        varying vec2 vUv;
+        void main() {
+          vec3 film = texture2D(uProjTex, (vUv - .5) * uProjZoom + .5).rgb;
+          film = mix(film, pow(film, vec3(.76)), uProjLift);
+          gl_FragColor = vec4(pow(film, vec3(2.2)), uProjMix${throughFloor ? ' * texture2D(uProjMask, vUv).r' : ''});
+          #include <encodings_fragment>
+        }`
+    }));
+    card.position.copy(projector.position).addScaledVector(forward, cardDistance);
+    card.quaternion.copy(orientation);
+    card.renderOrder = throughFloor ? 2 : 1;
+    return card;
+  });
   let usable;
   let filledAt = -1;
 
@@ -454,12 +477,14 @@ function createVideoProjection(video, original, origin, orientation, subject) {
           uniform sampler2D uProjTex, uProjDepth, uProjMask, uProjFill;
           uniform mat4 uProjMatrix;
           uniform vec3 uProjPos;
-          uniform float uProjFar, uProjMix, uProjLift;`)
+          uniform float uProjFar, uProjMix, uProjLift, uProjZoom;`)
         .replace('#include <output_fragment>', `
           vec4 projClip = uProjMatrix * vec4(vProjWorld, 1.);
           vec3 projNdc = projClip.xyz / max(projClip.w, 1e-4);
           vec2 projUv = projNdc.xy * .5 + .5;
-          vec2 projEdge = smoothstep(vec2(0.), vec2(.006), projUv) * smoothstep(vec2(0.), vec2(.006), 1. - projUv);
+          // projUv is the place in the still render; the playing frame shows it magnified around its centre.
+          vec2 projFilm = (projUv - .5) * uProjZoom + .5;
+          vec2 projEdge = smoothstep(vec2(0.), vec2(.006), projFilm) * smoothstep(vec2(0.), vec2(.006), 1. - projFilm);
           float projFragDepth = distance(vProjWorld, uProjPos);
           vec2 projPacked = texture2D(uProjDepth, projUv).rg;
           float projSceneDepth = (projPacked.r + projPacked.g / 255.) * uProjFar;
@@ -467,8 +492,8 @@ function createVideoProjection(video, original, origin, orientation, subject) {
           // hard dark or light lines; only real recesses fall through to the soft fill.
           float projVisible = 1. - smoothstep(.8, 1.4, projFragDepth - projSceneDepth - projFragDepth * .006);
           float projWeight = projEdge.x * projEdge.y * projVisible;
-          vec3 projFill = texture2D(uProjFill, clamp(projUv, .004, .996)).rgb;
-          vec3 projSource = mix(texture2D(uProjTex, projUv).rgb, projFill, texture2D(uProjMask, projUv).r);
+          vec3 projFill = texture2D(uProjFill, clamp(projFilm, .004, .996)).rgb;
+          vec3 projSource = mix(texture2D(uProjTex, projFilm).rgb, projFill, texture2D(uProjMask, projUv).r);
           // Surfaces the film's camera never saw take the soft fill of the same frame, a touch darker,
           // so no bare clay shows in the gaps.
           projSource = mix(projFill * .9, projSource, projWeight);
@@ -516,7 +541,7 @@ function createVideoProjection(video, original, origin, orientation, subject) {
     scene.overrideMaterial = null;
     scene.background = background;
     occluder.dispose();
-    scene.add(card);
+    scene.add(...cards);
   }
 
   // A file:// page cannot upload its own video to WebGL; keep the flat palette there.
@@ -542,14 +567,17 @@ function createVideoProjection(video, original, origin, orientation, subject) {
   function update(ease, amount) {
     const active = amount > 0;
     uniforms.uProjLift.value = amount;
+    const zoom = uniforms.uProjZoom.value = filmZoom(video.currentTime);
     const ready = isUsable();
     uniforms.uProjMix.value += ((ready ? 1 : 0) - uniforms.uProjMix.value) * ease;
+    cards.forEach(card => { card.visible = uniforms.uProjMix.value > .002; });
     // Refresh on every new video frame, or a light flash shows the previous frame's fill for a moment.
-    if (!ready || !active || video.currentTime === filledAt) return;
+    if (!ready || !active || video.currentTime === filledAt) return zoom;
     filledAt = video.currentTime;
-    figure.refresh(video);
+    figure.refresh(video, zoom);
     uniforms.uProjMask.value = figure.mask;
     uniforms.uProjFill.value = figure.fill;
+    return zoom;
   }
 
   return { materials, attach, update };
@@ -584,7 +612,7 @@ function startField(data, { hero, stage, frame, canvas, cloudCanvas, video, isVi
     fixture: { color: 0x9bb4bd, emissive: 0x8ca8bf, emissiveIntensity: .48 },
     mirror: { color: 0x7891a5, emissive: 0x63879c, emissiveIntensity: .57 }
   };
-  const projection = createVideoProjection(video, original, origin, orientation, subject);
+  const projection = createVideoProjection(video, original, origin, orientation, subject, data.corridor.floorBounds[0][1]);
   // The camera only dollies forward, so faces right at its start (the opposite mirror) are never seen.
   const behindCamera = origin.z - 1;
   for (const { kind, positions: source } of data.meshes) {
@@ -765,7 +793,12 @@ function startField(data, { hero, stage, frame, canvas, cloudCanvas, video, isVi
     uniforms.uTime.value += dt;
     uniforms.uPointerStrength.value = pointerStrength;
     uniforms.uWholeScene.value = blend;
-    projection.update(ease, blend);
+    // The camera takes the film's zoom too, so the room starts exactly on the frame it replaces.
+    const zoom = projection.update(ease, blend);
+    if (camera.zoom !== zoom) {
+      camera.zoom = zoom;
+      camera.updateProjectionMatrix();
+    }
     const bands = !video.paused && window.REVENANT_HERO?.bands[Math.floor(video.currentTime * 30)];
     if (bands) uniforms.uAudio.value.lerp(targetAudio.set(bands[0], bands[1], bands[2]).multiplyScalar(1 / 255), ease);
     else uniforms.uAudio.value.multiplyScalar(1 - ease);
