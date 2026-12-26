@@ -39,7 +39,7 @@ export const projectData = {
   classroom: {
     name: ['Classroom'],
     hero: { layout: 'band', image: 'media/works/classroom-blue.jpg' },
-    eyebrow: 'ENVIRONMENT · MAYA, V-RAY',
+    eyebrow: 'ENVIRONMENT & PROP · MAYA, V-RAY',
     title: 'CLASSROOM',
     copy: '여러 컨셉을 섞어, 상상한 무속적인 교실을 새로 창작하는 데 집중한 프로젝트입니다. 반복되는 의자와 책상은 텍스처 모듈로 변주를 주었고, 고양이 동상은 ZBrush로 조각했습니다.',
     tools: ['MAYA', 'ZBRUSH', 'SUBSTANCE PAINTER', 'PHOTOSHOP', 'V-RAY'],
