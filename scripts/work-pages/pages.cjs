@@ -63,8 +63,8 @@ module.exports = {
         },
         {
           type: 'stills', eyebrow: 'Process', heading: 'Hand-painted maps', layout: 'maps',
-          note: '빛과 그림자를 색으로 직접 칠해 넣은 컬러 맵 18장. 도로와 돌담처럼 넓은 면에는 붓질 위에 Substance Painter의 그런지를 섞었습니다.',
-          items: ['01', '02', '05', '06', '07', '08', '09', '10', '11', '12', '13', '04', '14', '03', '15', '16', '17', '18'].map(number => ({ image: `media/process/alley/handpaint-${number}.jpg` }))
+          note: '빛과 그림자를 색으로 직접 칠해 넣은 컬러 맵 11장. 도로와 돌담처럼 넓은 면에는 붓질 위에 Substance Painter의 그런지를 섞었습니다.',
+          items: ['01', '02', '05', '06', '07', '08', '10', '11', '04', '03', '15'].map(number => ({ image: `media/process/alley/handpaint-${number}.jpg` }))
         },
         { type: 'spec' }
       ]
