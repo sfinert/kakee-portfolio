@@ -44,16 +44,9 @@ export const projectData = {
       { src: 'media/process/alley/handpaint-06.jpg', label: 'STONE WALL', alt: '남색 돌담 손맵' },
       { src: 'media/process/alley/handpaint-07.jpg', label: 'FLOOR TILE', alt: '분홍빛 바닥 타일 손맵' },
       { src: 'media/process/alley/handpaint-08.jpg', label: 'CURB', alt: '높은 보도블록 손맵' },
-      { src: 'media/process/alley/handpaint-09.jpg', label: 'UTILITY POLE', alt: '전봇대와 부속 손맵' },
       { src: 'media/process/alley/handpaint-10.jpg', label: 'GUARDRAIL', alt: '녹이 슨 가드레일 손맵' },
       { src: 'media/process/alley/handpaint-11.jpg', label: 'DRAIN COVER', alt: '배수구 덮개 손맵' },
-      { src: 'media/process/alley/handpaint-12.jpg', label: 'MIRROR', alt: '볼록거울 기둥 손맵' },
-      { src: 'media/process/alley/handpaint-13.jpg', label: 'WOODEN POST', alt: '나무 기둥 손맵' },
-      { src: 'media/process/alley/handpaint-14.jpg', label: 'FAR FOREST', alt: '붓으로 그린 먼 숲 배경' },
-      { src: 'media/process/alley/handpaint-15.jpg', label: 'LEAF A', alt: '연두색 잎 묶음 손맵' },
-      { src: 'media/process/alley/handpaint-16.jpg', label: 'LEAF B', alt: '청록색 잎 묶음 손맵' },
-      { src: 'media/process/alley/handpaint-17.jpg', label: 'LEAF C', alt: '분홍 꽃이 핀 잎 묶음 손맵' },
-      { src: 'media/process/alley/handpaint-18.jpg', label: 'FOLIAGE', alt: '나뭇잎 덩어리 손맵' }]
+      { src: 'media/process/alley/handpaint-15.jpg', label: 'LEAF', alt: '연두색 잎 묶음 손맵' }]
   },
   classroom: {
     name: ['Classroom'],
