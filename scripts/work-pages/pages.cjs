@@ -165,9 +165,9 @@ module.exports = {
           ]
         },
         {
-          type: 'stills', eyebrow: 'Process', heading: 'Color & normal maps', layout: 'maps',
-          note: '차체, 소품 두 장, 문어, 작은 문어와 물고기, 유리의 텍스처. 앞의 6장이 컬러 맵, 뒤의 6장이 같은 순서의 노멀 맵입니다.',
-          items: ['color', 'normal'].flatMap(map => ['body', 'props-1', 'props-2', 'octopus', 'small-creatures', 'glass'].map(set => ({ image: `media/process/foodtruck/map-${set}-${map}.jpg` })))
+          type: 'stills', eyebrow: 'Process', heading: 'Texture maps', layout: 'maps wk-stills--five',
+          note: '차체, 소품 두 장, 문어, 작은 문어와 물고기의 텍스처. 첫 줄이 컬러, 둘째 줄이 노멀, 셋째 줄이 러프니스 맵이고 세 줄 모두 같은 순서입니다.',
+          items: ['color', 'normal', 'roughness'].flatMap(map => ['body', 'props-1', 'props-2', 'octopus', 'small-creatures'].map(set => ({ image: `media/process/foodtruck/map-${set}-${map}.jpg` })))
         },
         {
           type: 'stills', eyebrow: 'Turnaround', heading: 'Every side', layout: 'lead',

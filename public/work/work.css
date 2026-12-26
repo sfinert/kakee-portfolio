@@ -357,6 +357,8 @@
 /* A sheet of texture maps: small squares, six to a row. */
 .wk-stills--maps .wk-stills__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .wk-stills--maps figure img { aspect-ratio: 1; }
+/* A sheet where each row is one kind of map for the same five sets: five to a row at every width, so a row never mixes kinds. */
+.wk-stills--five .wk-stills__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
 /* Six squares, three to a row. */
 .wk-stills--trio .wk-stills__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 /* Source clips: ten squares in two rows, then the two wide ones. */
@@ -429,6 +431,7 @@
   .wk-stills--quad .wk-stills__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .wk-stills--maps .wk-stills__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .wk-stills--maps figcaption span:last-child { display: none; }
+  .wk-stills--five .wk-stills__grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
   .wk-stills--trio .wk-stills__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .wk-stills--clips .wk-stills__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .wk-stills--clips figure { grid-column: auto; }
