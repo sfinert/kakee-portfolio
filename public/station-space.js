@@ -17,7 +17,7 @@ const coarse = matchMedia('(pointer: coarse)');
 // A file:// page cannot upload its own images to WebGL, so it keeps the still without fetching the data.
 const local = location.protocol === 'file:';
 // stage.js runs after this module and sets up the stage, so wait for the document to finish.
-const init = () => { if (still && stage?.stepHooks && !local && !reduce.matches && !coarse.matches && innerWidth >= 760) setupStationSpace(still, stage); };
+const init = () => { if (still && stage?.stepHooks && !local && !reduce.matches) setupStationSpace(still, stage); };
 if (document.readyState === 'loading') addEventListener('DOMContentLoaded', init, { once: true });
 else setTimeout(init);
 
@@ -31,7 +31,7 @@ function setupStationSpace(still, stage) {
   const cue = document.createElement('p');
   cue.className = 'space-cue';
   cue.setAttribute('aria-hidden', 'true');
-  cue.innerHTML = '<i></i><span>Scroll · 공간으로 들어가기</span>';
+  cue.innerHTML = `<i></i><span>${coarse.matches ? 'Swipe' : 'Scroll'} · 공간으로 들어가기</span>`;
   stage.append(cue);
 
   let space;
@@ -66,9 +66,9 @@ function setupStationSpace(still, stage) {
       }
       sync(true);
     }, { once: true });
-    // The 4K plate only where the GPU can hold it; otherwise the still itself.
+    // The 4K plate only on larger screens whose GPU can hold it; phones and tablets project the still itself.
     const probe = document.createElement('canvas').getContext('webgl');
-    const fits = probe && probe.getParameter(probe.MAX_TEXTURE_SIZE) >= 4320;
+    const fits = !coarse.matches && innerWidth >= 760 && probe && probe.getParameter(probe.MAX_TEXTURE_SIZE) >= 4320;
     probe?.getExtension('WEBGL_lose_context')?.loseContext();
     plate.src = still.currentSrc || still.src || still.dataset.src;
     // The 4K plate is not needed for the first paint: it loads when the page is idle and takes over unseen.
