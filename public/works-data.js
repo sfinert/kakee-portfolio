@@ -97,7 +97,8 @@ export const projectData = {
     viewport: { src: 'assets/jonglu.glb', poster: 'media/works/jonglu-textured.jpg' },
     stills: [
       { src: 'media/works/jonglu-textured.jpg', label: 'TEXTURED RENDER', alt: '기와지붕과 나무 기둥, 난간에 텍스처를 입힌 종루 렌더' },
-      { src: 'media/works/jonglu.jpg', label: 'CLAY PREVIEW', alt: '기와지붕과 난간이 보이는 종루의 클레이 렌더' }
+      { src: 'media/works/jonglu.jpg', label: 'CLAY PREVIEW', alt: '기와지붕과 난간이 보이는 종루의 클레이 렌더' },
+      { src: 'media/works/jonglu-statue.jpg', label: 'STATUE · CLAY', alt: '거북과 뱀, 용, 호랑이, 봉황을 한 덩어리로 엮은 사신상의 클레이 렌더' }
     ]
   },
   nyarlathotep: {
@@ -112,6 +113,22 @@ export const projectData = {
       { src: 'media/nyarlathotep.jpg', label: 'SCULPTURE', alt: '어두운 배경에 고리형 실루엣을 두른 Nyarlathotep 조형' }
     ],
     source: 'https://www.instagram.com/kakeekukeko/reel/DGa-LGnzRxI/'
+  },
+  saveme: {
+    name: ['SAVE ME'],
+    hero: { layout: 'cover', image: 'media/works/saveme/dark.jpg' },
+    eyebrow: 'AUDIOVISUAL · BLENDER, PYTHON',
+    title: 'SAVE ME',
+    copy: '무너진 아치 앞에 선 인물 하나를 두고, 붉은빛과 흰빛이 번갈아 공간을 드러내는 뮤직 필름입니다. 폐허의 구도와 라이팅, 합성까지 영상 전체를 혼자 작업했습니다.',
+    tools: ['BLENDER CYCLES', 'PYTHON COMPOSITING', 'TRIPO'],
+    videos: [{ src: 'media/works/saveme/film.mp4', poster: 'media/works/saveme/frame-01.jpg', label: 'SAVE ME · 00:39' }],
+    stills: [
+      { src: 'media/works/saveme/dark.jpg', label: 'DARK', alt: '무너진 벽돌 아치 안에 선 검은 인물과 왼쪽 벽을 비추는 붉은빛' },
+      { src: 'media/works/saveme/bright.jpg', label: 'BRIGHT', alt: '흰빛이 폐허 전체를 밝힌 같은 장면' },
+      { src: 'media/works/saveme/frame-01.jpg', label: '01', alt: '붉은빛이 아치와 인물을 비추는 세로 장면' },
+      { src: 'media/works/saveme/frame-02.jpg', label: '02', alt: '위에서 내려온 흰빛 속에 선 인물의 세로 장면' },
+      { src: 'media/works/saveme/frame-03.jpg', label: '03', alt: '화면 전체가 붉게 물든 세로 장면' }
+    ]
   },
   bluemidnight: {
     name: ['Blue', 'Midnight'],

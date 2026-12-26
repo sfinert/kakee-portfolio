@@ -260,6 +260,8 @@ function spec(section, number, page, data) {
   const credit = data.tools.find(tool => tool.startsWith('CREDIT:'));
   if (credit) rows.push(['Credit', esc(credit.slice(7).trim().toLowerCase())]);
   for (const [name, value] of section.extra || []) rows.push([name, esc(value)]);
+  // Third-party assets whose licence asks for attribution: title and author link to the asset's page.
+  if (section.assets) rows.push(['Assets', `<ul>${section.assets.map(asset => `<li>${asset.href ? `<a href="${attr(asset.href)}" target="_blank" rel="noopener">${esc(asset.text)}</a>` : esc(asset.text)}</li>`).join('')}</ul>`]);
   if (section.highlights !== false && data.highlights) rows.push(['Notes', `<ul>${data.highlights.map(line => `<li>${esc(line)}</li>`).join('')}</ul>`]);
   if (data.source) rows.push(['Source', `<a class="wk-link" href="${attr(data.source)}" target="_blank" rel="noopener"><span>Instagram</span><span aria-hidden="true">↗</span></a>`]);
   return `    <section class="wk-spec" aria-labelledby="spec-title">

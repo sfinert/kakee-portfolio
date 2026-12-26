@@ -9,7 +9,7 @@ module.exports = {
   // The Brief's headline is the work's name. sub is the line under it: whose concept or reference it began from,
   // where it was made and with what. It ends on a noun, with no full stop.
   // The order of the Work grid; "Next" follows it and wraps around.
-  order: ['foodtruck', 'station', 'lantern', 'game-controller', 'classroom', 'alley', 'keychain', 'jonglu', 'nyarlathotep', 'ritual', 'revenant', 'heavener', 'bluemidnight'],
+  order: ['foodtruck', 'station', 'lantern', 'game-controller', 'classroom', 'alley', 'keychain', 'jonglu', 'nyarlathotep', 'ritual', 'revenant', 'heavener', 'saveme', 'bluemidnight'],
 
   pages: {
     revenant: {
@@ -67,6 +67,34 @@ module.exports = {
           items: ['01', '02', '03', '04'].map(number => ({ image: `media/process/alley/handpaint-${number}.jpg` }))
         },
         { type: 'spec' }
+      ]
+    },
+
+    saveme: {
+      name: 'SAVE ME',
+      title: ['SAVE', 'ME'],
+      group: 'Moving Image',
+      hero: { kind: 'cover', image: 'media/works/saveme/dark.jpg', position: '50% 44%' },
+      thumb: 'media/works/saveme/dark.jpg',
+      sub: 'CAARL의 싱글 ‘SAVE_ME’ 첫 공개를 위해 Blender Cycles로 렌더하고 Python으로 붉은 조명을 합성한 39초 세로 홍보 영상',
+      notice: '영상에 붉은빛과 흰빛이 강하게 번쩍이는 장면이 있습니다. 재생하면 소리가 나옵니다.',
+      sections: [
+        {
+          type: 'film', eyebrow: 'Film', heading: 'Full length', note: '강한 섬광이 반복됩니다. 빛에 민감하다면 재생에 주의해 주세요.',
+          videos: [{ src: 'media/works/saveme/film.mp4', ratio: [9, 16] }]
+        },
+        { type: 'stills', eyebrow: 'Stills', heading: 'Dark to bright', layout: 'pair', items: [{ image: 'media/works/saveme/dark.jpg' }, { image: 'media/works/saveme/bright.jpg' }] },
+        { type: 'stills', eyebrow: 'Frames', heading: 'Three lights', layout: 'trio', items: ['01', '02', '03'].map(number => ({ image: `media/works/saveme/frame-${number}.jpg` })) },
+        {
+          type: 'spec',
+          extra: [['Artist', 'CAARL'], ['Type', '커미션 · 싱글 홍보 영상'], ['Character', 'Tripo로 생성한 3D 모델']],
+          assets: [
+            { text: 'Quixel Megascans' },
+            { text: '3 English Oak, Yagiz (CC BY 4.0)', href: 'https://www.fab.com/listings/8a517c31-6e78-4a42-b84d-3dc65026660f' },
+            { text: 'Ivy Plane, Nicholas 3D (CC BY 4.0)', href: 'https://www.fab.com/listings/f33b8606-9ad8-4b5b-9329-314886e562a3' },
+            { text: 'CC0 - Candle, plaggy', href: 'https://www.fab.com/listings/68eb4368-e5e5-44d7-ba2c-da31f98d82aa' }
+          ]
+        }
       ]
     },
 
@@ -278,6 +306,7 @@ module.exports = {
       sections: [
         { type: 'viewer', note: '지붕과 구조를 돌려 볼 수 있습니다.' },
         { type: 'stills', eyebrow: 'Stills', heading: 'Clay to texture', layout: 'pair', items: [{ image: 'media/works/jonglu.jpg' }, { image: 'media/works/jonglu-textured.jpg' }] },
+        { type: 'stills', eyebrow: 'Statue', heading: 'Reworked by hand', layout: 'single', note: '3D AI로 만든 형태를 직접 재가공한 사신상.', items: [{ image: 'media/works/jonglu-statue.jpg' }] },
         { type: 'spec' }
       ]
     }
