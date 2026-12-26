@@ -165,6 +165,11 @@ module.exports = {
           ]
         },
         {
+          type: 'stills', eyebrow: 'Process', heading: 'Color & normal maps', layout: 'maps',
+          note: '차체, 소품 두 장, 문어, 작은 문어와 물고기, 유리의 텍스처. 앞의 6장이 컬러 맵, 뒤의 6장이 같은 순서의 노멀 맵입니다.',
+          items: ['color', 'normal'].flatMap(map => ['body', 'props-1', 'props-2', 'octopus', 'small-creatures', 'glass'].map(set => ({ image: `media/process/foodtruck/map-${set}-${map}.jpg` })))
+        },
+        {
           type: 'stills', eyebrow: 'Turnaround', heading: 'Every side', layout: 'lead',
           items: [
             { video: 'media/works/food-truck.mp4', poster: 'media/works/food-truck-poster.jpg', ratio: [1400, 976], caption: ['360° render', '00:11'], label: '푸드트럭 360도 턴테이블 렌더' },
