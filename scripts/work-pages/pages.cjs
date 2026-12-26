@@ -9,7 +9,7 @@ module.exports = {
   // The Brief's headline is the work's name. sub is the line under it: whose concept or reference it began from,
   // where it was made and with what. It ends on a noun, with no full stop.
   // The order of the Work grid; "Next" follows it and wraps around.
-  order: ['foodtruck', 'station', 'lantern', 'game-controller', 'classroom', 'alley', 'keychain', 'jonglu', 'nyarlathotep', 'ritual', 'revenant', 'heavener', 'saveme', 'bluemidnight'],
+  order: ['foodtruck', 'station', 'lantern', 'game-controller', 'classroom', 'alley', 'keychain', 'jonglu', 'nyarlathotep', 'ritual', 'revenant', 'heavener', 'saveme', 'bluemidnight', 'girlandsnake'],
 
   pages: {
     revenant: {
@@ -110,6 +110,25 @@ module.exports = {
         {
           type: 'film', eyebrow: 'Film', heading: 'Eight seconds',
           videos: [{ src: 'media/works/bluemidnight/film.mp4', poster: 'media/works/bluemidnight/film.jpg', ratio: [1, 1], loop: true, caption: ['AI film', '00:08'], label: '푸른 밤의 인물을 담은 세 컷의 영상' }]
+        },
+        { type: 'spec' }
+      ]
+    },
+
+    girlandsnake: {
+      name: 'Girl and Snake',
+      title: ['Girl and', 'Snake'],
+      group: 'Moving Image',
+      hero: { kind: 'cover', video: 'media/stage/girlandsnake.mp4', poster: 'media/stage/girlandsnake.jpg', position: '40% 50%' },
+      og: 'media/works/girlandsnake/film.jpg',
+      thumb: 'media/works/girlandsnake/film.jpg',
+      sub: '직접 그린 일러스트를 소녀와 뱀으로 분리해 이미지 레퍼런스로 넣고, Higgsfield의 Seedance 2.6으로 생성한 12초 AI 영상',
+      sections: [
+        { type: 'stills', eyebrow: 'Illustration', heading: 'Hand-drawn original', layout: 'pair wk-stills--below', note: '영상의 출발점이 된 손그림. 어두운 버전과 밝은 버전.', items: [{ image: 'media/works/girlandsnake/illustration-dark.jpg' }, { image: 'media/works/girlandsnake/illustration-light.jpg' }] },
+        { type: 'stills', eyebrow: 'Reference', heading: 'Girl, snake', layout: 'pair wk-stills--below', note: '일러스트를 AI로 소녀와 뱀으로 분리한 이미지. 영상을 생성할 때 두 장을 레퍼런스로 넣었습니다.', items: [{ image: 'media/works/girlandsnake/reference-girl.jpg' }, { image: 'media/works/girlandsnake/reference-snake.jpg' }] },
+        {
+          type: 'film', eyebrow: 'Film', heading: 'Drawing in motion', note: '소리는 꺼진 채 재생됩니다. 플레이어에서 켤 수 있습니다.',
+          videos: [{ src: 'media/works/girlandsnake/film.mp4', poster: 'media/works/girlandsnake/film.jpg', ratio: [16, 9], loop: true, controls: true, caption: ['AI film · Seedance 2.6', '00:12'], label: '뱀이 누운 소녀의 입으로 들어가 눈으로 빠져나오는 영상' }]
         },
         { type: 'spec' }
       ]

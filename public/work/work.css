@@ -341,6 +341,9 @@
   text-transform: uppercase;
 }
 .wk-stills figcaption { position: absolute; right: 14px; bottom: 12px; left: 14px; pointer-events: none; text-shadow: 0 1px 10px rgba(0, 0, 0, .7); }
+/* Pale pictures: the caption sits under the picture instead of on it. */
+.wk-stills--below figure { background: none; }
+.wk-stills--below figcaption { position: static; padding-top: 12px; color: var(--dim); text-shadow: none; }
 /* One large with two beside it; one large with four; two side by side; one alone. */
 .wk-stills--lead .wk-stills__grid { grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
 .wk-stills--lead figure:first-child { grid-row: span 2; }

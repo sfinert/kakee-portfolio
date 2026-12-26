@@ -212,7 +212,7 @@ function film(section, number, page, data) {
     const caption = video.caption || (parts.length > 1 ? [parts.slice(0, -1).join(' · '), parts[parts.length - 1]] : parts);
     const label = video.label || `${page.name} 영상`;
     const player = video.loop
-      ? `<video data-inview src="${up(check(video.src))}" poster="${up(check(poster))}" muted loop playsinline preload="none" aria-label="${attr(label)}"></video>`
+      ? `<video data-inview src="${up(check(video.src))}" poster="${up(check(poster))}" muted loop playsinline${video.controls ? ' controls' : ''} preload="none" aria-label="${attr(label)}"></video>`
       : `<video data-film src="${up(check(video.src))}" poster="${up(check(poster))}" controls playsinline preload="none" aria-label="${attr(label)}"></video>`;
     return `        <figure class="wk-film__frame" style="--ar:${ratio(video.ratio)}" data-reveal>
           ${player}
