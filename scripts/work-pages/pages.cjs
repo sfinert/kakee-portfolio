@@ -129,7 +129,7 @@ module.exports = {
       thumb: 'media/works/girlandsnake/film.jpg',
       sub: '직접 그린 일러스트를 소녀와 뱀으로 분리해 이미지 레퍼런스로 넣고, Higgsfield의 Seedance 2.6으로 생성한 12초 AI 영상',
       sections: [
-        { type: 'stills', eyebrow: 'Illustration', heading: 'Hand-drawn original', layout: 'pair wk-stills--below', note: '영상의 출발점이 된 손그림. 어두운 버전과 밝은 버전.', items: [{ image: 'media/works/girlandsnake/illustration-dark.jpg' }, { image: 'media/works/girlandsnake/illustration-light.jpg' }] },
+        { type: 'stills', eyebrow: 'Illustration', heading: 'Hand-drawn original', layout: 'pair wk-stills--below', note: '영상의 출발점이 된 손그림. 어두운 버전과 밝은 버전.', items: [{ image: 'media/works/girlandsnake/illustration-dark-2.jpg' }, { image: 'media/works/girlandsnake/illustration-light-2.jpg' }] },
         { type: 'stills', eyebrow: 'Reference', heading: 'Girl, snake', layout: 'pair wk-stills--below', note: '일러스트를 AI로 소녀와 뱀으로 분리한 이미지. 영상을 생성할 때 두 장을 레퍼런스로 넣었습니다.', items: [{ image: 'media/works/girlandsnake/reference-girl.jpg' }, { image: 'media/works/girlandsnake/reference-snake.jpg' }] },
         {
           type: 'film', eyebrow: 'Film', heading: 'Drawing in motion', note: '소리는 꺼진 채 재생됩니다. 플레이어에서 켤 수 있습니다.',
