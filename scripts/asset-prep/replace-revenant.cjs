@@ -174,6 +174,7 @@ if (film > 50) console.warn(`The film is ${film.toFixed(0)} MB. GitHub warns abo
 if (live) {
   // The points on the home page move to the soundtrack, so its analysis is redone from the new cut.
   execFileSync(process.execPath, [path.join(__dirname, 'build-audio-bands.cjs')], { stdio: 'inherit' });
+  console.warn('The home corridor (public/assets/revenant-room/film.json) lists the lights of every frame of the old cut. If the passage or its lights changed, it has to be measured again; see HANDOFF.md.');
   console.log('Done. Check exports/revenant-check-*.jpg, then commit and push public/media and public/assets/revenant-hero-data.js.');
 } else {
   console.log('Done (written outside public/, so the sound analysis was left alone).');

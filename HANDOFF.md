@@ -10,7 +10,8 @@ ZIP을 통째로 풀고 `Kakee-Portfolio/OPEN-PORTFOLIO.html`을 Edge 또는 Chr
 |---|---|
 | 홈 스테이지(다섯 컷)의 내용과 배치 | `public/index.html`, `public/stage.css` |
 | 컷 전환 안무, 휠·스와이프·키 입력, 작품 자동 순환 | `public/stage.js` |
-| 복도 3D와 포인트, 영상 재생 | `public/hero-field.js`, `public/hero.css` |
+| 포인트, 영상 재생, 카메라 | `public/hero-field.js`, `public/hero.css` |
+| 들어가는 복도 | `public/revenant-room.js`, `public/assets/revenant-room/` |
 | 홈 배경용 루프 영상 | `public/media/stage/` |
 | 작품 카드와 카테고리 | `public/works.html`, `public/main.js`, `public/works.css` |
 | 작품 데이터(소개글·툴·스펙·이미지 설명) | `public/works-data.js` |
@@ -52,7 +53,7 @@ npm run build
 - 검색 노출을 막으려고 모든 페이지에 `<meta name="robots" content="noindex, …">`를 넣었습니다. 작품 페이지는 `scripts/work-pages/build.cjs`의 템플릿에 있습니다. 다시 검색에 나오게 하려면 이 줄을 지웁니다.
 - 공유 미리보기용 `og:` 주소와 `404.html`은 `https://sfinert.github.io/kakee-portfolio/` 기준입니다. 도메인을 옮기면 `index.html`, `works.html`, `404.html`의 주소를 함께 바꿉니다.
 
-- 홈은 60fps Revenant 영상에서 원본 Blender 카메라와 정렬한 실시간 복도로 전환됩니다. 복도 중앙의 Revenant 형상에서 샘플링한 24,000개 포인트가 커서와 사운드에 반응합니다. 소리 있는 자동재생이 차단되면 영상이 무음으로 시작하고 스피커 버튼으로 소리를 켤 수 있습니다.
+- 홈은 60fps Revenant 영상에서 원본 Blender 카메라와 정렬한 복도 안으로 들어갑니다. 복도는 형상 없이 렌더한 빈 복도(조명별 정지 화면 14장과 기본 조명 1장)를 매 프레임 영상의 조명 비율대로 섞어 실제 깊이 위에 그리고, 형상과 잔상은 재생 중인 영상에서 떼어 옵니다. 곡 전체의 조명 순서는 `film.json`에 프레임별로 적혀 있어서, 지금 올라간 컷의 `revenant.mp4`에만 맞습니다. 영상의 구간이나 조명이 바뀌면 다시 측정해야 합니다(작업 파일은 Soro PC의 `Revenant_Loathe/_scroll_test`). 휴대폰은 `small/`의 작은 그림을 씁니다. 복도 파일을 못 읽으면(파일로 직접 열 때 포함) 영상만 보이고 안으로 들어가지 않습니다. 복도 중앙의 Revenant 형상에서 샘플링한 24,000개 포인트가 커서와 사운드에 반응합니다. 소리 있는 자동재생이 차단되면 영상이 무음으로 시작하고 스피커 버튼으로 소리를 켤 수 있습니다.
 - Work는 총 11개이며 3D 10개, AI 1개, TouchDesigner 2개가 있습니다. 일부 작품은 두 분류에 포함됩니다. Nowhere2Run 내용은 Revenant 항목에 통합했습니다.
 - Nyarlathotep은 `Project niala 2.obj`로 교체한 네 파트 모델입니다. Nyarlathotep, Field Lamp, Keychain, Game Controller, Jonglu, Guitar에 3D 뷰어가 있습니다. Keychain과 Game Controller의 완성 텍스처는 렌더 이미지에서 볼 수 있습니다.
 
@@ -86,7 +87,7 @@ Revenant 영상의 새 마스터가 나오면 아래 한 줄로 사이트의 Rev
 node scripts/asset-prep/replace-revenant.cjs "/path/to/Revenant_4K_final.mp4"
 ```
 
-복도 메시를 갱신할 때는 아래처럼 Blender 5.2 프로젝트를 사용합니다. `exports/`가 없다면 먼저 만듭니다. 홈 영상을 바꾼 뒤 사운드 반응도 바꿀 때는 FFmpeg가 PATH에 있는 상태에서 `node scripts/asset-prep/build-audio-bands.cjs`를 실행합니다.
+포인트의 형상과 복도 범위(`revenant-corridor-data.js`)를 갱신할 때는 아래처럼 Blender 5.2 프로젝트를 사용합니다. `exports/`가 없다면 먼저 만듭니다. 홈 영상을 바꾼 뒤 사운드 반응도 바꿀 때는 FFmpeg가 PATH에 있는 상태에서 `node scripts/asset-prep/build-audio-bands.cjs`를 실행합니다.
 
 ```shell
 blender -b --disable-autoexec source-assets/revenant/Revenant1.blend --python scripts/asset-prep/export-revenant-corridor.py -- exports/revenant-corridor.json
