@@ -70,7 +70,7 @@ export const projectData = {
   'game-controller': {
     name: ['VHS:', 'Game Boy'],
     hero: { layout: 'split', image: 'media/works/game-controller.jpg' },
-    eyebrow: 'ENVIRONMENT · MAYA',
+    eyebrow: 'ENVIRONMENT & PROP · MAYA',
     title: 'VHS: GAME BOY',
     copy: '휴대용 게임기와 게임 팩, 스케이트보드, 딱지로 꾸민 공간입니다. 원본 조명 렌더와 VHS 효과를 더한 버전을 함께 볼 수 있습니다.',
     tools: ['MAYA', 'ENVIRONMENT', 'PROP MODELING'],
