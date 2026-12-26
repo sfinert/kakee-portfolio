@@ -38,7 +38,35 @@ function setupHero(hero) {
   const isReady = () => awake && video.readyState >= 2 && (motion.matches || !!field || fieldFailed);
   const checkReady = () => { if (isReady()) waiters.splice(0).forEach(resolve => resolve()); };
   video.addEventListener('loadeddata', checkReady);
-  video.volume = .22;
+
+  // Volume. The slider runs 0 to 1 and is squared, which sounds even to the ear; the song starts at .15.
+  const slider = hero.querySelector('.hero__volume input');
+  const LEVEL = .39;
+  let level = LEVEL;
+  try { level = Number(sessionStorage.getItem('film-level')) || LEVEL; } catch {}
+  // iPhone and iPad ignore video.volume, so there the sound goes through a gain node, made on the first tap.
+  const fixedVolume = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  let audio;
+  let gain;
+  function routeAudio() {
+    const Context = window.AudioContext || window.webkitAudioContext;
+    if (!fixedVolume || !Context) return;
+    audio ??= new Context();
+    // The video is only handed over once the context really runs; before that it would fall silent.
+    audio.resume().then(() => {
+      if (gain || audio.state !== 'running') return;
+      gain = audio.createGain();
+      gain.gain.value = level ** 2;
+      audio.createMediaElementSource(video).connect(gain).connect(audio.destination);
+    }).catch(() => {});
+  }
+  function setLevel(value) {
+    level = value;
+    video.volume = level ** 2;
+    if (gain) gain.gain.value = level ** 2;
+    try { sessionStorage.setItem('film-level', String(level)); } catch {}
+  }
+  video.volume = level ** 2;
 
   function syncControls() {
     const playLabel = video.paused ? '재생' : '일시정지';
@@ -49,6 +77,11 @@ function setupHero(hero) {
     play.setAttribute('aria-label', playLabel);
     sound.title = soundLabel;
     sound.setAttribute('aria-label', soundLabel);
+    if (slider) {
+      const shown = video.muted ? 0 : Math.round(level * 100);
+      slider.value = shown;
+      slider.style.setProperty('--level', `${shown}%`);
+    }
   }
 
   function syncPlayback(allowSilentFallback = true) {
@@ -89,12 +122,42 @@ function setupHero(hero) {
   sound.addEventListener('click', () => {
     video.muted = !video.muted;
     if (!video.muted) {
+      routeAudio();
       manualPlay = true;
       if (holding) holdReleased = true;
       syncPlayback(false);
     }
     syncControls();
   });
+  if (slider) {
+    const box = slider.parentElement;
+    let closing = 0;
+    // A touch screen has no hover: the slider opens with the sound button and closes by itself.
+    const linger = () => {
+      box.classList.add('is-open');
+      clearTimeout(closing);
+      closing = setTimeout(() => box.classList.remove('is-open'), 3500);
+    };
+    sound.addEventListener('click', () => { if (!video.muted) linger(); });
+    slider.addEventListener('input', () => {
+      const value = slider.value / 100;
+      const wasMuted = video.muted;
+      video.muted = value === 0;
+      if (value) setLevel(value);
+      if (value && wasMuted) {
+        routeAudio();
+        manualPlay = true;
+        if (holding) holdReleased = true;
+        syncPlayback(false);
+      }
+      linger();
+      syncControls();
+    });
+    // Dragging or arrowing the slider must not turn the page to the next cut.
+    for (const event of ['keydown', 'touchstart', 'touchmove', 'touchend']) {
+      slider.addEventListener(event, item => { if (item.key !== 'Tab') item.stopPropagation(); }, { passive: true });
+    }
+  }
   for (const event of ['play', 'pause', 'volumechange']) {
     video.addEventListener(event, syncControls);
   }
