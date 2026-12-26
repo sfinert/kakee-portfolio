@@ -193,7 +193,6 @@ module.exports = {
       finals: ['media/works/classroom-blue.jpg', 'media/works/classroom-green.jpg'],
       sub: '한국과 일본의 무속 문화에서 영감을 받아, 오래되고 으스스한 분위기로 새로 구성한 교실 환경',
       sections: [
-        { type: 'stills', eyebrow: 'Lighting', heading: 'Second light', layout: 'single', items: [{ image: 'media/works/classroom-green.jpg' }] },
         { type: 'spec' }
       ]
     },
