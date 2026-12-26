@@ -141,6 +141,8 @@ module.exports = {
       group: 'Worlds & Objects',
       hero: { kind: 'figure', image: 'media/nyarlathotep.jpg' },
       thumb: 'media/nyarlathotep.jpg',
+      // The only still is the tall cover of the Instagram reel; the thumbnail is its middle, the full view the whole frame.
+      finals: [{ image: 'media/works/nyarlathotep-thumb.jpg', full: 'media/nyarlathotep.jpg', label: 'Sculpture' }],
       sub: 'H. P. Lovecraft의 우주적 공포에서 출발해, 이유 없이 밀려오는 불안을 Nomad Sculpt와 iPad로 조형한 입체 스터디',
       sections: [
         { type: 'viewer', note: 'Nomad Sculpt에서 작업할 때의 클레이 매트캡 그대로 돌려 볼 수 있습니다.' },
