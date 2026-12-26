@@ -212,6 +212,29 @@ html:has(.stage-page), .stage-page { height: 100%; overflow: hidden; overscroll-
 .rail .rail__sound button { width: 30px; height: 30px; background: #0a102066; }
 .rail .rail__sound svg { width: 15px; height: 15px; }
 .stage.is-media .rail__sound { opacity: 0; pointer-events: none; }
+/* Volume: a thin line beside the sound button, there only while the pointer, the focus or a tap calls for it. */
+.rail__sound { position: relative; }
+.hero__volume {
+  position: absolute;
+  left: 30px;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 12px 0 10px;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity .25s ease, visibility .25s;
+}
+.hero__volume::before { position: absolute; z-index: -1; inset: 0 0 0 4px; border: 1px solid #ffffff2e; border-radius: 99px; background: #0a0d12e6; content: ''; }
+.rail__sound:has(.hero__sound:is(:hover, :focus-visible)) .hero__volume,
+.hero__volume:is(:hover, :focus-within, .is-open) { opacity: 1; visibility: visible; }
+.stage.is-media .hero__volume { opacity: 0; visibility: hidden; }
+.hero__volume input { width: 84px; height: 30px; margin: 0; background: none; cursor: pointer; -webkit-appearance: none; appearance: none; }
+.hero__volume input::-webkit-slider-runnable-track { height: 2px; background: linear-gradient(90deg, #fff var(--level, 39%), #ffffff4d var(--level, 39%)); }
+.hero__volume input::-moz-range-track { height: 2px; background: linear-gradient(90deg, #fff var(--level, 39%), #ffffff4d var(--level, 39%)); }
+.hero__volume input::-webkit-slider-thumb { width: 10px; height: 10px; margin-top: -4px; border: 0; border-radius: 50%; background: #fff; -webkit-appearance: none; appearance: none; }
+.hero__volume input::-moz-range-thumb { width: 10px; height: 10px; border: 0; border-radius: 50%; background: #fff; }
 
 /* Cuts */
 .cut { position: absolute; inset: 0; z-index: 4; visibility: hidden; pointer-events: none; }
@@ -487,6 +510,10 @@ html:has(.stage-page), .stage-page { height: 100%; overflow: hidden; overscroll-
   .rail > button { justify-content: flex-end; padding: 0 3px 0 0; }
   .rail > button span { display: none; }
   .rail .rail__sound { align-items: flex-end; }
+  /* The rail is on the right here, so the line opens to the left. */
+  .hero__volume { right: 30px; left: auto; height: 36px; bottom: -3px; padding: 0 10px 0 12px; }
+  .hero__volume::before { inset: 0 4px 0 0; }
+  .hero__volume input { width: 108px; height: 36px; }
 
   .cut { display: flex; flex-direction: column; padding: var(--top) var(--rail) 16px var(--gx); }
   .cut > * { position: static; width: auto; }

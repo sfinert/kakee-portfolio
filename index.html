@@ -23,7 +23,7 @@
   <script>(function (root) { var asked = new URLSearchParams(location.search).get('hero'); var hero = asked === 'revenant' || asked === 'shinjuku' ? asked : location.hash === '#shinjuku' ? 'shinjuku' : 'revenant'; root.dataset.hero = hero; if (hero === 'revenant') { var link = document.createElement('link'); link.rel = 'preload'; link.as = 'image'; link.href = 'media/works/revenant-poster.jpg'; link.setAttribute('fetchpriority', 'high'); document.head.appendChild(link); } })(document.documentElement);</script>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="hero.css">
-  <link rel="stylesheet" href="stage.css?v=20261227">
+  <link rel="stylesheet" href="stage.css?v=20261227b">
   <noscript><style>
     html, body.stage-page { height: auto; overflow: auto; }
     .stage { position: static; }
@@ -93,6 +93,7 @@
         <button class="hero__play" type="button" aria-label="재생" title="재생">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="icon-play" d="m9 5 10 7-10 7Z"/><path class="icon-pause" d="M9 6v12m6-12v12"/></svg>
         </button>
+        <label class="hero__volume"><input type="range" min="0" max="100" step="1" value="39" aria-label="음량"></label>
         <button class="hero__sound" type="button" aria-label="소리 켜기" title="소리 켜기">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h4l5-4v12l-5-4H4z"/><path class="icon-wave" d="M16 9a4 4 0 0 1 0 6m2-8a7 7 0 0 1 0 10"/><path class="icon-muted" d="m16.5 10 4 4m0-4-4 4"/></svg>
         </button>

@@ -7,8 +7,9 @@ import * as THREE from 'three';
 const PLATE = 'media/stage/station-space-plate-4k.jpg';
 // How far the first scroll carries the camera into the platform, in metres.
 const DEPTH = 4;
-// The hero cut that owns the space; elsewhere (the Worlds reel) the same still stays a plain still.
+// The hero cut that owns the space, and the reel whose card can be walked into as well.
 const CUT = 'shinjuku';
+const REEL = 'worlds';
 
 const still = document.querySelector('.backdrops [data-work="station"]');
 const stage = document.querySelector('#stage');
@@ -22,7 +23,8 @@ if (document.readyState === 'loading') addEventListener('DOMContentLoaded', init
 else setTimeout(init);
 
 // At rest the Shinjuku hero is the still. In the Shinjuku variant the step down to the Kakee cut walks the
-// camera into the station, and the step back up walks it out to the still again.
+// camera into the station, and the step back up walks it out to the still again. As a card of the Worlds reel it
+// works like the Classroom: the first step down enters, the next one leaves the cut, a step up walks back out.
 function setupStationSpace(still, stage) {
   const canvas = document.createElement('canvas');
   canvas.className = 'backdrop backdrop--space';
@@ -37,7 +39,11 @@ function setupStationSpace(still, stage) {
   let space;
   let loading = false;
   let failed = false;
+  // Walked in from the Worlds card (not used by the hero, where the cuts themselves move the camera).
   let inside = false;
+  const card = stage.querySelector(`#${REEL} .card[data-work="station"]`);
+  // Same reach as the Classroom: a mouse or trackpad on a screen wide enough.
+  const onCard = cut => cut === REEL && !coarse.matches && innerWidth >= 760 && !!card?.classList.contains('is-on');
 
   function load() {
     if (space || loading || failed) return;
@@ -88,6 +94,7 @@ function setupStationSpace(still, stage) {
   // space; in the Shinjuku variant the Kakee cut is set inside it too.
   const POSES = { [CUT]: 0, about: 1, contact: .6 };
   const goal = cut => !still.classList.contains('is-on') ? null
+    : onCard(cut) ? Number(inside)
     : cut === CUT ? 0 : stage.dataset.hero === 'shinjuku' && cut in POSES ? POSES[cut] : null;
   let aim = 0;
   let lastCut = stage.dataset.cut;
@@ -105,6 +112,19 @@ function setupStationSpace(still, stage) {
     aim = 0;
   }
 
+  function setInside(on) {
+    inside = on;
+    stage.classList.toggle('space-inside', on);
+    stage.holdReel?.(on);
+  }
+  stage.stepHooks.push(step => {
+    if (!space || document.hidden || !onCard(stage.dataset.cut) || !still.classList.contains('is-on')) return false;
+    if (step > 0 === inside) return false;
+    setInside(!inside);
+    sync(true);
+    return true;
+  });
+
   // Moving between two cuts of the space walks the camera (the first scroll from the hero is the walk in);
   // arriving any other way (a hash link, a wipe back from Worlds) lands on the pose directly.
   function sync(late) {
@@ -112,8 +132,11 @@ function setupStationSpace(still, stage) {
     const cut = stage.dataset.cut;
     const from = lastCut;
     lastCut = cut;
+    // Any other way off the card (next cut, another card, a rail button, a hash link) ends the walk.
+    if (inside && !(onCard(cut) && still.classList.contains('is-on'))) setInside(false);
     const target = goal(cut);
     cue.classList.toggle('is-on', !!space && target === 0);
+    if (target === 0) cue.classList.toggle('space-cue--reel', cut === REEL);
     if (!space) return;
     if (target === null) {
       // Another work is taking over: while a wipe passes over the still, the last frame stays put.
@@ -145,6 +168,7 @@ function setupStationSpace(still, stage) {
   document.addEventListener('visibilitychange', () => sync());
   reduce.addEventListener('change', () => {
     if (!reduce.matches) return;
+    if (inside) setInside(false);
     if (space) hide();
     canvas.remove();
     cue.remove();
