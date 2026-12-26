@@ -35,7 +35,11 @@ export const projectData = {
     copy: '신카이 마코토풍을 재현하기 위해, 색과 빛을 직접 그려 넣은 손맵을 중심으로 만든 일본 주택가 골목입니다. 레퍼런스로 삼은 배경 그림의 구도를 3D 공간으로 옮기고, 카메라가 움직여도 손으로 그린 한 장의 배경처럼 보이도록 했습니다.',
     tools: ['BLENDER', 'SUBSTANCE PAINTER', 'PHOTOSHOP'],
     specs: [['TEXTURES', 'Hand-painted']],
-    stills: [{ src: 'media/works/alley.jpg', label: 'FINAL RENDER', alt: '반사경과 블록 담, 자판기와 화분이 있는 일본 주택가 골목의 애니메이션풍 렌더' }]
+    stills: [{ src: 'media/works/alley.jpg', label: 'FINAL RENDER', alt: '반사경과 블록 담, 자판기와 화분이 있는 일본 주택가 골목의 애니메이션풍 렌더' },
+      { src: 'media/process/alley/handpaint-01.jpg', label: 'VENDING MACHINE', alt: '붓 자국이 보이는 자판기 음료병 손맵' },
+      { src: 'media/process/alley/handpaint-02.jpg', label: 'OLD WALL', alt: '덩굴이 붙은 낡은 벽 손맵' },
+      { src: 'media/process/alley/handpaint-03.jpg', label: 'LEAVES', alt: '덤불 잎 묶음 손맵' },
+      { src: 'media/process/alley/handpaint-04.jpg', label: 'PLANT POT', alt: '금속 반사를 붓으로 그려 넣은 화분 손맵' }]
   },
   classroom: {
     name: ['Classroom'],

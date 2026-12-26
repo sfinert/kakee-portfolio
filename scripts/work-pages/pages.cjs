@@ -61,6 +61,11 @@ module.exports = {
           type: 'film', eyebrow: 'Film', heading: 'Into the street',
           videos: [{ src: 'media/works/alley-loop.mp4', poster: 'media/works/alley-loop-poster.jpg', ratio: [16, 9], loop: true, caption: ['Camera move', '00:10'], label: '카메라가 골목 안으로 들어갔다 돌아오는 영상' }]
         },
+        {
+          type: 'stills', eyebrow: 'Process', heading: 'Hand-painted maps', layout: 'quad',
+          note: '빛과 그림자까지 색으로 그려 넣은 텍스처. 이 맵들이 화면에서 손으로 그린 배경의 질감을 만듭니다.',
+          items: ['01', '02', '03', '04'].map(number => ({ image: `media/process/alley/handpaint-${number}.jpg` }))
+        },
         { type: 'spec' }
       ]
     },
