@@ -8,6 +8,8 @@ const root = path.join(__dirname, '..', '..');
 const pub = path.join(root, 'public');
 const { order, pages } = require('./pages.cjs');
 const SITE = 'https://sfinert.github.io/kakee-portfolio/';
+// A stamp from the file's contents, so a browser fetches work.css and work.js again when they change.
+const stamp = file => '?v=' + require('crypto').createHash('md5').update(fs.readFileSync(path.join(pub, 'work', file))).digest('hex').slice(0, 8);
 
 // ---- Reading what the site already knows ----
 function readProjectData() {
@@ -305,7 +307,7 @@ function render(key, page, data) {
   <link rel="icon" href="../mark.svg" type="image/svg+xml">
   <link rel="preload" as="image" href="${up(preload)}" fetchpriority="high">
   <link rel="stylesheet" href="../style.css">
-  <link rel="stylesheet" href="work.css">
+  <link rel="stylesheet" href="work.css${stamp('work.css')}">
   <script>document.documentElement.classList.add('js');</script>${hasViewer ? `
   <script type="importmap">{"imports":{"three":"../vendor/three.module.js"}}</script>` : ''}
 </head>
@@ -351,7 +353,7 @@ ${body}
     <div class="footer-links"><a href="https://www.instagram.com/kakeekukeko/" target="_blank" rel="noreferrer">INSTAGRAM ↗</a><a href="../index.html#contact">CONTACT ↗</a><span>© 2026</span></div>
   </footer>
 
-  <script src="work.js" defer></script>${hasViewer ? `
+  <script src="work.js${stamp('work.js')}" defer></script>${hasViewer ? `
   <script type="module" src="work-viewer.js"></script>` : ''}
 </body>
 </html>
