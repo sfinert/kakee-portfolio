@@ -439,8 +439,9 @@ html:has(.stage-page), .stage-page { height: 100%; overflow: hidden; overscroll-
 .contact__col { position: absolute; left: var(--gx); right: var(--gx); top: var(--top); }
 .contact__title {
   margin: calc(var(--u) * 16) 0 0 -.05em;
-  font: 500 calc(var(--u) * 152)/1.02 var(--sans);
-  letter-spacing: -.08em;
+  /* The size of the opening "Worlds with a pulse." (2026-12-26: at 152 it filled the screen). */
+  font: 500 calc(var(--u) * 80)/1.08 var(--sans);
+  letter-spacing: -.06em;
   word-break: keep-all;
 }
 .contact__title .m { padding-bottom: .12em; margin-bottom: -.12em; }
@@ -527,7 +528,7 @@ html:has(.stage-page), .stage-page { height: 100%; overflow: hidden; overscroll-
   .card__cap { display: block; padding-top: 6px; font-size: calc(var(--k) * 11px); }
   .card__no { display: none; }
 
-  .contact__title { margin-top: 10px; font-size: min(17vw, 11vh); }
+  .contact__title { margin-top: 10px; font-size: min(15vw, 9.4vh); }
   .contact__mail { margin-top: 22px; font-size: calc(var(--k) * min(20px, 5.4vw)); }
   .contact__links { margin-top: 8px; }
   .contact__foot { flex-direction: column; gap: 2px; margin-top: auto; font-size: calc(var(--k) * 10px); }

@@ -117,35 +117,10 @@
       </div>
     </section>
 
-    <!-- The shared 3D viewer (project-viewer.js); work-viewer.js loads the model when this comes near the screen. -->
-    <section class="wk-viewer" aria-labelledby="viewer-title" data-viewer='{"src":"../assets/lantern.glb","poster":"../media/lantern-study.jpg","title":"FIELD LAMP"}'>
+    <section class="wk-stills wk-stills--feature" aria-labelledby="stills-3">
       <header class="wk-head">
-        <p class="wk-eyebrow"><span>03</span> · Model</p>
-        <h2 id="viewer-title">In the round</h2>
-      </header>
-      <div class="project-viewport" data-reveal>
-        <div class="viewport-stage" id="viewportStage"><img id="viewportPoster" alt="" hidden></div>
-        <div class="viewport-controls">
-          <span>드래그해서 회전 · 휠이나 두 손가락으로 확대</span>
-          <div class="viewport-buttons">
-            <div class="viewport-modes" role="group" aria-label="3D 표시 방식">
-              <button type="button" data-viewport-mode="matcap" aria-pressed="false" disabled hidden>Matcap</button>
-              <button type="button" data-viewport-mode="texture" aria-pressed="false" disabled hidden>Texture</button>
-              <button type="button" data-viewport-mode="clay" aria-pressed="true" disabled>Clay</button>
-              <button type="button" data-viewport-mode="wire" aria-pressed="false" disabled>Wire</button>
-            </div>
-            <button type="button" id="viewportReset" disabled>시점 초기화</button>
-            <button type="button" id="viewportFull">전체 화면</button>
-          </div>
-        </div>
-        <p id="viewportStatus" role="status"></p>
-      </div>
-    </section>
-
-    <section class="wk-stills wk-stills--feature" aria-labelledby="stills-4">
-      <header class="wk-head">
-        <p class="wk-eyebrow"><span>04</span> · Stills</p>
-        <h2 id="stills-4">Up close</h2>
+        <p class="wk-eyebrow"><span>03</span> · Stills</p>
+        <h2 id="stills-3">Up close</h2>
       </header>
       <div class="wk-stills__grid">
         <figure style="--ar:1.0000" data-reveal>
@@ -168,6 +143,31 @@
           <a href="../media/works/lantern-wire.jpg" target="_blank" rel="noopener"><img src="../media/works/lantern-wire.jpg" width="2048" height="2048" alt="랜턴의 와이어프레임 렌더" loading="lazy" decoding="async"></a>
           <figcaption><span>WIREFRAME</span><span>↗</span></figcaption>
         </figure>
+      </div>
+    </section>
+
+    <!-- The shared 3D viewer (project-viewer.js); work-viewer.js loads the model when this comes near the screen. -->
+    <section class="wk-viewer" aria-labelledby="viewer-title" data-viewer='{"src":"../assets/lantern.glb","poster":"../media/lantern-study.jpg","title":"FIELD LAMP"}'>
+      <header class="wk-head">
+        <p class="wk-eyebrow"><span>04</span> · Model</p>
+        <h2 id="viewer-title">In the round</h2>
+      </header>
+      <div class="project-viewport" data-reveal>
+        <div class="viewport-stage" id="viewportStage"><img id="viewportPoster" alt="" hidden></div>
+        <div class="viewport-controls">
+          <span>드래그해서 회전 · 휠이나 두 손가락으로 확대</span>
+          <div class="viewport-buttons">
+            <div class="viewport-modes" role="group" aria-label="3D 표시 방식">
+              <button type="button" data-viewport-mode="matcap" aria-pressed="false" disabled hidden>Matcap</button>
+              <button type="button" data-viewport-mode="texture" aria-pressed="false" disabled hidden>Texture</button>
+              <button type="button" data-viewport-mode="clay" aria-pressed="true" disabled>Clay</button>
+              <button type="button" data-viewport-mode="wire" aria-pressed="false" disabled>Wire</button>
+            </div>
+            <button type="button" id="viewportReset" disabled>시점 초기화</button>
+            <button type="button" id="viewportFull">전체 화면</button>
+          </div>
+        </div>
+        <p id="viewportStatus" role="status"></p>
       </div>
     </section>
 
