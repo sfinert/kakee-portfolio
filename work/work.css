@@ -351,9 +351,8 @@
 /* Texture maps: four small squares, since some sources are only 500px. */
 .wk-stills--quad .wk-stills__grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .wk-stills--quad figure img { aspect-ratio: 1; }
-/* A sheet of texture maps: one large square, then twelve small ones in two rows of six. */
-.wk-stills--maps .wk-stills__grid { grid-template-columns: repeat(8, minmax(0, 1fr)); }
-.wk-stills--maps figure:first-child { grid-column: span 2; grid-row: span 2; }
+/* A sheet of texture maps: small squares, six to a row. */
+.wk-stills--maps .wk-stills__grid { grid-template-columns: repeat(6, minmax(0, 1fr)); }
 .wk-stills--maps figure img { aspect-ratio: 1; }
 /* Six squares, three to a row. */
 .wk-stills--trio .wk-stills__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -426,7 +425,6 @@
   .wk-stills--pair .wk-stills__grid { grid-template-columns: minmax(0, 1fr); }
   .wk-stills--quad .wk-stills__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .wk-stills--maps .wk-stills__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .wk-stills--maps figure:first-child { grid-column: 1 / -1; grid-row: auto; }
   .wk-stills--maps figcaption span:last-child { display: none; }
   .wk-stills--trio .wk-stills__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .wk-stills--clips .wk-stills__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
