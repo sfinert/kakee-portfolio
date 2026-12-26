@@ -32,10 +32,10 @@
 .work-item > a:hover :is(img, video) { transform: scale(1.025); }
 
 .work-item__text { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: baseline; gap: 3px 14px; padding-top: 14px; }
-.work-item__no { color: var(--accent); font: 400 11px/1.4 var(--mono); }
+.work-item__no { color: var(--accent); font: 400 12px/1.4 var(--mono); }
 .work-item strong { font: 500 clamp(19px, 1.75vw, 27px)/1.2 var(--sans); letter-spacing: -.05em; }
-.work-item__kind { grid-column: 2; color: #a9b0ba; font-size: 13.5px; line-height: 1.5; }
-.work-item__meta { grid-area: 1 / 3; color: #a9b0ba; font: 400 11px/1.5 var(--mono); letter-spacing: .02em; }
+.work-item__kind { grid-column: 2; color: #a9b0ba; font-size: 14px; line-height: 1.5; }
+.work-item__meta { grid-area: 1 / 3; color: #a9b0ba; font: 400 12.5px/1.5 var(--mono); letter-spacing: .02em; }
 .work-item--c3 .work-item__meta, .work-item--c4 .work-item__meta { grid-area: 3 / 2; }
 
 /* An object on plain black is shown whole. */

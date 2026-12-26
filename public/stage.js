@@ -440,6 +440,9 @@ function startStage(stage) {
       setLayer(old, true, true);
       incoming.start({ cut: true });
       const layer = incoming.layer();
+      // The station still is shared by its hero and the Worlds reel, so starting one reel may have just
+      // switched off the picture the other leaves behind; it stays up until the wipe has covered it.
+      if (old !== layer) setLayer(old, true, true);
       // Coming back into the station, its space canvas rides in with the still it sits on.
       const space = inStation(to) ? backdrops.querySelector('.backdrop--space') : null;
       const wiped = space ? [layer, space] : [layer];
@@ -448,7 +451,7 @@ function startStage(stage) {
         run(element, [{ clipPath: direction > 0 ? 'inset(100% 0 0 0)' : 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }], { delay: 140, duration: 1100, easing: INOUT });
       });
       later(() => {
-        setLayer(old, false, true);
+        if (old !== layer) setLayer(old, false, true);
         wiped.forEach(element => { element.style.zIndex = ''; });
       }, 1300);
     }
@@ -458,6 +461,7 @@ function startStage(stage) {
 
   function chrome(index) {
     stage.dataset.cut = ids[index];
+    stage.heroApi?.sync(); // the film holds on a dark frame behind the About copy (hero-field.js)
     count.textContent = String(index + 1).padStart(2, '0');
     railButtons.forEach(button => {
       if (button.dataset.go === ids[index]) button.setAttribute('aria-current', 'true');

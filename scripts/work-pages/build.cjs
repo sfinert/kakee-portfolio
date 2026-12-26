@@ -84,7 +84,7 @@ function hero(key, page, data) {
       <div class="wk-hero__shade" aria-hidden="true"></div>
       <div class="wk-hero__text">
         <p class="wk-eyebrow"><span>${esc(page.group)}</span> · ${esc(data.eyebrow)}</p>
-        <h1 class="wk-title${long ? ' wk-title--long' : ''}" id="wk-title">${title.map(line => `<span class="wk-line"><span>${esc(line)}</span></span>`).join('')}</h1>
+        <h1 class="wk-title${long ? ' wk-title--long' : ''}${page.clearTitle ? ' wk-title--clear' : ''}" id="wk-title">${title.map(line => `<span class="wk-line"><span>${esc(line)}</span></span>`).join('')}</h1>
       </div>
 ${facts ? `      <dl class="wk-facts">\n${facts}\n      </dl>\n` : ''}      <a class="wk-cue" href="#brief"><span>Scroll</span><i aria-hidden="true"></i></a>
     </section>`;

@@ -142,6 +142,7 @@ module.exports = {
     foodtruck: {
       name: 'Neo Tokyo: Food Truck',
       title: ['Neo Tokyo:', 'Food Truck'],
+      clearTitle: true, // the truck stands low and left, right where a full-size title would sit
       group: 'Worlds & Objects',
       hero: { kind: 'cover', video: 'media/stage/foodtruck.mp4' + V, poster: 'media/stage/foodtruck.jpg' + V },
       og: 'media/works/food-truck-ue5-poster.jpg',
