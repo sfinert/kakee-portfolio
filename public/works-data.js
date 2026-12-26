@@ -155,10 +155,10 @@ export const projectData = {
     ]
   },
   girlandsnake: {
-    name: ['Girl and', 'Snake'],
+    name: ['Girl and', 'a Snake'],
     hero: { layout: 'cover', video: 'media/stage/girlandsnake.mp4', image: 'media/stage/girlandsnake.jpg' },
     eyebrow: 'ILLUSTRATION & AI FILM · HIGGSFIELD, SEEDANCE 2.6',
-    title: 'GIRL AND SNAKE',
+    title: 'GIRL AND A SNAKE',
     copy: '직접 그린 일러스트에서 소녀와 뱀을 분리하고, 두 이미지를 레퍼런스로 넣어 영상으로 만든 작업입니다. 움직임은 Higgsfield의 Seedance 2.6으로 생성했습니다. 귀 뒤에서 나온 뱀이 입으로 들어가 눈으로 빠져나오는 12초를, 고정된 카메라의 한 컷으로 담았습니다.',
     tools: ['HIGGSFIELD', 'SEEDANCE 2.6'],
     stills: [

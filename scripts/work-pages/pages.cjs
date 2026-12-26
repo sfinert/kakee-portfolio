@@ -9,7 +9,7 @@ module.exports = {
   // The Brief's headline is the work's name. sub is the line under it: whose concept or reference it began from,
   // where it was made and with what. It ends on a noun, with no full stop.
   // The order of the Work grid; "Next" follows it and wraps around.
-  order: ['foodtruck', 'station', 'lantern', 'game-controller', 'classroom', 'alley', 'keychain', 'jonglu', 'nyarlathotep', 'ritual', 'revenant', 'heavener', 'saveme', 'bluemidnight', 'girlandsnake'],
+  order: ['foodtruck', 'station', 'lantern', 'game-controller', 'classroom', 'alley', 'keychain', 'jonglu', 'nyarlathotep', 'ritual', 'revenant', 'heavener', 'saveme', 'girlandsnake', 'bluemidnight'],
 
   pages: {
     revenant: {
@@ -121,8 +121,8 @@ module.exports = {
     },
 
     girlandsnake: {
-      name: 'Girl and Snake',
-      title: ['Girl and', 'Snake'],
+      name: 'Girl and a Snake',
+      title: ['Girl and', 'a Snake'],
       group: 'Moving Image',
       hero: { kind: 'cover', video: 'media/stage/girlandsnake.mp4', poster: 'media/stage/girlandsnake.jpg', position: '40% 50%' },
       og: 'media/works/girlandsnake/film.jpg',
