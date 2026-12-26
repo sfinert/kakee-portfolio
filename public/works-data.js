@@ -8,7 +8,7 @@ export const projectData = {
     custom: true,
     name: ['Neo Tokyo:', 'Food Truck'],
     hero: { image: 'media/works/food-truck-ue5-poster.jpg?v=20261201' },
-    eyebrow: 'PROP · MAYA, UNREAL ENGINE 5',
+    eyebrow: 'PROP · MAYA, SUBSTANCE PAINTER, UNREAL ENGINE 5',
     title: 'NEO TOKYO: FOOD TRUCK',
     copy: '사이버펑크 컨셉의 푸드트럭입니다. ArtStation 커뮤니티 챌린지 ‘Neo Tokyo: Exponential Reality’(2023)에 나온 Otis Nyiti의 컨셉아트를 주 레퍼런스로 삼아, 간단한 핸드 드로잉이던 컨셉을 기계적으로 개연성 있는 구조로 발전시키는 데 집중했습니다. 문어 크리처는 ZBrush로 디테일을 더해 하이-로우 폴리 베이킹 워크플로우로 작업했고, 데칼과 Photoshop·Substance Painter 핸드 페인팅으로 컨셉아트의 느낌을 살렸습니다. 완성한 에셋은 Unreal Engine 5로 옮겨 시네마틱 영상으로도 만들었습니다.',
     tools: ['MAYA', 'ZBRUSH', 'SUBSTANCE PAINTER', 'V-RAY', 'UNREAL ENGINE 5'],
@@ -52,7 +52,7 @@ export const projectData = {
   classroom: {
     name: ['Classroom'],
     hero: { layout: 'band', image: 'media/works/classroom-blue.jpg' },
-    eyebrow: 'ENVIRONMENT & PROP · MAYA, V-RAY',
+    eyebrow: 'ENVIRONMENT & PROP · MAYA, SUBSTANCE PAINTER, V-RAY',
     title: 'CLASSROOM',
     copy: '제가 상상한 무속적인 교실을 직접 구현한 프로젝트입니다. 레퍼런스들을 수집하여 하나의 씬과 룩으로 만들어 분위기를 재창조하는 데에 집중했습니다. 반복되는 의자와 책상은 텍스처와 모듈로 변주를 주었고, 고양이 동상은 ZBrush로 조각하고 리토폴로지를 하여 씬의 무게를 줄였습니다.',
     tools: ['MAYA', 'ZBRUSH', 'SUBSTANCE PAINTER', 'PHOTOSHOP', 'V-RAY'],
@@ -67,7 +67,7 @@ export const projectData = {
   keychain: {
     name: ['Frutiger Aero:', 'Keychain'],
     hero: { layout: 'split', image: 'media/works/keychain-alt.jpg' },
-    eyebrow: 'PROP · MAYA, V-RAY',
+    eyebrow: 'PROP · MAYA, SUBSTANCE PAINTER, V-RAY',
     title: 'FRUTIGER AERO: KEYCHAIN',
     copy: '폴더폰과 작은 키링을 모델링하고, 어두운 스튜디오와 빛이 번지는 배경에서 각각 렌더했습니다. 같은 제품이 조명과 배경에 따라 어떻게 달라 보이는지 두 가지 무드로 보여 줍니다. 텍스처는 Substance Painter에서 UDIM으로 나누어 작업했습니다.',
     tools: ['MAYA', 'SUBSTANCE PAINTER', 'V-RAY'],
@@ -83,10 +83,10 @@ export const projectData = {
   'game-controller': {
     name: ['VHS:', 'Game Boy'],
     hero: { layout: 'split', image: 'media/works/game-controller.jpg' },
-    eyebrow: 'ENVIRONMENT & PROP · MAYA',
+    eyebrow: 'ENVIRONMENT & PROP · MAYA, SUBSTANCE PAINTER, V-RAY',
     title: 'VHS: GAME BOY',
     copy: '휴대용 게임기와 게임 팩, 스케이트보드, 딱지로 꾸민 공간입니다. 원본 조명 렌더와 VHS 효과를 더한 버전을 함께 볼 수 있습니다.',
-    tools: ['MAYA', 'ENVIRONMENT', 'PROP MODELING'],
+    tools: ['MAYA', 'SUBSTANCE PAINTER', 'V-RAY'],
     viewport: { src: 'assets/game-controller.glb', poster: 'media/works/game-controller.jpg' },
     stills: [
       { src: 'media/works/game-controller.jpg', label: 'ORIGINAL RENDER', alt: '따뜻한 조명 아래 게임기와 소품이 놓인 공간' },
@@ -98,7 +98,7 @@ export const projectData = {
   jonglu: {
     name: ['Jonglu'],
     hero: { layout: 'cover', image: 'media/works/jonglu-textured.jpg' },
-    eyebrow: 'ARCHITECTURE · MAYA',
+    eyebrow: 'ARCHITECTURE · MAYA, SUBSTANCE PAINTER',
     title: 'JONGLU',
     copy: '기와지붕, 계단과 난간, 내부에 걸린 종을 모델링하고 Substance Painter로 텍스처링한 종루입니다. 3D 뷰어에서 지붕과 구조를 둘러볼 수 있습니다.',
     tools: ['MAYA', 'SUBSTANCE PAINTER', 'ARCHITECTURAL MODELING'],
@@ -192,7 +192,7 @@ export const projectData = {
   station: {
     name: ['Shinjuku,', 'After Hours'],
     hero: { layout: 'cover', image: 'media/works/shinjuku-final.jpg' },
-    eyebrow: 'ENVIRONMENT · MAYA, V-RAY',
+    eyebrow: 'ENVIRONMENT · MAYA, SUBSTANCE PAINTER, V-RAY',
     title: 'SHINJUKU, AFTER HOURS',
     copy: '일본 지하철역 사진을 레퍼런스로 삼아, 사진과 최대한 비슷한 실사풍 텍스처를 목표로 작업했습니다. 반복되는 요소가 많은 지하철 씬의 특성상 필요한 부분에만 변주를 주고, 모듈 작업으로 씬 크기를 최적화하는 데 집중했습니다.',
     tools: ['MAYA', 'SUBSTANCE PAINTER', 'PHOTOSHOP', 'V-RAY'],
@@ -209,7 +209,7 @@ export const projectData = {
   lantern: {
     name: ['Field Lamp'],
     hero: { layout: 'cover', image: 'media/works/lantern-desert.jpg' },
-    eyebrow: 'PROP · MAYA, V-RAY',
+    eyebrow: 'PROP · MAYA, SUBSTANCE PAINTER, V-RAY',
     title: 'FIELD LAMP',
     copy: 'Barou 사의 랜턴 사진 레퍼런스를 모아 만든 프롭 에셋입니다. UDIM 작업으로 근접 샷에서도 고해상도를 유지하는 것을 목표로 했고, 부품이 많은 작업이라 서브디비전을 줄 물체와 주지 않을 물체를 나눠 아웃라이너를 정리하고 Color ID로 작업했습니다.',
     tools: ['MAYA', 'SUBSTANCE PAINTER', 'V-RAY'],
