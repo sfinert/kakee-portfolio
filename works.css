@@ -45,7 +45,7 @@
 /* The two halves of the list: 3D first, then the films. */
 .work-group { display: flex; grid-column: 1 / -1; align-items: baseline; justify-content: space-between; gap: 6px 20px; flex-wrap: wrap; padding-top: 16px; border-top: 1px solid var(--line); }
 .work-group:not(:first-child) { margin-top: clamp(28px, 5vw, 84px); }
-.work-group + .work-item, .work-group + .work-item + .work-item--c6 { margin-top: calc(clamp(38px, 4.4vw, 72px) * -.5); }
+.work-group + .work-item, .work-group + .work-item:not(.work-item--band) + .work-item--c6 { margin-top: calc(clamp(38px, 4.4vw, 72px) * -.5); }
 .work-group h2 { margin: 0; font: 500 clamp(24px, 2.6vw, 42px)/1.1 var(--sans); letter-spacing: -.06em; }
 .work-group span { color: #a9b0ba; font-size: 13.5px; }
 
