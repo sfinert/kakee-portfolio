@@ -321,9 +321,9 @@ function pushPull(color, weight) {
 }
 
 // The film is a set of still renders that the edit slowly zooms in and out, 1.0x to 1.1x and back
-// every 25 s (measured on the film: lowest at 2.53 s). The projection and the camera follow it, or the
+// every 25 s (lowest at 7.76 s in this recording; a new recording starts the zoom elsewhere). The projection and the camera follow it, or the
 // film slides over the room's surfaces and door frames end up painted on the walls.
-const FILM_ZOOM = { amount: .05, period: 25, lowestAt: 2.526 };
+const FILM_ZOOM = { amount: .05, period: 25, lowestAt: 7.76 };
 function filmZoom(time) {
   return 1 + FILM_ZOOM.amount * (1 - Math.cos((time - FILM_ZOOM.lowestAt) / FILM_ZOOM.period * Math.PI * 2));
 }
@@ -348,11 +348,11 @@ function createFigureFill(points, floorY, matrix) {
   // The figure is still in the film, so its sampled surface (and the mirrored copy for the blurrier
   // floor reflection) marks it well; the hole is wider than the soft mask so the fill only borrows
   // clean corridor pixels. These masks are in the still's own frame, before the film's zoom.
-  const mirrorCore = maxFilter(mirrored, 6);
-  const combined = maxFilter(body, 4).map((value, index) => Math.max(value, mirrorCore[index]));
-  const hole = maxFilter(combined, 9);
+  const mirrorCore = maxFilter(mirrored, 3);
+  const combined = maxFilter(body, 3).map((value, index) => Math.max(value, mirrorCore[index]));
+  const hole = maxFilter(combined, 6);
   const maskData = new Uint8Array(size * 4);
-  boxBlur(boxBlur(combined, 2), 2).forEach((value, index) => { maskData[index * 4] = Math.round(Math.min(1, value * 1.5) * 255); });
+  boxBlur(boxBlur(combined, 2), 3).forEach((value, index) => { maskData[index * 4] = Math.round(Math.min(1, value * 1.5) * 255); });
   const mask = new THREE.DataTexture(maskData, FILL_WIDTH, FILL_HEIGHT);
   mask.magFilter = mask.minFilter = THREE.LinearFilter;
   mask.needsUpdate = true;
