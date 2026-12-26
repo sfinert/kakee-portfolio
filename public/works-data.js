@@ -8,7 +8,7 @@ export const projectData = {
     custom: true,
     name: ['Neo Tokyo:', 'Food Truck'],
     hero: { image: 'media/works/food-truck-ue5-poster.jpg?v=20261201' },
-    eyebrow: 'PROP / MAYA → UNREAL ENGINE 5',
+    eyebrow: 'PROP · MAYA, UNREAL ENGINE 5',
     title: 'NEO TOKYO: FOOD TRUCK',
     copy: '사이버펑크 컨셉의 푸드트럭입니다. ArtStation 커뮤니티 챌린지 ‘Neo Tokyo: Exponential Reality’(2023)에 나온 Otis Nyiti의 컨셉아트를 주 레퍼런스로 삼아, 간단한 핸드 드로잉이던 컨셉을 기계적으로 개연성 있는 구조로 발전시키는 데 집중했습니다. 문어 크리처는 ZBrush로 디테일을 더해 하이-로우 폴리 베이킹 워크플로우로 작업했고, 데칼과 Photoshop·Substance Painter 핸드 페인팅으로 컨셉아트의 느낌을 살렸습니다. 완성한 에셋은 Unreal Engine 5로 옮겨 시네마틱 영상으로도 만들었습니다.',
     tools: ['MAYA', 'ZBRUSH', 'SUBSTANCE PAINTER', 'V-RAY', 'UNREAL ENGINE 5'],
@@ -30,7 +30,7 @@ export const projectData = {
   alley: {
     name: ['Anime', 'Backstreet'],
     hero: { layout: 'cover', image: 'media/works/alley.jpg' },
-    eyebrow: '3D / ENVIRONMENT',
+    eyebrow: 'ENVIRONMENT · BLENDER',
     title: 'ANIME BACKSTREET',
     copy: '애니메이션 배경처럼 보이는 일본 주택가 골목입니다. 레퍼런스 그림의 구도를 3D 공간으로 옮겨, 블록 담과 도로, 자판기, 화분이 카메라가 움직여도 한 장의 그림처럼 보이도록 했습니다.',
     tools: ['BLENDER'],
@@ -39,7 +39,7 @@ export const projectData = {
   classroom: {
     name: ['Classroom'],
     hero: { layout: 'band', image: 'media/works/classroom-blue.jpg' },
-    eyebrow: '3D / ENVIRONMENT & PROPS',
+    eyebrow: 'ENVIRONMENT · MAYA, V-RAY',
     title: 'CLASSROOM',
     copy: '여러 컨셉을 섞어, 상상한 무속적인 교실을 새로 창작하는 데 집중한 프로젝트입니다. 반복되는 의자와 책상은 텍스처 모듈로 변주를 주었고, 고양이 동상은 ZBrush로 조각했습니다.',
     tools: ['MAYA', 'ZBRUSH', 'SUBSTANCE PAINTER', 'PHOTOSHOP', 'V-RAY'],
@@ -54,7 +54,7 @@ export const projectData = {
   keychain: {
     name: ['Frutiger Aero:', 'Keychain'],
     hero: { layout: 'split', image: 'media/works/keychain-alt.jpg' },
-    eyebrow: '3D / HARD SURFACE PROP',
+    eyebrow: 'PROP · MAYA, V-RAY',
     title: 'FRUTIGER AERO: KEYCHAIN',
     copy: '폴더폰과 작은 키링을 모델링하고, 어두운 스튜디오와 빛이 번지는 배경에서 각각 렌더했습니다. 같은 제품이 조명과 배경에 따라 어떻게 달라 보이는지 두 가지 무드로 보여 줍니다. 텍스처는 Substance Painter에서 UDIM으로 나누어 작업했습니다.',
     tools: ['MAYA', 'SUBSTANCE PAINTER', 'V-RAY'],
@@ -70,7 +70,7 @@ export const projectData = {
   'game-controller': {
     name: ['VHS:', 'Game Boy'],
     hero: { layout: 'split', image: 'media/works/game-controller.jpg' },
-    eyebrow: '3D / ENVIRONMENT & PROPS',
+    eyebrow: 'ENVIRONMENT · MAYA',
     title: 'VHS: GAME BOY',
     copy: '휴대용 게임기와 게임 팩, 스케이트보드, 딱지로 꾸민 공간입니다. 원본 조명 렌더와 VHS 효과를 더한 버전을 함께 볼 수 있습니다.',
     tools: ['MAYA', 'ENVIRONMENT', 'PROP MODELING'],
@@ -85,7 +85,7 @@ export const projectData = {
   jonglu: {
     name: ['Jonglu'],
     hero: { layout: 'cover', image: 'media/works/jonglu-textured.jpg' },
-    eyebrow: '3D / ARCHITECTURAL MODELING',
+    eyebrow: 'ARCHITECTURE · MAYA',
     title: 'JONGLU',
     copy: '기와지붕, 계단과 난간, 내부에 걸린 종을 모델링하고 Substance Painter로 텍스처링한 종루입니다. 3D 뷰어에서 지붕과 구조를 둘러볼 수 있습니다.',
     tools: ['MAYA', 'SUBSTANCE PAINTER', 'ARCHITECTURAL MODELING'],
@@ -98,7 +98,7 @@ export const projectData = {
   nyarlathotep: {
     name: ['Nyarlathotep'],
     hero: { layout: 'split', image: 'media/nyarlathotep.jpg' },
-    eyebrow: 'SCULPTURAL STUDY / NOMAD SCULPT · IPAD',
+    eyebrow: 'SCULPTURE · NOMAD SCULPT',
     title: 'NYARLATHOTEP',
     copy: '불안과 공포, 이유 없이 밀려오는 불안정한 감각을 H. P. Lovecraft의 우주적 공포에서 출발해 조형으로 해석했습니다. Nomad Sculpt와 iPad로 만든 입체 스터디입니다.',
     tools: ['NOMAD SCULPT', 'IPAD', '3D SCULPTURE'],
@@ -111,7 +111,7 @@ export const projectData = {
   heavener: {
     name: ['Heavener'],
     hero: { layout: 'cover', video: 'media/stage/heavener.mp4', image: 'media/stage/heavener.jpg' },
-    eyebrow: 'AUDIOVISUAL / FIREFLY × TOUCHDESIGNER',
+    eyebrow: 'AUDIOVISUAL · FIREFLY, TOUCHDESIGNER',
     title: 'HEAVENER',
     copy: '밴드의 음악에서 떠오른 심상을 생성형 이미지와 영상으로 만들고, TouchDesigner로 음악에 반응시킨 오디오비주얼 실험입니다. Project credit: @invent_animate.',
     tools: ['ADOBE FIREFLY', 'TOUCHDESIGNER', 'AUDIOVISUAL', 'CREDIT: @INVENT_ANIMATE'],
@@ -124,7 +124,7 @@ export const projectData = {
   revenant: {
     name: ['Revenant'],
     hero: { layout: 'cover', video: 'media/stage/revenant.mp4', image: 'media/stage/revenant.jpg' },
-    eyebrow: 'AUDIOVISUAL / BLENDER × TOUCHDESIGNER',
+    eyebrow: 'AUDIOVISUAL · BLENDER, TOUCHDESIGNER',
     title: 'REVENANT',
     copy: 'Loathe의 신곡을 처음 들었을 때 머릿속에 떠오른 이미지를 그대로 오디오비주얼 작업으로 만들었습니다. 장면은 Blender에서 만들고 라이팅을 패스별로 분리 렌더한 뒤, TouchDesigner로 가져와 음악에 반응하도록 엮었습니다.',
     tools: ['BLENDER', 'LIGHTING PASSES', 'TOUCHDESIGNER', 'AUDIOVISUAL'],
@@ -134,7 +134,7 @@ export const projectData = {
   ritual: {
     name: ['Ritual', 'of Data'],
     hero: { layout: 'band', video: 'media/stage/ritual.mp4', image: 'media/stage/ritual.jpg' },
-    eyebrow: 'AUDIOVISUAL / UNREAL ENGINE · 2025',
+    eyebrow: 'AUDIOVISUAL · UNREAL ENGINE',
     title: 'RITUAL OF DATA',
     copy: '종묘의 구조를 바탕으로, 한국 전통의 오방색(백·흑·적·청·황)을 빛의 순환으로 풀어낸 영상입니다. 언리얼 엔진에서 생성한 수많은 파티클이 동양적인 전자음악에 반응하며 제례의 호흡처럼 이어지고, 오방색이 생겨나고 사라지며 서로 부딪히는 장면으로 음양오행의 순환을 표현했습니다. 전통적인 공간성과 디지털 표현이 만나, 데이터가 하나의 의식처럼 반복되고 갱신되는 순간을 그리려는 시도에서 출발했습니다.',
     tools: ['UNREAL ENGINE', 'PARTICLES', 'AUDIOVISUAL'],
@@ -146,7 +146,7 @@ export const projectData = {
   station: {
     name: ['Shinjuku,', 'After Hours'],
     hero: { layout: 'cover', image: 'media/works/shinjuku-final.jpg' },
-    eyebrow: 'ENVIRONMENT / ENVIRONMENT STUDY',
+    eyebrow: 'ENVIRONMENT · MAYA, V-RAY',
     title: 'SHINJUKU, AFTER HOURS',
     copy: '일본 지하철역 사진을 레퍼런스로 삼아, 사진과 최대한 비슷한 실사풍 텍스처를 목표로 작업했습니다. 반복되는 요소가 많은 지하철 씬의 특성상 필요한 부분에만 변주를 주고, 모듈 작업으로 씬 크기를 최적화하는 데 집중했습니다.',
     tools: ['MAYA', 'SUBSTANCE PAINTER', 'PHOTOSHOP', 'V-RAY'],
@@ -163,7 +163,7 @@ export const projectData = {
   lantern: {
     name: ['Field Lamp'],
     hero: { layout: 'cover', image: 'media/works/lantern-desert.jpg' },
-    eyebrow: 'OBJECT / HARD SURFACE PROP',
+    eyebrow: 'PROP · MAYA, V-RAY',
     title: 'FIELD LAMP',
     copy: 'Barou 사의 랜턴 사진 레퍼런스를 모아 만든 프롭 에셋입니다. UDIM 작업으로 근접 샷에서도 고해상도를 유지하는 것을 목표로 했고, 부품이 많은 작업이라 서브디비전을 줄 물체와 주지 않을 물체를 나눠 아웃라이너를 정리하고 Color ID로 작업했습니다.',
     tools: ['MAYA', 'SUBSTANCE PAINTER', 'V-RAY'],

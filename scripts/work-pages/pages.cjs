@@ -9,7 +9,7 @@ module.exports = {
   // The Brief's headline is the work's name. sub is the line under it: whose concept or reference it began from,
   // where it was made and with what. It ends on a noun, with no full stop.
   // The order of the Work grid; "Next" follows it and wraps around.
-  order: ['foodtruck', 'station', 'alley', 'lantern', 'game-controller', 'classroom', 'keychain', 'jonglu', 'nyarlathotep', 'ritual', 'revenant', 'heavener'],
+  order: ['foodtruck', 'station', 'lantern', 'game-controller', 'classroom', 'alley', 'keychain', 'jonglu', 'nyarlathotep', 'ritual', 'revenant', 'heavener'],
 
   pages: {
     revenant: {
