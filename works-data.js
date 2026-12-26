@@ -30,10 +30,10 @@ export const projectData = {
   alley: {
     name: ['Anime', 'Backstreet'],
     hero: { layout: 'cover', image: 'media/works/alley.jpg' },
-    eyebrow: 'ENVIRONMENT · BLENDER',
+    eyebrow: 'ENVIRONMENT · BLENDER, SUBSTANCE PAINTER',
     title: 'ANIME BACKSTREET',
-    copy: '신카이 마코토풍을 재현하기 위해 텍스처를 손맵으로 직접 그린 일본 주택가 골목입니다. 레퍼런스로 삼은 배경 그림의 구도를 3D 공간으로 옮기고, 카메라가 움직여도 손으로 그린 한 장의 배경처럼 보이도록 했습니다.',
-    tools: ['BLENDER'],
+    copy: '신카이 마코토풍을 재현하기 위해, 색과 빛을 직접 그려 넣은 손맵을 중심으로 만든 일본 주택가 골목입니다. 레퍼런스로 삼은 배경 그림의 구도를 3D 공간으로 옮기고, 카메라가 움직여도 손으로 그린 한 장의 배경처럼 보이도록 했습니다.',
+    tools: ['BLENDER', 'SUBSTANCE PAINTER', 'PHOTOSHOP'],
     specs: [['TEXTURES', 'Hand-painted']],
     stills: [{ src: 'media/works/alley.jpg', label: 'FINAL RENDER', alt: '반사경과 블록 담, 자판기와 화분이 있는 일본 주택가 골목의 애니메이션풍 렌더' }]
   },
