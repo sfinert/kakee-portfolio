@@ -18,8 +18,16 @@ MAYA = ROOT / 'source-assets' / 'maya'
 JOBS = {
     'keychain': dict(fbx='KSY23_H37_Keychain/scenes/assetsforexport.fbx', project='KSY23_H37_Keychain',
                      prefix='md', skip=r'pSphere\d*(?:\.\d+)?', size=3.0, limit=110000),
-    'game-controller': dict(fbx='KSY23_H38_GameController/scenes/scene.fbx', project='KSY23_H38_GameController',
-                            prefix='scene', skip=r'room', size=3.0, limit=110000),
+    # scene_viewer.fbx comes from the final Maya scene: the props of scene.fbx plus the troll doll,
+    # the keyring and the desk. The doll's V-Ray fur is baked to mesh strands with a flat colour.
+    'game-controller': dict(fbx='KSY23_H38_GameController/scenes/scene_viewer.fbx', project='KSY23_H38_GameController',
+                            prefix='scene', skip=r'room', size=3.0, limit=125000,
+                            sets={'EXP_gb_s': 'scene_gb_s', 'EXP_lpsdk_s': 'scene_lpsdk_s',
+                                  'EXP_furnitures_s': 'scene_furnitures',
+                                  'EXP_uglydoll_s': 'uglydoll_low_body', 'EXP_uglydolleyes_s': 'uglydoll_low_eyes',
+                                  'EXP_tg_s': ('KSY23_H37_Keychain', 'md_keyrings_s')},
+                            sizes={'EXP_uglydoll_s': 1024, 'EXP_uglydolleyes_s': 512},
+                            colors={'EXP_hair': (.6, .09, .025, 1)}),
     # Jonglu's Maya material names do not follow its UDIM tiles; its texture sets are named per tile.
     'jonglu': dict(fbx='KSY_SM_Jonglu/scenes/jonglu_fin.fbx', project='KSY_SM_Jonglu',
                    prefix='Jonglu', skip=None, size=3.0, limit=110000, by_tile=True, texture_size=1536),
@@ -31,8 +39,8 @@ JOBS = {
 TEXTURE_SIZE = 2048
 
 
-def find_texture(folder, prefix, material, channel, tile):
-    pattern = f'{prefix}_{material}_{channel}.{tile}.png'
+def find_texture(folder, stem, channel, tile):
+    pattern = f'{stem}_{channel}.{tile}.png'
     found = [path for path in folder.rglob(pattern) if 'before' not in path.parts and '.vrayThumbs' not in path.parts]
     return max(found, key=lambda path: path.stat().st_mtime) if found else None
 
@@ -54,7 +62,7 @@ def load_image(path, cache):
     return cache[key]
 
 
-def build_material(name, maps, cache):
+def build_material(name, maps, cache, color=(.42, .43, .46, 1)):
     material = bpy.data.materials.new(name)
     material.use_nodes = True
     nodes = material.node_tree.nodes
@@ -63,7 +71,7 @@ def build_material(name, maps, cache):
     shader.inputs['Roughness'].default_value = .65
     shader.inputs['Metallic'].default_value = 0
     if not maps:
-        shader.inputs['Base Color'].default_value = (.42, .43, .46, 1)
+        shader.inputs['Base Color'].default_value = color
         return material
 
     def texture(channel, colorspace):
@@ -108,13 +116,19 @@ def assign_tiles(obj, job, folder, materials, cache, face_materials):
         key = (source, tile)
         if key not in materials:
             maps = {}
+            # A texture set may have its own file prefix, or live in another Maya project.
+            stem, source_folder = job.get('sets', {}).get(source, f"{job['prefix']}_{source}"), folder
+            if isinstance(stem, tuple):
+                source_folder, stem = folder.parents[1] / stem[0] / 'sourceimages', stem[1]
             channels = ['BaseColor', 'Normal', 'Roughness', 'Metallic', 'Emissive'] + (['Opacity'] if job.get('opacity') else [])
             for channel in channels:
-                path = find_texture(folder, job['prefix'], source, channel, tile)
+                path = find_texture(source_folder, stem, channel, tile)
                 # Substance writes flat (all-black emissive, all-white opacity) maps as tiny files; skip those.
                 if path and not (channel in ('Emissive', 'Opacity') and path.stat().st_size < 60000):
                     maps[channel] = path
-            materials[key] = build_material(f'{source}_{tile}', maps, cache)
+            cache['size'] = job.get('sizes', {}).get(source, job.get('texture_size', TEXTURE_SIZE))
+            materials[key] = build_material(f'{source}_{tile}', maps, cache,
+                                            **({'color': job['colors'][source]} if source in job.get('colors', {}) else {}))
             print('MATERIAL', key, sorted(maps), flush=True)
         if key not in slots:
             mesh.materials.append(materials[key])
