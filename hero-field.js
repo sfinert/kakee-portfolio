@@ -20,6 +20,11 @@ function setupHero(hero) {
   let pageActive = true;
   let manualPlay;
   let playbackRevision = 0;
+  // Behind the About copy the film rests on a dark frame, so its flashes never wash out the white text.
+  // Pressing play there lets it run again until the next visit.
+  const ABOUT_FRAME = 20;
+  let holding = false;
+  let holdReleased = false;
   let field;
   let loadingField = false;
   // The stage home may not need the corridor at all (the Shinjuku variant); the video then waits in
@@ -49,6 +54,16 @@ function setupHero(hero) {
   function syncPlayback(allowSilentFallback = true) {
     if (!awake) return;
     const revision = ++playbackRevision;
+    const onAbout = hero.dataset.cut === 'about' && hero.stageDriver?.active !== false;
+    if (!onAbout) holdReleased = false;
+    const hold = onAbout && !holdReleased;
+    if (hold && !holding) video.currentTime = ABOUT_FRAME;
+    holding = hold;
+    if (hold) {
+      if (!video.paused) video.pause();
+      syncControls();
+      return;
+    }
     if (!visible || !pageActive || document.hidden || hero.stageDriver?.active === false || !(manualPlay ?? !motion.matches)) {
       if (!video.paused) video.pause();
       syncControls();
@@ -68,12 +83,14 @@ function setupHero(hero) {
 
   play.addEventListener('click', () => {
     manualPlay = video.paused;
+    if (holding) holdReleased = true;
     syncPlayback(false);
   });
   sound.addEventListener('click', () => {
     video.muted = !video.muted;
     if (!video.muted) {
       manualPlay = true;
+      if (holding) holdReleased = true;
       syncPlayback(false);
     }
     syncControls();
