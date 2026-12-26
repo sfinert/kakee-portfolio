@@ -298,7 +298,6 @@ module.exports = {
           ]
         },
         { type: 'viewer', note: '폴더폰과 키링을 돌려 볼 수 있습니다.' },
-        { type: 'stills', eyebrow: 'Still', heading: 'In motion', layout: 'single', items: [{ image: 'media/works/keychain-motion.jpg' }] },
         { type: 'spec' }
       ]
     },
