@@ -216,7 +216,8 @@ export const projectData = {
     stills: [
       { src: 'media/works/shinjuku-final.jpg', label: 'FINAL · RETOUCHED', alt: '젖은 바닥과 녹색 빛이 남은 신주쿠 역 플랫폼의 최종 렌더' },
       { src: 'media/works/shinjuku-render.jpg', label: 'RENDER · BEFORE RETOUCH', alt: '리터치 전 신주쿠 역 플랫폼 렌더' },
-      { src: 'media/works/shinjuku-wire.jpg', label: 'WIREFRAME', alt: '신주쿠 역 플랫폼 장면의 와이어프레임 렌더' }
+      { src: 'media/works/shinjuku-wire.jpg', label: 'WIREFRAME', alt: '신주쿠 역 플랫폼 장면의 와이어프레임 렌더' },
+      { src: 'media/works/shinjuku-painter.jpg', label: '', alt: '승강장 모듈과 모듈별 레이어 폴더가 보이는 Substance Painter 작업 화면' }
     ],
     source: 'https://www.instagram.com/kakeekukeko/p/DFmNmKnTHeH/'
   },

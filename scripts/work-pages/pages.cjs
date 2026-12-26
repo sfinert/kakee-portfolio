@@ -44,6 +44,11 @@ module.exports = {
             { label: 'Final', short: 'Final', src: 'media/works/shinjuku-final-4k.jpg', note: '리터치한 최종본. 라이팅과 텍스처의 색감을 조절해 분위기를 잡았습니다.' }
           ]
         },
+        {
+          type: 'stills', eyebrow: 'Process', heading: 'Module set', layout: 'single',
+          note: 'Substance Painter 작업 화면. 기둥, 천장 보, 엘리베이터, 점자블록처럼 모듈마다 레이어 폴더를 나눠 텍스처를 입혔습니다.',
+          items: [{ image: 'media/works/shinjuku-painter.jpg' }]
+        },
         { type: 'spec', highlights: false } // both highlights are already said in the build steps
       ]
     },
