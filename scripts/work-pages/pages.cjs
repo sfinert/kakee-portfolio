@@ -148,11 +148,11 @@ module.exports = {
           ],
           notes: 'highlights'
         },
-        { type: 'viewer' },
         {
           type: 'stills', eyebrow: 'Stills', heading: 'Up close', layout: 'feature',
           items: ['media/works/lantern-detail.jpg', 'media/works/lantern-front.jpg', 'media/works/lantern-studio.jpg', 'media/works/lantern-studio-2.jpg', 'media/works/lantern-wire.jpg'].map(image => ({ image }))
         },
+        { type: 'viewer' },
         { type: 'spec', highlights: false }
       ]
     },
