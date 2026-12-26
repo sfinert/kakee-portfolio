@@ -46,8 +46,7 @@ export const projectData = {
       { src: 'media/process/alley/handpaint-11.jpg', label: 'DRAIN COVER', alt: '배수구 덮개 손맵' },
       { src: 'media/process/alley/handpaint-08.jpg', label: 'CURB', alt: '높은 보도블록 손맵' },
       { src: 'media/process/alley/handpaint-12.jpg', label: 'MIRROR', alt: '볼록거울 기둥 손맵' },
-      { src: 'media/process/alley/handpaint-17.jpg', label: 'LEAF C', alt: '분홍 꽃이 핀 잎 묶음 손맵' },
-      { src: 'media/process/alley/handpaint-15.jpg', label: 'LEAF A', alt: '연두색 잎 묶음 손맵' },
+      { src: 'media/process/alley/handpaint-15.jpg', label: 'LEAF', alt: '연두색 잎 묶음 손맵' },
       { src: 'media/process/alley/handpaint-18.jpg', label: 'FOLIAGE', alt: '나뭇잎 덩어리 손맵' }]
   },
   classroom: {
