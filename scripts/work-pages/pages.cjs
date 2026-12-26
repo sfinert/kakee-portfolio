@@ -62,9 +62,9 @@ module.exports = {
           videos: [{ src: 'media/works/alley-loop.mp4', poster: 'media/works/alley-loop-poster.jpg', ratio: [16, 9], loop: true, caption: ['Camera move', '00:10'], label: '카메라가 골목 안으로 들어갔다 돌아오는 영상' }]
         },
         {
-          type: 'stills', eyebrow: 'Process', heading: 'Hand-painted maps', layout: 'quad',
-          note: '빛과 그림자까지 색으로 그려 넣은 텍스처. 이 맵들이 화면에서 손으로 그린 배경의 질감을 만듭니다.',
-          items: ['01', '02', '03', '04'].map(number => ({ image: `media/process/alley/handpaint-${number}.jpg` }))
+          type: 'stills', eyebrow: 'Process', heading: 'Hand-painted maps', layout: 'maps',
+          note: '빛과 그림자를 색으로 직접 칠해 넣은 컬러 맵 18장. 도로와 돌담처럼 넓은 면에는 붓질 위에 Substance Painter의 그런지를 섞었습니다.',
+          items: ['01', '02', '05', '06', '07', '08', '09', '10', '11', '12', '13', '04', '14', '03', '15', '16', '17', '18'].map(number => ({ image: `media/process/alley/handpaint-${number}.jpg` }))
         },
         { type: 'spec' }
       ]
