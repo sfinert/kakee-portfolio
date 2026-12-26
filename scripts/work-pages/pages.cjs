@@ -55,7 +55,7 @@ module.exports = {
       hero: { kind: 'cover', image: 'media/works/alley.jpg' },
       thumb: 'media/works/alley.jpg',
       finals: [{ image: 'media/works/alley.jpg', label: 'Final render' }],
-      sub: '신카이 마코토풍의 배경 그림을 레퍼런스로, 일본 주택가의 골목을 Blender에서 3D로 재현한 배경',
+      sub: '신카이 마코토풍의 배경 그림을 레퍼런스로, 직접 그린 손맵과 Blender로 재현한 일본 주택가 골목',
       sections: [
         {
           type: 'film', eyebrow: 'Film', heading: 'Into the street',
