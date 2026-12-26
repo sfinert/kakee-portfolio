@@ -46,7 +46,7 @@ export const projectData = {
     hero: { layout: 'band', image: 'media/works/classroom-blue.jpg' },
     eyebrow: 'ENVIRONMENT & PROP · MAYA, V-RAY',
     title: 'CLASSROOM',
-    copy: '레퍼런스들을 수집하여 하나의 씬과 룩으로 만들어 분위기를 재창조하는 데에 집중했습니다. 반복되는 의자와 책상은 텍스처와 모듈로 변주를 주었고, 고양이 동상은 ZBrush로 조각하고 리토폴로지를 하여 씬의 무게를 줄였습니다.',
+    copy: '제가 상상한 무속적인 교실을 직접 구현한 프로젝트입니다. 레퍼런스들을 수집하여 하나의 씬과 룩으로 만들어 분위기를 재창조하는 데에 집중했습니다. 반복되는 의자와 책상은 텍스처와 모듈로 변주를 주었고, 고양이 동상은 ZBrush로 조각하고 리토폴로지를 하여 씬의 무게를 줄였습니다.',
     tools: ['MAYA', 'ZBRUSH', 'SUBSTANCE PAINTER', 'PHOTOSHOP', 'V-RAY'],
     specs: [['ROLE', 'Environment Artist'], ['DURATION', '30h · 1 week'], ['POLY COUNT', '~735k tris (scene)'], ['TEXTURES', '2K / 4K PBR']],
     highlights: ['여러 컨셉을 섞어 새로운 씬 창작', '텍스처 모듈로 반복 소품에 변주'],
