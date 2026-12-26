@@ -39,14 +39,15 @@ export const projectData = {
       { src: 'media/process/alley/handpaint-01.jpg', label: 'VENDING MACHINE', alt: '붓 자국이 보이는 자판기 음료병 손맵' },
       { src: 'media/process/alley/handpaint-02.jpg', label: 'OLD WALL', alt: '덩굴이 붙은 낡은 벽 손맵' },
       { src: 'media/process/alley/handpaint-03.jpg', label: 'LEAVES', alt: '덤불 잎 묶음 손맵' },
-      { src: 'media/process/alley/handpaint-04.jpg', label: 'PLANT POT', alt: '금속 반사를 붓으로 그려 넣은 화분 손맵' },
       { src: 'media/process/alley/handpaint-05.jpg', label: 'ROAD', alt: '차선이 그려진 도로 손맵' },
       { src: 'media/process/alley/handpaint-06.jpg', label: 'STONE WALL', alt: '남색 돌담 손맵' },
       { src: 'media/process/alley/handpaint-07.jpg', label: 'FLOOR TILE', alt: '분홍빛 바닥 타일 손맵' },
-      { src: 'media/process/alley/handpaint-08.jpg', label: 'CURB', alt: '높은 보도블록 손맵' },
       { src: 'media/process/alley/handpaint-10.jpg', label: 'GUARDRAIL', alt: '녹이 슨 가드레일 손맵' },
       { src: 'media/process/alley/handpaint-11.jpg', label: 'DRAIN COVER', alt: '배수구 덮개 손맵' },
-      { src: 'media/process/alley/handpaint-15.jpg', label: 'LEAF', alt: '연두색 잎 묶음 손맵' }]
+      { src: 'media/process/alley/handpaint-15.jpg', label: 'LEAF A', alt: '연두색 잎 묶음 손맵' },
+      { src: 'media/process/alley/handpaint-16.jpg', label: 'LEAF B', alt: '청록색 잎 묶음 손맵' },
+      { src: 'media/process/alley/handpaint-17.jpg', label: 'LEAF C', alt: '분홍 꽃이 핀 잎 묶음 손맵' },
+      { src: 'media/process/alley/handpaint-18.jpg', label: 'FOLIAGE', alt: '나뭇잎 덩어리 손맵' }]
   },
   classroom: {
     name: ['Classroom'],
