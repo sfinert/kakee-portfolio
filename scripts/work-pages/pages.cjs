@@ -9,7 +9,7 @@ module.exports = {
   // The Brief's headline is the work's name. sub is the line under it: whose concept or reference it began from,
   // where it was made and with what. It ends on a noun, with no full stop.
   // The order of the Work grid; "Next" follows it and wraps around.
-  order: ['foodtruck', 'station', 'lantern', 'game-controller', 'classroom', 'alley', 'keychain', 'jonglu', 'nyarlathotep', 'ritual', 'revenant', 'heavener'],
+  order: ['foodtruck', 'station', 'lantern', 'game-controller', 'classroom', 'alley', 'keychain', 'jonglu', 'nyarlathotep', 'ritual', 'revenant', 'heavener', 'bluemidnight'],
 
   pages: {
     revenant: {
@@ -60,6 +60,23 @@ module.exports = {
         {
           type: 'film', eyebrow: 'Film', heading: 'Into the street',
           videos: [{ src: 'media/works/alley-loop.mp4', poster: 'media/works/alley-loop-poster.jpg', ratio: [16, 9], loop: true, caption: ['Camera move', '00:10'], label: '카메라가 골목 안으로 들어갔다 돌아오는 영상' }]
+        },
+        { type: 'spec' }
+      ]
+    },
+
+    bluemidnight: {
+      name: 'Blue Midnight',
+      title: ['Blue', 'Midnight'],
+      group: 'Moving Image',
+      hero: { kind: 'cover', image: 'media/works/bluemidnight/still-01.jpg', position: '50% 36%' },
+      thumb: 'media/works/bluemidnight/still-01.jpg',
+      sub: 'Midjourney v7으로 만든 이미지 6장과 8초 영상, 청록과 검정으로 톤을 맞춘 밤의 인물 연작',
+      sections: [
+        { type: 'stills', eyebrow: 'Stills', heading: 'Six frames', layout: 'trio', items: ['01', '02', '03', '04', '05', '06'].map(number => ({ image: `media/works/bluemidnight/still-${number}.jpg` })) },
+        {
+          type: 'film', eyebrow: 'Film', heading: 'Eight seconds',
+          videos: [{ src: 'media/works/bluemidnight/film.mp4', poster: 'media/works/bluemidnight/film.jpg', ratio: [1, 1], loop: true, caption: ['AI film', '00:08'], label: '푸른 밤의 인물을 담은 세 컷의 영상' }]
         },
         { type: 'spec' }
       ]

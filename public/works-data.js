@@ -108,6 +108,22 @@ export const projectData = {
     ],
     source: 'https://www.instagram.com/kakeekukeko/reel/DGa-LGnzRxI/'
   },
+  bluemidnight: {
+    name: ['Blue', 'Midnight'],
+    hero: { layout: 'cover', image: 'media/works/bluemidnight/still-01.jpg' },
+    eyebrow: 'AI IMAGE & FILM · MIDJOURNEY',
+    title: 'BLUE MIDNIGHT',
+    copy: '밤의 인물을 청록과 검정, 두 색으로 좁혀 그린 AI 이미지와 영상입니다. 흔들린 초점과 번지는 빛을 모든 컷에 반복해, 정지 이미지와 영상이 하나의 장면처럼 이어지도록 골라 엮었습니다.',
+    tools: ['MIDJOURNEY V7'],
+    stills: [
+      { src: 'media/works/bluemidnight/still-01.jpg', label: '01', alt: '흔들린 푸른빛 속에서 정면을 바라보는 인물' },
+      { src: 'media/works/bluemidnight/still-02.jpg', label: '02', alt: '푸른 하늘과 언덕 앞에서 고개를 숙인 인물과 번지는 두 개의 빛' },
+      { src: 'media/works/bluemidnight/still-03.jpg', label: '03', alt: '마른 나무가 있는 들판에 선 인물' },
+      { src: 'media/works/bluemidnight/still-04.jpg', label: '04', alt: '사선으로 흐르는 빛 위로 몸을 기울인 인물' },
+      { src: 'media/works/bluemidnight/still-05.jpg', label: '05', alt: '푸른 벽 앞에서 팔을 감싼 인물' },
+      { src: 'media/works/bluemidnight/still-06.jpg', label: '06', alt: '흐릿하게 겹쳐 보이는 두 인물' }
+    ]
+  },
   heavener: {
     name: ['Heavener'],
     hero: { layout: 'cover', video: 'media/stage/heavener.mp4', image: 'media/stage/heavener.jpg' },
