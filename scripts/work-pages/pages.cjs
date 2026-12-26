@@ -9,7 +9,7 @@ module.exports = {
   // The Brief's headline is the work's name. sub is the line under it: whose concept or reference it began from,
   // where it was made and with what. It ends on a noun, with no full stop.
   // The order of the Work grid; "Next" follows it and wraps around.
-  order: ['foodtruck', 'station', 'lantern', 'game-controller', 'classroom', 'keychain', 'jonglu', 'nyarlathotep', 'ritual', 'revenant', 'heavener'],
+  order: ['foodtruck', 'station', 'alley', 'lantern', 'game-controller', 'classroom', 'keychain', 'jonglu', 'nyarlathotep', 'ritual', 'revenant', 'heavener'],
 
   pages: {
     revenant: {
@@ -45,6 +45,23 @@ module.exports = {
           ]
         },
         { type: 'spec', highlights: false } // both highlights are already said in the build steps
+      ]
+    },
+
+    alley: {
+      name: 'Anime Backstreet',
+      title: ['Anime', 'Backstreet'],
+      group: 'Worlds & Objects',
+      hero: { kind: 'cover', image: 'media/works/alley.jpg' },
+      thumb: 'media/works/alley.jpg',
+      finals: [{ image: 'media/works/alley.jpg', label: 'Final render' }],
+      sub: '애니메이션풍 배경 그림을 레퍼런스로, 일본 주택가의 골목을 Blender에서 3D로 재현한 배경',
+      sections: [
+        {
+          type: 'film', eyebrow: 'Film', heading: 'Into the street',
+          videos: [{ src: 'media/works/alley-loop.mp4', poster: 'media/works/alley-loop-poster.jpg', ratio: [16, 9], loop: true, caption: ['Camera move', '00:10'], label: '카메라가 골목 안으로 들어갔다 돌아오는 영상' }]
+        },
+        { type: 'spec' }
       ]
     },
 
@@ -152,6 +169,17 @@ module.exports = {
         {
           type: 'film', eyebrow: 'Film', heading: 'Two cuts',
           videos: [{ src: 'media/works/heavener.mp4', ratio: [16, 9] }, { src: 'media/works/heavener-td.mp4', ratio: [1, 1] }]
+        },
+        {
+          type: 'stills', eyebrow: 'Process', heading: 'Firefly source clips', layout: 'clips',
+          note: '음악에서 떠올린 꽃과 불꽃, 물속 장면을 Adobe Firefly로 생성한 원본 클립. 각 5초.',
+          items: Array.from({ length: 12 }, (_, index) => {
+            const number = String(index + 1).padStart(2, '0');
+            return {
+              video: `media/process/heavener/firefly-${number}.mp4`, poster: `media/process/heavener/firefly-${number}.jpg`,
+              ratio: index < 10 ? [1, 1] : [16, 9], caption: [number], label: `Adobe Firefly로 생성한 원본 클립 ${number}`
+            };
+          })
         },
         { type: 'spec' }
       ]
