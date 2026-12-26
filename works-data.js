@@ -27,6 +27,15 @@ export const projectData = {
     ],
     source: 'https://www.instagram.com/kakeekukeko/reel/DP39RLCE8cB/'
   },
+  alley: {
+    name: ['Anime', 'Backstreet'],
+    hero: { layout: 'cover', image: 'media/works/alley.jpg' },
+    eyebrow: '3D / ENVIRONMENT',
+    title: 'ANIME BACKSTREET',
+    copy: '애니메이션 배경처럼 보이는 일본 주택가 골목입니다. 레퍼런스 그림의 구도를 3D 공간으로 옮겨, 블록 담과 도로, 자판기, 화분이 카메라가 움직여도 한 장의 그림처럼 보이도록 했습니다.',
+    tools: ['BLENDER'],
+    stills: [{ src: 'media/works/alley.jpg', label: 'FINAL RENDER', alt: '반사경과 블록 담, 자판기와 화분이 있는 일본 주택가 골목의 애니메이션풍 렌더' }]
+  },
   classroom: {
     name: ['Classroom'],
     hero: { layout: 'band', image: 'media/works/classroom-blue.jpg' },
