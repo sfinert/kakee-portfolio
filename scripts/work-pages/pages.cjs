@@ -174,8 +174,15 @@ module.exports = {
       group: 'Worlds & Objects',
       hero: { kind: 'figure', image: 'media/nyarlathotep.jpg' },
       thumb: 'media/nyarlathotep.jpg',
-      // The only still is the tall cover of the Instagram reel; the thumbnail is its middle, the full view the whole frame.
-      finals: [{ image: 'media/works/nyarlathotep-thumb.jpg', full: 'media/nyarlathotep.jpg', label: 'Sculpture' }],
+      // The five renders of the sculpture from the Instagram post of 2025-02-22, in the order posted there (the sixth picture there is a photo of the rulebook page, not hers).
+      // Square pictures on black, so the small ones are shown whole instead of cropped to the row.
+      finals: [
+        { image: 'media/works/nyarlathotep-01.jpg', label: 'Sculpture', alt: '검은 배경에서 옆으로 본 Nyarlathotep 조형. 고리처럼 휜 꼬리가 몸을 감싼다' },
+        { image: 'media/works/nyarlathotep-02.jpg', label: 'Detail', alt: '아래에서 올려다본 Nyarlathotep 조형의 몸통과 손', whole: true },
+        { image: 'media/works/nyarlathotep-03.jpg', label: 'Three-quarter', alt: '비스듬히 앞에서 본 Nyarlathotep 조형', whole: true },
+        { image: 'media/works/nyarlathotep-04.jpg', label: 'Full figure', alt: '고리 전체가 보이는 Nyarlathotep 조형의 옆모습', whole: true },
+        { image: 'media/works/nyarlathotep-05.jpg', label: 'Wide', alt: '멀리서 본 Nyarlathotep 조형', whole: true }
+      ],
       sub: 'H. P. Lovecraft의 우주적 공포에서 출발해, 이유 없이 밀려오는 불안을 Nomad Sculpt와 iPad로 조형한 입체 스터디',
       sections: [
         { type: 'viewer', note: 'Nomad Sculpt에서 작업할 때의 클레이 매트캡 그대로 돌려 볼 수 있습니다.' },
