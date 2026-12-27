@@ -537,6 +537,7 @@ html:has(.stage-page), .stage-page { height: 100%; overflow: hidden; overscroll-
   .about__headline { margin: 8px 0 12px; font-size: calc(var(--k) * min(26px, 6.6vw)); }
   .about__copy { gap: 7px; max-width: 34em; font-size: calc(var(--k) * 12.5px); }
   .about__copy p { font-size: inherit; line-height: 1.66; }
+  .about__copy p:first-child .mi { text-wrap: balance; } /* no lone word before the set line break */
   .about__tools { order: 2; margin-top: 10px; font-size: calc(var(--k) * 12px); line-height: 1.7; letter-spacing: .04em; }
   .about__tools p { display: none; }
   .about__tools ul { display: flex; flex-wrap: wrap; gap: 0 12px; padding: 0; border: 0; color: var(--dim); }
