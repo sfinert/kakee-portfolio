@@ -154,6 +154,19 @@ export const projectData = {
       { src: 'media/works/bluemidnight/still-06.jpg', label: '06', alt: '흐릿하게 겹쳐 보이는 두 인물' }
     ]
   },
+  guitargun: {
+    name: ['Guitar', 'Gun'],
+    hero: { layout: 'cover', video: 'media/stage/guitargun.mp4', image: 'media/stage/guitargun.jpg' },
+    eyebrow: 'PROP & AI ANIMATION · MAYA, BLENDER, CLAUDE',
+    title: 'GUITAR GUN',
+    copy: '일렉트릭 기타와 기관총을 하나의 구조로 합친 프롭입니다. 기타 총과 총알은 Maya로 직접 모델링했습니다. 현이 울릴 때마다 총열이 반동하고 탄피가 튀는 움직임, 빛의 리듬, 앰프 선의 동작까지 연출 방향을 잡아 Claude에게 지시했고, Claude가 Maya에서 애니메이션을, Blender Cycles에서 조명과 카메라, 렌더를 만들었습니다.',
+    tools: ['MAYA', 'BLENDER CYCLES', 'CLAUDE'],
+    specs: [['ROLE', 'Modeling, Direction'], ['AI', 'Claude: animation, lighting, camera, render']],
+    videos: [
+      { src: 'media/works/guitargun/film.mp4', poster: 'media/works/guitargun/film.jpg', label: 'GUITAR GUN · 00:20' },
+      { src: 'media/works/guitargun/clay.mp4', poster: 'media/works/guitargun/clay.jpg', label: 'CLAY & WIREFRAME · 00:23' }
+    ]
+  },
   girlandsnake: {
     name: ['Girl and', 'a Snake'],
     hero: { layout: 'cover', video: 'media/stage/girlandsnake.mp4', image: 'media/stage/girlandsnake.jpg' },
