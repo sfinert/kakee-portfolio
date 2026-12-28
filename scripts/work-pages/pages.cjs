@@ -9,7 +9,7 @@ module.exports = {
   // The Brief's headline is the work's name. sub is the line under it: whose concept or reference it began from,
   // where it was made and with what. It ends on a noun, with no full stop.
   // The order of the Work grid; "Next" follows it and wraps around.
-  order: ['foodtruck', 'station', 'lantern', 'game-controller', 'classroom', 'alley', 'keychain', 'jonglu', 'nyarlathotep', 'ritual', 'revenant', 'saveme', 'girlandsnake', 'heavener', 'bluemidnight', 'guitargun'],
+  order: ['foodtruck', 'station', 'guitargun', 'lantern', 'game-controller', 'classroom', 'alley', 'keychain', 'jonglu', 'nyarlathotep', 'ritual', 'revenant', 'saveme', 'girlandsnake', 'heavener', 'bluemidnight'],
 
   pages: {
     revenant: {
@@ -124,7 +124,7 @@ module.exports = {
       name: 'Guitar Gun',
       tools: ['Maya', 'Blender Cycles', 'Claude'],
       title: ['Guitar', 'Gun'],
-      group: 'Moving Image',
+      group: 'Worlds & Objects',
       hero: { kind: 'cover', video: 'media/stage/guitargun.mp4', poster: 'media/stage/guitargun.jpg' },
       og: 'media/works/guitargun/film.jpg',
       thumb: 'media/works/guitargun/film.jpg',
