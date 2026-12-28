@@ -9,7 +9,7 @@ module.exports = {
   // The Brief's headline is the work's name. sub is the line under it: whose concept or reference it began from,
   // where it was made and with what. It ends on a noun, with no full stop.
   // The order of the Work grid; "Next" follows it and wraps around.
-  order: ['foodtruck', 'station', 'lantern', 'game-controller', 'classroom', 'alley', 'keychain', 'jonglu', 'nyarlathotep', 'ritual', 'revenant', 'saveme', 'girlandsnake', 'heavener', 'bluemidnight'],
+  order: ['foodtruck', 'station', 'lantern', 'game-controller', 'classroom', 'alley', 'keychain', 'jonglu', 'nyarlathotep', 'ritual', 'revenant', 'saveme', 'girlandsnake', 'heavener', 'bluemidnight', 'guitargun'],
 
   pages: {
     revenant: {
@@ -115,6 +115,29 @@ module.exports = {
         {
           type: 'film', eyebrow: 'Film', heading: 'Eight seconds',
           videos: [{ src: 'media/works/bluemidnight/film.mp4', poster: 'media/works/bluemidnight/film.jpg', ratio: [1, 1], loop: true, caption: ['AI film', '00:08'], label: '푸른 밤의 인물을 담은 세 컷의 영상' }]
+        },
+        { type: 'spec' }
+      ]
+    },
+
+    guitargun: {
+      name: 'Guitar Gun',
+      tools: ['Maya', 'Blender Cycles', 'Claude'],
+      title: ['Guitar', 'Gun'],
+      group: 'Moving Image',
+      hero: { kind: 'cover', video: 'media/stage/guitargun.mp4', poster: 'media/stage/guitargun.jpg' },
+      og: 'media/works/guitargun/film.jpg',
+      thumb: 'media/works/guitargun/film.jpg',
+      sub: 'Maya로 직접 모델링한 기타 총과 총알을, Claude에게 연출을 지시해 움직이는 제품 컷으로 만든 3D와 AI 협업 영상',
+      breakAfter: '모델링했습니다.',
+      sections: [
+        {
+          type: 'film', eyebrow: 'Film', heading: 'String to shot', note: '소리가 없는 영상입니다.',
+          videos: [{ src: 'media/works/guitargun/film.mp4', poster: 'media/works/guitargun/film.jpg', ratio: [16, 9], loop: true, controls: true, caption: ['Film', '00:20'], label: '현이 울릴 때마다 기타 총이 발사되는 영상' }]
+        },
+        {
+          type: 'film', eyebrow: 'Model', heading: 'Clay to wire', note: '원본 모델을 한 바퀴 돌려 앞뒤를 보여 주고, 클로즈업마다 클레이에서 와이어프레임으로 넘어갑니다.',
+          videos: [{ src: 'media/works/guitargun/clay.mp4', poster: 'media/works/guitargun/clay.jpg', ratio: [16, 9], loop: true, controls: true, caption: ['Clay & wireframe', '00:23'], label: '기타 총 모델의 구조를 클레이와 와이어프레임으로 보여 주는 영상' }]
         },
         { type: 'spec' }
       ]
