@@ -159,7 +159,7 @@ export const projectData = {
     hero: { layout: 'cover', video: 'media/stage/guitargun-2.mp4', image: 'media/stage/guitargun-2.jpg' },
     eyebrow: 'PROP & AI ANIMATION · MAYA, BLENDER, CLAUDE',
     title: 'GUITAR GUN',
-    copy: '현을 치면 발사되는 악기. 일렉트릭 기타와 기관총 사이 어딘가에 있을 법한 물건을 상상해서, 하나의 구조로 설계한 프롭입니다. 기타 총과 총알은 Maya로 직접 모델링했습니다. 제품 광고 같은 톤, 점과 선과 면이라는 방향, 컷의 속도와 강약은 제가 잡았습니다. 그에 맞춰 Claude가 색과 화면을 구성하고, Maya에서 애니메이션을, Blender Cycles에서 조명과 카메라, 렌더를 만들었습니다. 발사되는 탄두는 Claude가 형태를 다시 다듬었습니다.',
+    copy: '현을 치면 발사되는 악기. 일렉트릭 기타와 기관총 사이 어딘가에 있을 법한 물건을 상상해서, 하나의 구조로 설계한 프롭입니다. 기타 총과 총알은 Maya로 직접 모델링했습니다. 제품 광고 같은 톤, 점과 선과 면이라는 방향, 컷의 속도와 강약은 제가 잡았습니다. 그에 맞춰 Claude가 색과 화면을 구성하고, Maya에서 애니메이션을, Blender Cycles에서 조명과 카메라, 렌더를 만들었습니다.',
     tools: ['MAYA', 'BLENDER CYCLES', 'CLAUDE'],
     specs: [['ROLE', 'Modeling, Direction'], ['AI', 'Claude: graphic concept, animation, lighting, camera, render']],
     videos: [
