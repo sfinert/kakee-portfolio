@@ -125,15 +125,15 @@ module.exports = {
       tools: ['Maya', 'Blender Cycles', 'Claude'],
       title: ['Guitar', 'Gun'],
       group: 'Worlds & Objects',
-      hero: { kind: 'cover', video: 'media/stage/guitargun.mp4', poster: 'media/stage/guitargun.jpg' },
-      og: 'media/works/guitargun/film.jpg',
-      thumb: 'media/works/guitargun/film.jpg',
+      hero: { kind: 'cover', video: 'media/stage/guitargun-2.mp4', poster: 'media/stage/guitargun-2.jpg' },
+      og: 'media/works/guitargun/film-2.jpg',
+      thumb: 'media/works/guitargun/film-2.jpg',
       sub: 'Maya로 직접 모델링한 기타 총과 총알을, Claude에게 연출을 지시해 움직이는 제품 컷으로 만든 3D와 AI 협업 영상',
       breakAfter: '모델링했습니다.',
       sections: [
         {
           type: 'film', eyebrow: 'Film', heading: 'String to shot', note: '소리가 없는 영상입니다.',
-          videos: [{ src: 'media/works/guitargun/film.mp4', poster: 'media/works/guitargun/film.jpg', ratio: [16, 9], loop: true, controls: true, caption: ['Film', '00:20'], label: '현이 울릴 때마다 기타 총이 발사되는 영상' }]
+          videos: [{ src: 'media/works/guitargun/film-2.mp4', poster: 'media/works/guitargun/film-2.jpg', ratio: [16, 9], loop: true, controls: true, caption: ['Film', '00:25'], label: '검정, 흰색, 주홍 배경을 오가며 기타 총이 발사되는 영상' }]
         },
         {
           type: 'film', eyebrow: 'Model', heading: 'Clay to wire', note: '원본 모델을 한 바퀴 돌려 앞뒤를 보여 주고, 클로즈업마다 클레이에서 와이어프레임으로 넘어갑니다.',
