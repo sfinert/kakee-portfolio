@@ -139,6 +139,10 @@ module.exports = {
           type: 'film', eyebrow: 'Model', heading: 'Clay to wire', note: '원본 모델을 한 바퀴 돌려 앞뒤를 보여 주고, 클로즈업마다 클레이에서 와이어프레임으로 넘어갑니다.',
           videos: [{ src: 'media/works/guitargun/clay.mp4', poster: 'media/works/guitargun/clay.jpg', ratio: [16, 9], loop: true, controls: true, caption: ['Clay & wireframe', '00:23'], label: '기타 총 모델의 구조를 클레이와 와이어프레임으로 보여 주는 영상' }]
         },
+        {
+          type: 'film', eyebrow: 'Assembly', heading: 'Apart to whole', note: '부품을 뒤쪽부터 떼어 냈다가 순서대로 다시 조립합니다. 소리가 없는 영상입니다.',
+          videos: [{ src: 'media/works/guitargun/exploded.mp4', poster: 'media/works/guitargun/exploded.jpg', ratio: [16, 9], loop: true, controls: true, caption: ['Exploded view', '00:20'], label: '기타 총의 부품이 떨어졌다가 순서대로 다시 조립되는 영상' }]
+        },
         { type: 'spec' }
       ]
     },
