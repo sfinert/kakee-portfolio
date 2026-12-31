@@ -164,7 +164,8 @@ export const projectData = {
     specs: [['ROLE', 'Modeling, Direction'], ['AI', 'Claude: graphic concept, animation, lighting, camera, render']],
     videos: [
       { src: 'media/works/guitargun/film-2.mp4', poster: 'media/works/guitargun/film-2.jpg', label: 'GUITAR GUN · 00:25' },
-      { src: 'media/works/guitargun/clay.mp4', poster: 'media/works/guitargun/clay.jpg', label: 'CLAY & WIREFRAME · 00:23' }
+      { src: 'media/works/guitargun/clay.mp4', poster: 'media/works/guitargun/clay.jpg', label: 'CLAY & WIREFRAME · 00:23' },
+      { src: 'media/works/guitargun/exploded.mp4', poster: 'media/works/guitargun/exploded.jpg', label: 'EXPLODED VIEW · 00:20' }
     ]
   },
   girlandsnake: {
