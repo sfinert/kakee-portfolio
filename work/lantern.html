@@ -22,7 +22,6 @@
   <link rel="stylesheet" href="../style.css">
   <link rel="stylesheet" href="work.css?v=a977b045">
   <script>document.documentElement.classList.add('js');</script>
-  <script type="importmap">{"imports":{"three":"../vendor/three.module.js"}}</script>
 </head>
 <body class="work-page">
   <!-- Written by scripts/work-pages/build.cjs from public/works-data.js and scripts/work-pages/pages.cjs. Edit those, not this file. -->
@@ -147,35 +146,10 @@
       </div>
     </section>
 
-    <!-- The shared 3D viewer (project-viewer.js); work-viewer.js loads the model when this comes near the screen. -->
-    <section class="wk-viewer" aria-labelledby="viewer-title" data-viewer='{"src":"../assets/lantern.glb","poster":"../media/lantern-study.jpg","title":"FIELD LAMP"}'>
+    <section class="wk-film" aria-labelledby="film-4">
       <header class="wk-head">
-        <p class="wk-eyebrow"><span>04</span> · Model</p>
-        <h2 id="viewer-title">In the round</h2>
-      </header>
-      <div class="project-viewport" data-reveal>
-        <div class="viewport-stage" id="viewportStage"><img id="viewportPoster" alt="" hidden></div>
-        <div class="viewport-controls">
-          <span>드래그해서 회전 · 휠이나 두 손가락으로 확대</span>
-          <div class="viewport-buttons">
-            <div class="viewport-modes" role="group" aria-label="3D 표시 방식">
-              <button type="button" data-viewport-mode="matcap" aria-pressed="false" disabled hidden>Matcap</button>
-              <button type="button" data-viewport-mode="texture" aria-pressed="false" disabled hidden>Texture</button>
-              <button type="button" data-viewport-mode="clay" aria-pressed="true" disabled>Clay</button>
-              <button type="button" data-viewport-mode="wire" aria-pressed="false" disabled>Wire</button>
-            </div>
-            <button type="button" id="viewportReset" disabled>시점 초기화</button>
-            <button type="button" id="viewportFull">전체 화면</button>
-          </div>
-        </div>
-        <p id="viewportStatus" role="status"></p>
-      </div>
-    </section>
-
-    <section class="wk-film" aria-labelledby="film-5">
-      <header class="wk-head">
-        <p class="wk-eyebrow"><span>05</span> · Assembly</p>
-        <h2 id="film-5">Apart to whole</h2>
+        <p class="wk-eyebrow"><span>04</span> · Assembly</p>
+        <h2 id="film-4">Apart to whole</h2>
         <p class="wk-head__note">조립된 램프의 부품이 풀려나 떠 있다가, 거의 동시에 다시 맞물립니다. 움직임과 렌더는 제 연출에 맞춰 Claude가 Blender Cycles에서 만들었습니다. 소리가 없는 영상입니다.</p>
       </header>
       <div class="wk-film__list">
@@ -188,7 +162,7 @@
 
     <section class="wk-spec" aria-labelledby="spec-title">
       <header class="wk-head">
-        <p class="wk-eyebrow"><span>06</span> · Spec</p>
+        <p class="wk-eyebrow"><span>05</span> · Spec</p>
         <h2 id="spec-title">Sheet</h2>
       </header>
       <dl class="wk-sheet" data-reveal>
@@ -218,6 +192,5 @@
   </footer>
 
   <script src="work.js?v=f4b1db5b" defer></script>
-  <script type="module" src="work-viewer.js"></script>
 </body>
 </html>
