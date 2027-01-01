@@ -268,7 +268,6 @@ module.exports = {
           type: 'stills', eyebrow: 'Stills', heading: 'Up close', layout: 'feature',
           items: ['media/works/lantern-detail.jpg', 'media/works/lantern-front.jpg', 'media/works/lantern-studio.jpg', 'media/works/lantern-studio-2.jpg', 'media/works/lantern-wire.jpg'].map(image => ({ image }))
         },
-        { type: 'viewer' },
         {
           type: 'film', eyebrow: 'Assembly', heading: 'Apart to whole', note: '조립된 램프의 부품이 풀려나 떠 있다가, 거의 동시에 다시 맞물립니다. 움직임과 렌더는 제 연출에 맞춰 Claude가 Blender Cycles에서 만들었습니다. 소리가 없는 영상입니다.',
           videos: [{ src: 'media/works/lantern/exploded.mp4', poster: 'media/works/lantern/exploded.jpg', ratio: [16, 9], loop: true, controls: true, caption: ['Exploded view', '00:17'], label: '램프의 부품이 풀려나 떠 있다가 다시 맞물리는 영상' }]
